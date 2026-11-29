@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.39</title>
+<title>Maistro 1.40</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -136,7 +136,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 </style>
 </head>
 <body>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.39</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.40</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -176,7 +176,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.39</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.40</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -206,12 +206,11 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
     <div class="row">
       <span class="pill" id="rt" data-adv>Route: auto</span><span class="sp"></span>
       <button class="btn" id="enh" type="button" data-adv>Enhance (free)</button>
-      <button class="btn" id="ptbtn" type="button">Start Playtest notes</button>
       <button class="btn" id="q" type="button">Queue</button>
       <button class="btn pri" id="send" type="button">Send</button>
     </div>
-    <div id="ptbox" hidden>
-      <div class="row" style="margin-top:8px"><b>Playtest notes</b><span class="sp"></span><button class="btn sm" id="ptcopy" type="button">Copy</button><button class="btn sm" id="ptclear" type="button">Clear</button></div>
+    <div id="ptbox" class="sec">
+      <div class="row"><button class="btn pri" id="ptbtn" type="button">Start Playtest notes</button><span class="sp"></span><button class="btn sm" id="ptcopy" type="button">Copy</button><button class="btn sm" id="ptclear" type="button">Clear</button></div>
       <div id="ptnotes" style="max-height:180px;overflow:auto;margin-top:6px"></div>
     </div>
   </div>
@@ -621,7 +620,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.39"; /* bump REV on every build */
+var REV="1.40"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -901,10 +900,10 @@ var PTKW=["bug","crash","freeze","lag","slow","stuck","broken","glitch","hit","m
 function ptSave(){try{localStorage.setItem("maistro.playtest",JSON.stringify(PT.notes.slice(-200)))}catch(e){}}
 function ptMark(t){var out=esc(t);PTKW.forEach(function(k){out=out.replace(new RegExp("("+k+"\\w*)","ig"),"<span class='ptkw'>$1</span>")});return out}
 function ptAdd(who,text){if(!text||!text.trim())return;PT.notes.push({who:who,text:text.trim().slice(0,500),t:Date.now()});PT.notes=PT.notes.slice(-200);ptSave();ptPaint()}
-function ptPaint(){var box=$("ptnotes"),wrap=$("ptbox");if(!box)return;if(wrap)wrap.hidden=!PT.on&&!PT.notes.length;box.innerHTML="";PT.notes.slice().reverse().forEach(function(n){var d=document.createElement("div");d.className="job";d.innerHTML="<small>"+new Date(n.t).toLocaleTimeString()+" · "+esc(n.who)+"</small><div>"+ptMark(n.text)+"</div>";box.appendChild(d)})}
-function startPlaytest(){if(PT.on){PT.on=false;if(PT.rec){try{PT.rec.onend=null;PT.rec.stop()}catch(e){}}ptPaint();$("ptbtn").textContent="Start Playtest notes";$("ptbtn").classList.remove("pri");say("Playtest notes stopped. "+PT.notes.length+" saved.","sys");return}
+function ptPaint(){var box=$("ptnotes");if(!box)return;box.innerHTML="";PT.notes.slice().reverse().forEach(function(n){var d=document.createElement("div");d.className="job";d.innerHTML="<small>"+new Date(n.t).toLocaleTimeString()+" · "+esc(n.who)+"</small><div>"+ptMark(n.text)+"</div>";box.appendChild(d)})}
+function startPlaytest(){if(PT.on){PT.on=false;if(PT.rec){try{PT.rec.onend=null;PT.rec.stop()}catch(e){}}ptPaint();$("ptbtn").textContent="Start Playtest notes";say("Playtest notes stopped. "+PT.notes.length+" saved.","sys");return}
  if(!window.SpeechRecognition&&!window.webkitSpeechRecognition){say("Playtest notes need Chrome or Edge for the microphone.","sys");return}
- PT.on=true;$("ptbtn").textContent="Stop Playtest notes";$("ptbtn").classList.add("pri");ptPaint();
+ PT.on=true;$("ptbtn").textContent="Stop Playtest notes";ptPaint();
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;PT.rec=new SR();PT.rec.continuous=true;PT.rec.interimResults=false;PT.rec.lang=CFG.vlang||"en-US";
  PT.rec.onresult=function(e){for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)ptAdd("You",e.results[i][0].transcript)}};
  PT.rec.onend=function(){if(!PT.on)return;setTimeout(function(){if(!PT.on)return;try{PT.rec.start()}catch(x){}},300)};
