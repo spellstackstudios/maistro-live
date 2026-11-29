@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.47</title>
+<title>Maistro 1.48</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -91,7 +91,7 @@ body.compact{line-height:1.3}body.compact .t,body.compact .job{padding:4px 8px}b
 .gate .box{padding:20px;width:min(380px,100%)}
 body.simple [data-adv]{display:none!important}
 .tabs{flex-wrap:wrap}.tab{font-size:13px}
-.float,#term{position:fixed!important;z-index:30;resize:both;overflow:auto;min-width:260px;min-height:180px;max-width:100vw;max-height:100vh;background:var(--win);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.28);box-shadow:0 16px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}.float.pane{display:flex!important;flex-direction:column}
+.float,#term{position:fixed!important;z-index:30;resize:both;overflow:auto;min-width:260px;min-height:180px;max-width:100vw;max-height:100vh;background:var(--win);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);border:1px solid rgba(255,255,255,.28);box-shadow:0 16px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}.float.pane{display:flex!important;flex-direction:column}#ptbox.float{background:#0e1a16!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;color:#e3efe9;border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 50px rgba(0,0,0,.45)}#ptbox.float #ptnotes{background:#08130f;border-radius:10px;padding:8px}#ptbox.float .m.u{background:#1f4a3d}#ptbox.float .m.a{background:#17241f}
 #term{right:16px;bottom:16px;width:min(580px,94vw);height:300px}
 .sset{display:flex;gap:16px;align-items:flex-start}.snav{flex:0 0 190px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0}.spane{flex:1;min-width:0}
 .sgrp{margin:12px 0 4px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.sgrp:first-child{margin-top:0}
@@ -136,7 +136,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 </style>
 </head>
 <body>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.47</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.48</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -176,7 +176,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.47</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.48</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -221,8 +221,18 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
         <button class="btn sm" id="ptcopy" type="button">Copy</button>
         <button class="btn sm" id="ptclear" type="button">Clear</button>
       </div>
-      <p class="why" id="ptstat">Single or group. A 2.5 second pause sends the line.</p><div id="ptactive" class="row" style="margin-top:6px"></div>
+      <p class="why" id="ptstat">Single or group. A 2.5 second pause sends the line.</p>
+      <div id="ptwho" class="why"></div>
+      <div id="ptactive" class="row" style="margin-top:6px"></div>
       <div id="ptnotes" style="max-height:200px;overflow:auto;margin-top:6px"></div>
+      <div class="row" style="margin-top:6px">
+        <input id="ptin" type="text" placeholder="Type a note" style="flex:1;min-width:0">
+        <button class="btn sm" id="ptbug" type="button">Bug</button>
+        <button class="btn sm" id="ptgood" type="button">Good</button>
+        <button class="btn sm pri" id="ptsend" type="button">Send</button>
+        <button class="btn sm" id="ptexport" type="button">Export</button>
+        <button class="btn sm" id="ptdock" type="button" hidden>Dock</button>
+      </div>
     </div>
   </div>
 </main>
@@ -631,7 +641,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.47"; /* bump REV on every build */
+var REV="1.48"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -914,8 +924,9 @@ function ptMark(t){var out=esc(t);PTKW.forEach(function(k){out=out.replace(new R
 function ptAdd(who,text){if(!text||!text.trim())return;PT.notes.push({who:who||ptWho(),text:text.trim().slice(0,500),t:Date.now()});PT.notes=PT.notes.slice(-200);ptSave();ptPaint()}
 function ptFlush(){clearTimeout(PT.wait);PT.wait=null;var t=(PT.buf||"").trim();PT.buf="";if(t)ptAdd(ptWho(),t)}
 function ptHear(text){PT.buf=text;clearTimeout(PT.wait);PT.wait=setTimeout(ptFlush,2500);var st=$("ptstat");if(st)st.textContent="Heard you. Waiting 2.5 seconds…"}
-function ptWindow(){var box=$("ptbox");if(!box)return;box.classList.add("float");box.style.cssText="position:fixed;right:16px;bottom:16px;width:min(420px,94vw);height:min(560px,82vh);z-index:40;display:flex;flex-direction:column;padding:10px";var n=$("ptnotes");if(n){n.style.flex="1";n.style.maxHeight="none"}}
-function ptPaint(){var box=$("ptnotes"),sel=$("ptrecent");if(sel){var v=sel.value;sel.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="Recent playtests";sel.appendChild(o);PT.sessions.slice().reverse().forEach(function(x){var op=document.createElement("option");op.value=x.id;op.textContent=(x.mode==="group"?"Group":"Single")+" · "+(x.name||x.id)+" · "+new Date(x.t||Date.now()).toLocaleString();sel.appendChild(op)});if(v)sel.value=v}if(!box)return;box.innerHTML="";if(!PT.notes.length){box.innerHTML="<p class='why'>Chat room is open. Talk, and a 2.5 second pause sends your line.</p>";return}PT.notes.forEach(function(n){var me=(n.who||"")===ptWho();var d=document.createElement("div");d.className="m "+(me?"u":"a");d.style.maxWidth="86%";d.style.margin=me?"4px 0 4px auto":"4px auto 4px 0";d.innerHTML="<small>"+esc(n.who||"")+" · "+new Date(n.t).toLocaleTimeString()+"</small>"+ptMark(n.text);box.appendChild(d)});box.scrollTop=box.scrollHeight}
+function ptWindow(){var box=$("ptbox");if(!box||box.classList.contains("float")){if(box)box.style.zIndex=++Z;return}box.classList.add("float");box.style.cssText="position:fixed;right:16px;bottom:16px;width:min(440px,94vw);height:min(620px,86vh);z-index:"+(++Z)+";display:flex;flex-direction:column;padding:10px;background:#0e1a16";var n=$("ptnotes");if(n){n.style.flex="1";n.style.maxHeight="none"}if(!box.tbar)box.tbar=tb(box,"Playtest",function(){ptDock()},"Dock");var d=$("ptdock");if(d)d.hidden=false}
+function ptDock(){var box=$("ptbox");if(!box)return;box.classList.remove("float");box.style.cssText="";if(box.tbar){box.tbar.remove();box.tbar=null}var n=$("ptnotes");if(n){n.style.flex="";n.style.maxHeight="200px"}var d=$("ptdock");if(d)d.hidden=true}
+function ptPaint(){var box=$("ptnotes"),sel=$("ptrecent");if(sel){var v=sel.value;sel.innerHTML="";var o=document.createElement("option");o.value="";o.textContent="Recent playtests";sel.appendChild(o);PT.sessions.slice().reverse().forEach(function(x){var op=document.createElement("option");op.value=x.id;op.textContent=(x.mode==="group"?"Group":"Single")+" · "+(x.name||x.id)+" · "+new Date(x.t||Date.now()).toLocaleString();sel.appendChild(op)});if(v)sel.value=v}var who=$("ptwho");if(who){var names={};PT.notes.forEach(function(n){if(n.who)names[n.who]=1});who.textContent=PT.on?("Listening · "+(Object.keys(names).join(", ")||ptName(ptWho()))):""}if(!box)return;box.innerHTML="";if(!PT.notes.length){box.innerHTML="<p class='why'>Chat room is open. Talk, or type a note. A 2.5 second pause sends your line.</p>";return}PT.notes.forEach(function(n){var me=(n.who||"")===ptWho();var d=document.createElement("div");d.className="m "+(me?"u":"a");d.style.maxWidth="86%";d.style.margin=me?"4px 0 4px auto":"4px auto 4px 0";d.innerHTML="<small>"+esc(n.who||"")+" · "+new Date(n.t).toLocaleTimeString()+"</small>"+ptMark(n.text);box.appendChild(d)});box.scrollTop=box.scrollHeight}
 function ptOpen(id){var s=PT.sessions.filter(function(x){return x.id===id})[0];if(!s)return;PT.id=id;PT.mode=s.mode||"single";PT.notes=s.notes||[];if($("ptmode"))$("ptmode").value=PT.mode;ptPaint();if($("ptstat"))$("ptstat").textContent="Opened "+(s.name||id)+"."}
 function startPlaytest(){if(PT.on){ptFlush();PT.on=false;clearInterval(PT.poll);ptSave();if(PT.rec){try{PT.rec.onend=null;PT.rec.stop()}catch(e){}}ptPaint();$("ptbtn").textContent="Start Playtest notes";say("Playtest notes stopped. "+PT.notes.length+" saved.","sys");return}
  if(!window.SpeechRecognition&&!window.webkitSpeechRecognition){say("Playtest notes need Chrome or Edge for the microphone.","sys");return}
@@ -944,6 +955,11 @@ function startVoice(who,target){clearTimeout(S.askTimer);if(location.protocol===
  if(rec){S.vgen++;try{rec.onend=null;rec.stop()}catch(x){}}
  S.voice=true;S.vwho=who;armVoice(who,target)}
 $("mute").onclick=function(){startVoice("mute",$("in"))};
+function ptTyped(tag){var v=($("ptin").value||"").trim();if(!v)return;ptAdd(ptWho(),(tag?("["+tag+"] "):"")+v);$("ptin").value=""}
+$("ptsend").onclick=function(){ptTyped("")};$("ptbug").onclick=function(){ptTyped("BUG")};$("ptgood").onclick=function(){ptTyped("GOOD")};
+$("ptin").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();ptTyped("")}});
+$("ptexport").onclick=function(){var t=PT.notes.map(function(n){return new Date(n.t).toLocaleString()+" "+n.who+": "+n.text}).join("\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="playtest-"+(PT.id||"notes")+".txt";a.click()};
+$("ptdock").onclick=ptDock;
 $("ptbtn").onclick=startPlaytest;$("ptjoin").onclick=joinPlaytest;$("ptjoinr").onclick=function(){joinHost("rafael")};paintActive();setInterval(paintActive,8000);$("ptrecent").onchange=function(){if(this.value)ptOpen(this.value)};$("ptcopy").onclick=function(){var t=PT.notes.map(function(n){return new Date(n.t).toLocaleTimeString()+" "+n.who+": "+n.text}).join("\n");navigator.clipboard&&navigator.clipboard.writeText(t);say("Playtest notes copied.","sys")};$("ptclear").onclick=function(){PT.notes=[];ptSave();ptPaint()};ptPaint();
 $("askmic").onclick=function(){startVoice("askmic",$("askin"));if(!ASK.open){ASK.open=true;saveAsk();paintAsk()}};
 function toggleSpk(){$("spk").checked=!$("spk").checked;CFG.spk=$("spk").checked;try{save()}catch(e){}paintSpk()}
