@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.41</title>
+<title>Maistro 1.42</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -136,7 +136,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 </style>
 </head>
 <body>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.41</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.42</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -176,7 +176,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.41</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.42</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -216,8 +216,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
         <button class="btn pri" id="ptbtn" type="button">Start Playtest notes</button>
       </div>
       <div class="row" style="margin-top:6px">
-        <input id="ptcode" type="text" placeholder="Session code to join" style="max-width:180px">
-        <button class="btn sm" id="ptjoin" type="button">Join</button>
+        <button class="btn sm pri" id="ptjoin" type="button">Join Drew's session</button>
         <span class="sp"></span>
         <button class="btn sm" id="ptcopy" type="button">Copy</button>
         <button class="btn sm" id="ptclear" type="button">Clear</button>
@@ -632,7 +631,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.41"; /* bump REV on every build */
+var REV="1.42"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -910,7 +909,7 @@ function armAskSend(){clearTimeout(S.askTimer);if(S.vwho!=="askmic")return;var s
 var PT={on:false,notes:[],sessions:[],id:"",mode:"single",buf:"",wait:null};try{var _pt=JSON.parse(localStorage.getItem("maistro.playtest")||"null");if(_pt&&_pt.sessions){PT.sessions=_pt.sessions;PT.id=_pt.id||"";PT.notes=(_pt.sessions.filter(function(x){return x.id===PT.id})[0]||{notes:[]}).notes||[]}else if(Array.isArray(_pt))PT.notes=_pt}catch(e){}
 var PTKW=["bug","crash","freeze","lag","slow","stuck","broken","glitch","hit","miss","unfair","fun","good","bad","fix","balance","hard","easy","confus","unclear","spawn","damage","health","audio","visual","softlock","exploit","op","weak"];
 function ptWho(){var h=ME&&ME.handle;if(!h||h==="local")h="drew";if(h==="rafael")h="ralph";return h}
-function ptSave(){var cur=PT.sessions.filter(function(x){return x.id===PT.id})[0];if(cur){cur.notes=PT.notes;cur.t=Date.now()}try{localStorage.setItem("maistro.playtest",JSON.stringify({id:PT.id,sessions:PT.sessions.slice(-20)}))}catch(e){}if(PT.mode==="group"&&PT.id&&ghTok())ghPut("lists/playtests/"+PT.id+".json",{id:PT.id,mode:"group",by:ptWho(),notes:PT.notes.slice(-200),updated:Date.now()},"playtest "+PT.id).catch(function(){})}
+function ptSave(){var cur=PT.sessions.filter(function(x){return x.id===PT.id})[0];if(cur){cur.notes=PT.notes;cur.t=Date.now()}try{localStorage.setItem("maistro.playtest",JSON.stringify({id:PT.id,sessions:PT.sessions.slice(-20)}))}catch(e){}if(PT.on&&PT.id&&ghTok())ghPut("lists/playtests/live.json",{id:PT.id,host:ptWho(),notes:PT.notes.slice(-200),updated:Date.now()},"live playtest").catch(function(){})}
 function ptMark(t){var out=esc(t);PTKW.forEach(function(k){out=out.replace(new RegExp("("+k+"\\w*)","ig"),"<span class='ptkw'>$1</span>")});return out}
 function ptAdd(who,text){if(!text||!text.trim())return;PT.notes.push({who:who||ptWho(),text:text.trim().slice(0,500),t:Date.now()});PT.notes=PT.notes.slice(-200);ptSave();ptPaint()}
 function ptFlush(){clearTimeout(PT.wait);PT.wait=null;var t=(PT.buf||"").trim();PT.buf="";if(t)ptAdd(ptWho(),t)}
@@ -924,12 +923,12 @@ function startPlaytest(){if(PT.on){ptFlush();PT.on=false;clearInterval(PT.poll);
  PT.rec.onresult=function(e){var fin="",inter="";for(var i=0;i<e.results.length;i++){var tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else inter+=tr}ptHear((fin+" "+inter).trim())};
  PT.rec.onend=function(){if(!PT.on)return;setTimeout(function(){if(!PT.on)return;try{PT.rec.start()}catch(x){}},400)};
  try{PT.rec.start()}catch(e){PT.on=false;say("Could not start playtest notes.","sys");return}
- if(PT.mode==="group"){PT.poll=setInterval(function(){ghGet("lists/playtests/"+PT.id+".json").then(function(d){if(!d||!d.notes)return;var mine=PT.notes.map(function(n){return n.t+"|"+n.text});d.notes.forEach(function(n){if(mine.indexOf(n.t+"|"+n.text)<0)PT.notes.push(n)});PT.notes.sort(function(a,b){return a.t-b.t});ptPaint()}).catch(function(){})},4000)}
+ if(PT.mode==="group"){PT.poll=setInterval(function(){ghGet("lists/playtests/live.json").then(function(d){if(!d||!d.notes||d.id!==PT.id)return;var mine=PT.notes.map(function(n){return n.t+"|"+n.text});d.notes.forEach(function(n){if(mine.indexOf(n.t+"|"+n.text)<0)PT.notes.push(n)});PT.notes.sort(function(a,b){return a.t-b.t});ptPaint()}).catch(function(){})},4000)}
  if($("ptstat"))$("ptstat").textContent=(PT.mode==="group"?"Group":"Single")+" session "+PT.id+". Share that code. Silence is fine, I wait 5 seconds.";
  say("Playtest notes on as "+ptWho()+". I stay listening until you stop. A pause of 5 seconds writes the line.","sys")}
-function joinPlaytest(){var id=($("ptcode").value||"").trim();if(!id)return;PT.mode="group";PT.id=id;PT.on=true;$("ptbtn").textContent="Stop Playtest notes";ghGet("lists/playtests/"+id+".json").then(function(d){PT.notes=(d&&d.notes)||[];if(!PT.sessions.some(function(x){return x.id===id}))PT.sessions.push({id:id,mode:"group",name:"Joined "+id,notes:PT.notes,t:Date.now(),by:ptWho()});ptPaint();if($("ptstat"))$("ptstat").textContent="Joined group "+id+" as "+ptWho()+".";say("Joined playtest "+id+" as "+ptWho()+".","sys")}).catch(function(){say("Could not join that session.","sys")});
+function joinPlaytest(){ghGet("lists/playtests/live.json").then(function(d){if(!d||!d.id){say("Drew is not in a playtest right now.","sys");return}PT.mode="group";PT.id=d.id;PT.on=true;PT.notes=d.notes||[];$("ptbtn").textContent="Stop Playtest notes";if(!PT.sessions.some(function(x){return x.id===d.id}))PT.sessions.push({id:d.id,mode:"group",name:"With "+(d.host||"drew"),notes:PT.notes,t:Date.now(),by:ptWho()});ptPaint();if($("ptstat"))$("ptstat").textContent="Joined "+(d.host||"drew")+"'s session as "+ptWho()+".";say("Joined "+(d.host||"drew")+"'s playtest as "+ptWho()+".","sys")}).catch(function(){say("Could not join. Is Drew in a session?","sys")});
  if(!PT.rec){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){PT.rec=new SR();PT.rec.continuous=true;PT.rec.interimResults=true;PT.rec.onresult=function(e){var fin="",inter="";for(var i=0;i<e.results.length;i++){var tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else inter+=tr}ptHear((fin+" "+inter).trim())};PT.rec.onend=function(){if(PT.on)setTimeout(function(){try{PT.rec.start()}catch(x){}},400)};try{PT.rec.start()}catch(e){}}}
- PT.poll=setInterval(function(){ghGet("lists/playtests/"+PT.id+".json").then(function(d){if(!d||!d.notes)return;var mine=PT.notes.map(function(n){return n.t+"|"+n.text});d.notes.forEach(function(n){if(mine.indexOf(n.t+"|"+n.text)<0)PT.notes.push(n)});PT.notes.sort(function(a,b){return a.t-b.t});ptPaint()}).catch(function(){})},4000)}
+ PT.poll=setInterval(function(){ghGet("lists/playtests/live.json").then(function(d){if(!d||!d.notes||d.id!==PT.id)return;var mine=PT.notes.map(function(n){return n.t+"|"+n.text});d.notes.forEach(function(n){if(mine.indexOf(n.t+"|"+n.text)<0)PT.notes.push(n)});PT.notes.sort(function(a,b){return a.t-b.t});ptPaint()}).catch(function(){})},4000)}
 function startVoice(who,target){clearTimeout(S.askTimer);if(location.protocol==="file:"){say("Microphone is blocked on a file opened from disk (file://). Chrome and Edge only allow the mic on http://localhost or https. In the folder with this file, run: python -m http.server 8080  then open http://localhost:8080/maistro.html","sys");return}
  if(!window.isSecureContext){say("Microphone needs a secure page. Open this from http://localhost or https, not a plain file.","sys");return}
  if(!SR){say("Speech input is not supported here. Try Chrome or Edge.","sys");return}
