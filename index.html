@@ -666,7 +666,7 @@ function tlog(k,t){var d=document.createElement("div"),n=new Date(),o=$("tout"),
 function toks(t){var o={};(String(t).toLowerCase().match(/[a-z0-9_.+#-]{4,}/g)||[]).forEach(function(w){o[w]=1});return o}
 function sim(a,b){var n=0,ka=Object.keys(a);ka.forEach(function(k){if(b[k])n++});var u=ka.length+Object.keys(b).length-n;return u?n/u:0}
 function recall(text){var t=toks(text),ok=null,os=0,bad=[];MEM.forEach(function(e){var x=sim(t,toks(e.src));if(x<.5)return;if(e.ok){if(x>os){os=x;ok=e}}else bad.push(e.model)});return{ok:ok,s:os,bad:bad}}
-function remember(j,ok,why){var src=j.src||j.text,e=MEM.filter(function(x){return x.src===src&&x.model===j.r.model})[0];
+function rememberJob(j,ok,why){var src=j.src||j.text,e=MEM.filter(function(x){return x.src===src&&x.model===j.r.model})[0];
  if(e){e.ok=ok;e.n++;e.t=Date.now();e.why=why||"";e.enh=j.text}else MEM.push({src:src,enh:j.text,model:j.r.model,lane:j.r.lane,ok:ok,why:why||"",n:1,t:Date.now()});
  msave();paintMem();tlog("mem",(ok?"remembered success: ":"remembered failure: ")+j.r.model+(why?" ("+why+")":""))}
 function startJob(j){var paid=j.r.lane==="agy"||j.r.lane==="grok"||j.r.lane==="api",d=new Date().toDateString(),cap=+CFG.cap;if(isNaN(cap)||CFG.cap===undefined)cap=5;if(MS.day!==d){MS.day=d;MS.paid=0}
@@ -851,14 +851,14 @@ function layoutSettings(b0,b){var P={},order=[],cur=null,wrap=document.createEle
 $('gear').onclick=function(e){e.stopPropagation();openSettings()};
 $('sfile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;f.text().then(function(t){var o=JSON.parse(t);if(!o||typeof o!=='object')throw 0;SCH.forEach(function(r){if(typeof r!=='string'&&r.k in o&&SECRET.indexOf(r.k)<0&&r.k!=='root'&&typeof o[r.k]!=='object')setv(r,o[r.k])});say('Settings imported.','sys')}).catch(function(){say('That file is not a Maistro settings export.','sys')})};
 function tick(j){if(j.state!=="running")return;setTimeout(function(){if(j.state!=="running")return;
- if(S.sess&&CFG.hold!==false){j.state="waiting";paint();return}j.i++;tlog("out","job "+j.id+" stage "+Math.min(j.i,STAGES.length)+"/"+STAGES.length+": "+STAGES[Math.min(j.i,STAGES.length)-1]+" complete");if(j.i>=STAGES.length){j.state="done";remember(j,true);say("Job "+j.id+" finished. Sample demo ready in the Demo tab.","a")}paint();tick(j)},(+CFG.stage||900))}
+ if(S.sess&&CFG.hold!==false){j.state="waiting";paint();return}j.i++;tlog("out","job "+j.id+" stage "+Math.min(j.i,STAGES.length)+"/"+STAGES.length+": "+STAGES[Math.min(j.i,STAGES.length)-1]+" complete");if(j.i>=STAGES.length){j.state="done";rememberJob(j,true);say("Job "+j.id+" finished. Sample demo ready in the Demo tab.","a")}paint();tick(j)},(+CFG.stage||900))}
 function paintTasks(){var T=$("tasks");if(!S.jobs.length){T.innerHTML="<p class='why' style='padding:8px'>Nothing queued. Describe a task and press Queue.</p>";return}T.innerHTML="";
  S.jobs.slice().reverse().forEach(function(j){var d=document.createElement("div");d.className="t";
   d.innerHTML="<b><i class='dot "+j.state+"'></i><span>"+esc(j.text.split("\n")[0].replace(/^Goal:\s*/,"").slice(0,48))+"</span><small>"+ago(j.t)+"</small></b><small>Runs on "+LANE[j.r.lane]+" \u2022 "+j.r.model+"</small><small>"+(j.state==="refused"?esc(j.why):j.state==="running"?"Stage: "+STAGES[j.i]:j.state==="waiting"&&S.sess?"Held while a session is open":j.state)+"</small>";
   var r=document.createElement("div");r.className="row";var b=function(t,f,c){var x=document.createElement("button");x.type="button";x.className="btn sm "+(c||"");x.textContent=t;x.onclick=f;r.appendChild(x)};
-  if(j.state==="waiting")b("Approve",function(){startJob(j)},"pri"),b("Reject",function(){j.state="rejected";remember(j,false,"rejected by you");paint()});
+  if(j.state==="waiting")b("Approve",function(){startJob(j)},"pri"),b("Reject",function(){j.state="rejected";rememberJob(j,false,"rejected by you");paint()});
   if(j.state==="running")b("Pause",function(){j.state="waiting";paint()});
-  if(j.state==="done"){b("Worked",function(){remember(j,true,"confirmed");say("Remembered as a success.","sys")},"pri");b("Failed, retry",function(){remember(j,false,"marked failed");var n=queue(j.text,j.src);say("Remembered the failure. Requeued on "+n.r.model+".","sys")})}
+  if(j.state==="done"){b("Worked",function(){rememberJob(j,true,"confirmed");say("Remembered as a success.","sys")},"pri");b("Failed, retry",function(){rememberJob(j,false,"marked failed");var n=queue(j.text,j.src);say("Remembered the failure. Requeued on "+n.r.model+".","sys")})}
   d.appendChild(r);T.appendChild(d)})}
 
 /* ---------- session ---------- */
@@ -999,9 +999,9 @@ function sendLog(){if(typeof ghTok!=="function"||!ghTok())return;var id=(typeof 
 window.onerror=function(msg,src,line){try{mlog("script error",msg+" @"+line)}catch(e){}};
 function vmsg(t){$("vmsg").textContent=t}
 function hideGate(){var g=$("gate");g.hidden=true;g.style.display="none"}
-function showGate(){var g=$("gate");g.hidden=false;g.style.display="";paintRecent()}
+function showGate(){var g=$("gate");g.hidden=false;g.style.display="";paintRecentUsers()}
 function remember(h){if(!h||h==="local")return;var r=[];try{r=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}r=[h].concat(r.filter(function(x){return x!==h}));try{localStorage.setItem("maistro.recent",JSON.stringify(r.slice(0,8)))}catch(e){}}
-function paintRecent(){var box=$("grecent");if(!box)return;box.innerHTML="";var known=["drew","jato","kreatch","rafael"],recent=[];try{recent=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}var list=[];recent.concat(known).forEach(function(h){if(list.indexOf(h)<0)list.push(h)});list.forEach(function(h){var b=document.createElement("button");b.type="button";b.className="btn sm"+(h==="drew"?" pri":"");b.textContent=h+(h==="drew"?" · owner":"");b.onclick=function(){quickIn(h)};box.appendChild(b)})}
+function paintRecentUsers(){var box=$("grecent");if(!box)return;box.innerHTML="";var known=["drew","jato","kreatch","rafael"],recent=[];try{recent=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}var list=[];recent.concat(known).forEach(function(h){if(list.indexOf(h)<0)list.push(h)});list.forEach(function(h){var b=document.createElement("button");b.type="button";b.className="btn sm"+(h==="drew"?" pri":"");b.textContent=h+(h==="drew"?" · owner":"");b.onclick=function(){quickIn(h)};box.appendChild(b)})}
 function quickIn(h){$("gh").value=h;mlog("quick login",h);if({drew:1,jato:1,kreatch:1,rafael:1}[h]){$("gp").value="Password1";$("gin").click();return}remember(h);enter({handle:h})}
 function enter(a){ME=a;hideGate();$("who").textContent=a.handle;$("who").hidden=false;$("out").hidden=false;$("gp").value="";remember(a.handle);try{if($("rem").checked)localStorage.setItem("maistro.me",JSON.stringify({handle:a.handle,uid:a.uid||UID||null,role:a.role||""}));else localStorage.removeItem("maistro.me")}catch(e){}paintSess();say("Signed in as "+a.handle+(a.handle==="local"?" (this device only).":"."),"sys");mlog("entered",a.handle)}
 var SEED={"users": [{"handle": "drew", "salt": "U6h7TjBHrnS3sP7u1Vjywg==", "hash": "BnQ7dZUcUcV47fwg1F4ewzHrBWzz/o9RRYp0wz7NOAI=", "iter": 250000, "role": "owner", "created": 1795774988627}, {"handle": "jato", "salt": "3JEY9q4INlT1dcW5Rj2bNQ==", "hash": "MazsPwsx/993pOirZBShieTAygNi8xuKi1OodpJtb7E=", "iter": 250000, "role": "member", "created": 1795773786395}, {"handle": "kreatch", "salt": "dZJICDjrsJIpWWQAUP//Xw==", "hash": "LfuA69YUy91aue+z8Ago6jCTf1gjpsYipzbrwEuaen0=", "iter": 250000, "role": "member", "created": 1795773786495}, {"handle": "rafael", "salt": "Nze1Rc5n/GhzGtYF1o0zVg==", "hash": "fTZppWwItHkDiaSc5ddeYePw+LjkFzXtL0RU+EIufOA=", "iter": 250000, "role": "member", "created": 1795773786595}]};
@@ -1009,7 +1009,7 @@ function localUsers(){try{return JSON.parse(localStorage.getItem("maistro.accoun
 function saveLocalUser(rec){var all=localUsers().filter(function(u){return u.handle!==rec.handle});all.push(rec);try{localStorage.setItem("maistro.accounts",JSON.stringify(all))}catch(e){}}
 function loadUsers(){return ghGet("lists/users.json").then(function(d){var remote=(d&&d.users)||[],by={};(SEED.users||[]).concat(localUsers()).forEach(function(u){if(u&&u.handle)by[u.handle]=u});remote.forEach(function(u){if(u&&u.handle)by[u.handle]=u});return Object.keys(by).map(function(k){return by[k]})}).catch(function(){var by={};(SEED.users||[]).concat(localUsers()).forEach(function(u){if(u&&u.handle)by[u.handle]=u});return Object.keys(by).map(function(k){return by[k]})})}
 function saveUsers(users){return ghPut("lists/users.json",{users:users,updated:Date.now()},"users")}
-function ready(){$("gform").hidden=false;$("gskip").hidden=false;gmsg("Sign in, or tap a recent user.");paintRecent()}
+function ready(){$("gform").hidden=false;$("gskip").hidden=false;gmsg("Sign in, or tap a recent user.");paintRecentUsers()}
 if(window.claude&&claude.use){Promise.all([claude.use("db"),claude.use("user")]).then(function(r){DB=r[0];return r[1]?r[1].id():null}).then(function(id){UID=id;ready();auto()},function(){ready();auto()})}else{ready();auto()}
 function auto(){if(!SAVED||!SAVED.handle||ME)return;if(SAVED.handle==="local")return enter({handle:"local"});enter({handle:SAVED.handle,uid:SAVED.uid||null})}
 $("gskip").onclick=function(){enter({handle:"local"})};
@@ -1233,7 +1233,7 @@ function llmFor(j){var m=j.r.model,pv=PV.filter(function(p){var c=AI[p.id];retur
 function runAgent(j){var eng=$('eng').value,l=llmFor(j),h={'Content-Type':'application/json',Authorization:'Bearer '+BR.token};j.state='running';j.i=0;paint();
  if($('term').hidden&&!document.body.classList.contains('simple'))$('tbtn').click();tlog('think','job '+j.id+': agent on '+(eng==='ue'?'Unreal':'Unity')+' using '+l.model);
  var ev=function(e){if(e.k==='think')tlog('think',e.t);else if(e.k==='out'){tlog('out',e.t);j.i=Math.min(j.i+1,STAGES.length-1)}else if(e.k==='err')tlog('err',e.t);
-  else if(e.k==='done'){if(e.t==='ok'){j.state='done';j.i=STAGES.length;remember(j,true);say('Job '+j.id+' finished in '+(eng==='ue'?'Unreal':'Unity')+'.','a')}else{j.state='rejected';remember(j,false,'agent stopped early');say('Job '+j.id+' stopped before finishing. See the terminal.','a')}}paint()};
+  else if(e.k==='done'){if(e.t==='ok'){j.state='done';j.i=STAGES.length;rememberJob(j,true);say('Job '+j.id+' finished in '+(eng==='ue'?'Unreal':'Unity')+'.','a')}else{j.state='rejected';rememberJob(j,false,'agent stopped early');say('Job '+j.id+' stopped before finishing. See the terminal.','a')}}paint()};
  fetch(BR.url+'/agent',{method:'POST',headers:h,body:JSON.stringify({goal:j.text,engine:eng,steps:+CFG.asteps||8,llm:l})}).then(function(r){var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
   return(function pump(){return rd.read().then(function(x){if(x.done)return;buf+=dec.decode(x.value,{stream:true});var i;while((i=buf.indexOf('\n'))>=0){var ln=buf.slice(0,i);buf=buf.slice(i+1);try{ev(JSON.parse(ln))}catch(z){}}return pump()})})()
  }).catch(function(e){ev({k:'done',t:'fail'});tlog('err','agent connection lost: '+e.message)})}
