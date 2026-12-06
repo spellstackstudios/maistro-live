@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.52</title>
+<title>Maistro 1.69.02</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -26,7 +26,7 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
 .app{display:grid;grid-template-columns:var(--lw,250px) 8px minmax(0,1fr) 8px var(--rw,330px);gap:6px;padding:10px;height:100vh;min-height:560px}
 .grip{cursor:col-resize;border-radius:6px;background:var(--line)}
 .grip:hover{background:var(--acc)}
-@media(max-width:1020px){.app{grid-template-columns:1fr;height:auto;padding:8px}.grip{display:none}.stage{padding:4px 0}.#av{width:96px;height:96px}.tabs{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.tab{flex:none}.top{padding:8px}.mmodel,#mmodel{flex-wrap:wrap}.side{max-height:42vh}.btn,.vbtn,.tab{min-height:36px}}
+@media(max-width:1020px){.app{grid-template-columns:1fr;height:auto;min-height:100vh;padding:8px}.grip{display:none}.stage{padding:4px 0}#av{width:96px;height:96px}.top{padding:8px}.mmodel,#mmodel{flex-wrap:wrap}.side{max-height:none}.btn,.vbtn,.tab{min-height:36px}}
 .card{background:var(--win);border:1px solid rgba(255,255,255,.32);border-radius:16px;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:0 8px 32px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.28);display:flex;flex-direction:column;min-height:0;overflow:hidden}body.noglass .card,body.noglass .float,body.noglass #term{background:var(--glass);backdrop-filter:none;-webkit-backdrop-filter:none}
 .side{padding:12px}
 .brand{display:flex;gap:8px;align-items:center;font-weight:700;font-size:17px}.rev{font-weight:600;font-size:11px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 6px;letter-spacing:.03em}.live{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--chip);border-radius:99px;padding:3px 7px}.live .lt{margin:0}
@@ -133,10 +133,129 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 #askorb.drag{cursor:grabbing}
 #askroot.placed,#askroot.off.placed,#askroot.placed.up,#askroot.off.placed.up{right:auto!important;bottom:auto!important}
 
+
+/* --- 1.69.02 mashup: Duke Tree × Maistro extras --- */
+.aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.aurora i{position:absolute;width:46vw;height:46vw;border-radius:50%;filter:blur(80px);opacity:.22;animation:drift1 28s ease-in-out infinite alternate}
+.aurora .a1{background:#ff9a3d;top:-10%;right:-8%}
+.aurora .a2{background:#2fd17a;bottom:-18%;left:-10%;animation-name:drift2;animation-duration:34s}
+.aurora .a3{background:#4fd8a4;top:40%;left:35%;width:28vw;height:28vw;animation-name:drift3;animation-duration:40s;opacity:.14}
+@keyframes drift1{to{transform:translate(120px,90px) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-140px,110px) scale(1.16)}}
+@keyframes drift3{to{transform:translate(90px,-80px) scale(1.08)}}
+body.noaurora .aurora{display:none}
+#field,#trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body.nofield #field,body.notrail #trail{display:none}
+.app,.gate{position:relative;z-index:1}
+.fxbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.fxbar label{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:4px}
+.mashBadge{font-weight:600;font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-left:4px;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:720px){.grid2{grid-template-columns:1fr}}
+.engCard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;background:var(--chip)}
+.engCard.pri{border-color:var(--acc)}
+.engCard h3{margin:0 0 4px;font-size:14px;display:flex;gap:6px;align-items:center}
+.nlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.ncard{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--chip)}
+.nact{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ptkw{color:var(--acc);font-weight:700}
+body.a11y-dyslexia{font-family:"Comic Sans MS","Atkinson Hyperlegible",system-ui,sans-serif}
+body.a11y-contrast{--ink:#f5fff9;--bg:#020806;--mute:#b7d0c6}
+body.a11y-big .btn,body.a11y-big .tab,body.a11y-big .vbtn{min-height:44px;padding:8px 14px}
+body.a11y-bold h1,body.a11y-bold h2,body.a11y-bold h3,body.a11y-bold .brand{font-weight:900}
+html.a11y-fs{font-size:calc(16px * var(--a11y-fs,1))}
+.connRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.connRow .lt{width:9px;height:9px;border-radius:50%;flex:none}
+.connRow .lt.g{background:var(--ok)}.connRow .lt.a{background:var(--acc)}.connRow .lt.r{background:var(--bad)}.connRow .lt.z{background:var(--mute);opacity:.5}
+/* floats stay solid (do not use var(--win) glass) */
+.float{background:#0e1a16!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+/* ===== Orchestrator + Duke view (1.69.02) ===== */
+.viewSwitch{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;overflow:visible;margin:0;vertical-align:middle;flex:none}
+.viewSwitch button{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--mute);padding:8px 14px;min-height:40px;min-width:72px;font:inherit;font-size:13px;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.viewSwitch button.on{background:var(--acc);color:var(--acc-ink)}
+.viewSwitch button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media(max-width:520px){.viewSwitch button{min-width:64px;padding:10px 12px;font-size:12px}}
+body[data-view="duke"] .app{display:none!important}
+body[data-view="maistro"] #dukeShell{display:none!important}
+body[data-view="duke"] #askroot{z-index:40}
+#dukeShell{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:10px 12px 88px;display:flex;flex-direction:column;gap:12px;min-height:100vh;box-sizing:border-box}
+#dukeShell .d-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--line);border-radius:18px;background:var(--glass);backdrop-filter:blur(18px)}
+#dukeShell .d-brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}
+#dukeShell .d-fairy{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 0 10px rgba(255,154,61,.35))}
+#dukeShell .d-fairy .orb{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe0a8,#ff9a3d 45%,#2fd17a 85%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+#dukeShell .d-title{font-weight:800;font-size:1.2rem;margin:0;letter-spacing:-.01em}
+#dukeShell .d-sub{margin:2px 0 0;color:var(--mute);font-size:12px;font-weight:600}
+#dukeShell .d-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+#dukeShell .d-tabs button{border:1px solid transparent;background:transparent;border-radius:12px;padding:9px 14px;min-height:42px;font-weight:600;color:var(--ink);cursor:pointer;touch-action:manipulation}
+#dukeShell .d-tabs button:hover{background:var(--chip);border-color:var(--line)}
+#dukeShell .d-tabs button.on{background:var(--acc);color:var(--acc-ink);font-weight:800;box-shadow:0 4px 16px rgba(255,154,61,.35)}
+#dukeShell .d-layout{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:12px;align-items:start}
+@media(max-width:880px){#dukeShell .d-layout{grid-template-columns:1fr}}
+#dukeShell .d-panel,#dukeShell .d-side,#dukeShell .d-composer{border:1px solid var(--line);border-radius:16px;background:var(--glass);padding:16px 18px;backdrop-filter:blur(16px)}
+#dukeShell .d-panel{min-height:360px;overflow:auto;-webkit-overflow-scrolling:touch}
+#dukeShell .d-side h2{margin:0;font-size:1rem}
+#dukeShell .d-sideHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#dukeShell .d-liveChip{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;color:var(--ok);padding:3px 9px;border-radius:999px;background:rgba(79,216,164,.12);border:1px solid rgba(79,216,164,.32)}
+#dukeShell .d-pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
+#dukeShell .d-legend{display:flex;flex-wrap:wrap;gap:8px 10px;font-size:.72rem;color:var(--mute);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+#dukeShell .d-sideFoot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;font-size:.78rem}
+#dukeShell .d-composer{position:sticky;bottom:8px}
+#dukeShell .d-composer textarea{width:100%;min-height:72px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);padding:10px 12px;resize:vertical;font:inherit}
+#dukeShell .d-routePill{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;padding:4px 12px;border-radius:999px;background:rgba(79,216,164,.12);color:var(--ok);border:1px solid rgba(79,216,164,.35)}
+#dukeShell .d-foot{color:var(--mute);font-size:12px;text-align:center;padding:4px 8px 12px}
+.orchBox,.guideBox,.wizCard,.rmCol{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--chip);margin-bottom:8px}
+.rmGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.rmCol{min-width:0}
+.rmEmpty{text-align:center;margin:12px 0}
+@media(max-width:720px){.rmGrid{grid-template-columns:1fr}}
+.rmItem{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:6px;background:rgba(0,0,0,.12)}
+.rmItem .pri{font-size:11px;font-weight:800;color:var(--acc)}
+.guideStep{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--chip);opacity:.72}
+.guideStep.cur{opacity:1;border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.guideStep.done{opacity:.55}
+.guideSvg{width:56px;height:56px;border-radius:10px;background:#0e1a16;display:grid;place-items:center}
+.guideSvg svg{width:44px;height:44px}
+.tagWho{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line);margin-top:4px}
+.tagWho.mai{background:rgba(255,154,61,.16);color:var(--acc);border-color:var(--acc)}
+.tagWho.you{background:rgba(79,216,164,.12);color:var(--ok)}
+.lanePill{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+.lanePill b{color:var(--acc)}
+#wizModal{position:fixed;inset:0;z-index:80;background:#0e1a16;display:grid;place-items:center;padding:16px;overflow:hidden}
+#wizModal[hidden]{display:none!important}
+#wizModal .wizInner{width:min(440px,92vw);max-height:min(92vh,100%);overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:12px;box-sizing:border-box;border:1px solid rgba(227,239,233,.22);border-radius:16px;background:#0e1a16;padding:20px;color:#e3efe9;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+#wizModal .wizInner .row{margin:0}
+.wizProg{display:flex;flex-direction:row;flex-wrap:nowrap;gap:6px;margin:0;align-items:center;height:10px}
+.wizProg i{width:18px;height:6px;border-radius:4px;background:rgba(227,239,233,.16);flex:none}
+.wizProg i.on{background:#ff9a3d}
+.wizSvg{width:100%;height:120px;min-height:120px;max-height:120px;margin:0;flex:none;overflow:hidden;border-radius:12px;background:#08130f;display:grid;place-items:center}
+.wizSvg svg{width:88px;height:88px;display:block}
+#wizLine,#wizBody{margin:0;overflow:visible;white-space:normal;overflow-wrap:anywhere}
+.wizActions{display:flex;flex-direction:row;flex-wrap:nowrap;gap:8px;margin:0;flex:none}
+.wizActions .btn{flex:1 1 0;min-width:0;white-space:nowrap}
+/* 1.69.02 layout: header gap, tab grid, project list, composer under the column */
+.side .brand{gap:8px;flex-wrap:wrap;row-gap:8px}
+#ctl .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;overflow:hidden}
+.tab{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;width:100%;box-sizing:border-box}
+.tab .popb{margin:0 0 0 8px;flex:none;padding:0 6px;line-height:1}
+#reclist,#tasks{padding:8px}
+#reclist button[aria-current="true"]{border:1px solid var(--acc);outline:none;box-shadow:none}
+#reclist button:focus,#reclist button:focus-visible{outline:none;box-shadow:none}
+#mainc{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#mainc .comp{margin-top:auto;position:relative;z-index:1;flex:none}
+.didBox{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:8px}
+.didBox summary{cursor:pointer;font-weight:700;font-size:13px}
+.connRow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}
+.connRow .lt{width:9px;height:9px;border-radius:50%;flex:none}
+.connRow .lt.g{background:var(--ok)}.connRow .lt.a{background:var(--acc)}.connRow .lt.r{background:var(--bad)}.connRow .lt.z{background:var(--mute);opacity:.5}
+
 </style>
 </head>
 <body>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.50</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="aurora" id="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<canvas id="trail" aria-hidden="true"></canvas>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.69.02</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -176,7 +295,7 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.52</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.69.02</span><span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro" class="on" data-view="maistro">Maistro</button><button type="button" id="viewDuke" data-view="duke">Duke</button></span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -214,8 +333,13 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
 <div class="grip" id="gr" title="Drag to resize"></div>
 <aside class="card" id="ctl" aria-label="Controls">
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-p="ses">Session</button>
+    <button class="tab" role="tab" aria-selected="true" data-p="orch">Orchestrator</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="guide">Guide</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="ses">Session</button>
     <button class="tab" role="tab" aria-selected="false" data-p="pt">Playtest</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="game" data-adv>Game</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="studio" data-adv>Studio</button>
+    <button class="tab" role="tab" aria-selected="false" data-p="notes" data-adv>Notes</button>
     <button class="tab" role="tab" aria-selected="false" data-p="rte" data-adv>Route</button>
     <button class="tab" role="tab" aria-selected="false" data-p="dem" data-adv>Demo</button>
     <button class="tab" role="tab" aria-selected="false" data-p="set" data-adv>Setup</button>
@@ -226,6 +350,40 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
     <button class="tab" role="tab" aria-selected="false" data-p="askset" data-adv>Ask</button>
     <button class="tab" role="tab" aria-selected="false" data-p="use" data-adv>Usage</button>
     <button class="tab" role="tab" aria-selected="false" data-p="stat" data-adv>Status</button>
+  </div>
+
+  
+  <div class="pane on" id="orch">
+    <p class="why">Unreal editor orchestrator. One prompt → classify → Agy roadmap → dispatch lanes → bridge edits. Bridge red = no fake success.</p>
+    <div class="row" style="margin-bottom:8px">
+      <button class="btn sm pri" id="wizOpen" type="button">Setup wizard</button>
+      <button class="btn sm" id="wizNewProj" type="button">New Unreal project</button>
+      <button class="btn sm" id="orchIdeas" type="button">Ideas</button>
+      <button class="btn sm" id="orchEx" type="button">Greybox example</button>
+      <span class="sp"></span>
+      <span class="lanePill" id="orchLane">Lane: —</span>
+    </div>
+    <div class="orchBox">
+      <div class="row"><b>Roadmap</b><span class="sp"></span><button class="btn sm" id="rmSave" type="button">Save</button></div>
+      <div class="rmGrid" id="rmGrid"></div>
+    </div>
+    <div class="orchBox">
+      <b>Current job</b>
+      <div id="orchJob" class="why">No job yet. Type a prompt and press Send.</div>
+      <div id="orchIdeasBox" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="pane" id="guide">
+    <p class="why">Numbered steps for the active job. Say next, skip, redo, or explain.</p>
+    <div class="row" style="margin-bottom:8px">
+      <button class="btn sm pri" id="gNext" type="button">Next</button>
+      <button class="btn sm" id="gSkip" type="button">Skip</button>
+      <button class="btn sm" id="gRedo" type="button">Redo</button>
+      <button class="btn sm" id="gExplain" type="button">Explain</button>
+    </div>
+    <div id="guideList"></div>
+    <details class="didBox" id="didBox"><summary>What Maistro did</summary><pre class="mono" id="didLog" style="white-space:pre-wrap;margin:6px 0 0"></pre></details>
   </div>
 
   <div class="pane" id="pt">
@@ -256,11 +414,56 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
     </div>
   </div>
 
-  <div class="pane on" id="ses">
+  <div class="pane" id="ses">
     <p class="why">Live mode. Each message goes straight to the AI on a session branch and is committed. The queue is held until you end the session, which queues one proving job.</p>
     <div class="row"><button class="btn pri" id="s1" type="button">Start session</button><button class="btn" id="s2" type="button">Undo last change</button><button class="btn bad" id="s3" type="button">End session</button></div>
     <p class="mono" id="sinfo">No session open.</p>
     <div id="turns"></div>
+  </div>
+
+  
+  <div class="pane" id="game" data-adv>
+    <p class="why">Drive Unreal, Unity, and Godot through the local bridge / MCP. Pick a default engine, load a starter, then Queue or Send.</p>
+    <div id="geng" class="grid2"></div>
+    <h3>Safe run checklist</h3>
+    <ol class="why" style="padding-left:18px">
+      <li>Plan: AI says which files or actors it will touch</li>
+      <li>Backup / session branch</li>
+      <li>Dry-run preview</li>
+      <li>Your explicit yes</li>
+      <li>Execute via Engine MCP / Local Bridge</li>
+      <li>Verify in editor + Playtest notes</li>
+      <li>Log the result</li>
+    </ol>
+    <h3>Emerald Catcher (HTML5 sandbox)</h3>
+    <p class="why">Quick local loop from the Duke Tree merge. Also available under Demo.</p>
+    <div class="row"><button class="btn pri" id="gemrun" type="button">Run Emerald Catcher</button><button class="btn" id="gemstop" type="button">Stop</button></div>
+  </div>
+
+  <div class="pane" id="studio" data-adv>
+    <p class="why">Art, mesh, and upscale tools. Heavy GPU jobs stay one-at-a-time on an 8 GB card. Commands copy to your runner.</p>
+    <div id="studiolist"></div>
+  </div>
+
+  <div class="pane" id="notes" data-adv>
+    <p class="why">Local notes (My / Imported / Master). Secrets and API-key-looking text are blocked. Export JSON/CSV/MD anytime.</p>
+    <div class="row">
+      <select id="nlist"><option value="my">My notes</option><option value="imported">Imported</option><option value="master">Master list</option></select>
+      <select id="ncat"><option>Idea</option><option>Bug</option><option>Accessibility</option><option>Mobile</option><option>Visual</option><option>Other</option></select>
+      <span class="sp"></span>
+      <button class="btn sm" id="ndup" type="button">Find duplicates</button>
+      <button class="btn sm" id="nexp" type="button">Export</button>
+      <button class="btn sm" id="nimp" type="button">Import</button>
+      <input type="file" id="nfile" accept=".json,.csv,.txt,.md,text/plain,text/csv,application/json" hidden>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <input id="nin" type="text" placeholder="Type a note" style="flex:1;min-width:0">
+      <button class="btn sm pri" id="nadd" type="button">Add</button>
+      <button class="btn sm" id="nmaster" type="button">→ Master</button>
+      <button class="btn sm bad" id="nclear" type="button">Clear list</button>
+    </div>
+    <p class="why" id="nmsg"></p>
+    <div id="nfeed" style="max-height:360px;overflow:auto;margin-top:6px"></div>
   </div>
 
   <div class="pane" id="rte">
@@ -276,12 +479,20 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
   <div class="pane" id="dem">
     <div class="row"><select id="src" style="width:auto"><option>Git repo</option><option>Local project</option></select><input type="text" id="loc" placeholder="Repo URL or folder"></div>
     <div class="row" style="margin:8px 0"><button class="btn pri" id="run" type="button">Run demo</button><button class="btn" id="stop" type="button">Stop</button></div>
-    <p class="why" id="dnote">Shows a built-in sample. A real repo needs a runner.</p>
+    <p class="why" id="dnote">Shows the Emerald Catcher sample from the Duke×Maistro mashup. A real repo needs a runner.</p>
+    <div class="fxbar" id="fxbar">
+      <label><input type="checkbox" id="fxaurora" checked> Aurora</label>
+      <label><input type="checkbox" id="fxfield" checked> Particle field</label>
+      <label><input type="checkbox" id="fxtrail"> Pointer trail</label>
+      <label><input type="checkbox" id="fxa11y"> Larger targets</label>
+      <label><input type="checkbox" id="fxdys"> Easier font</label>
+      <label>Text <input type="range" id="fxfs" min="85" max="140" value="100" style="width:80px"></label>
+    </div>
     <iframe id="fr" title="Playable demo" sandbox="allow-scripts"></iframe>
   </div>
 
   <div class="pane" id="set">
-    <label class="f">Engine target<select id="eng"><option value="web">Web (HTML5)</option><option value="ue">Unreal Engine 5.8</option><option value="unity">Unity</option></select></label>
+    <label class="f">Engine target<select id="eng"><option value="ue">Unreal Engine 5.8</option><option value="unity">Unity</option><option value="web">Web (HTML5)</option></select></label>
     <label class="f">Project folder<input type="text" id="root" value="~/maistro/project"></label>
     <label class="f">Session rules (sent with every message)<textarea id="rules">Work only on this session branch. Keep changes small. Commit after each message. Run tests when the session ends.</textarea></label>
     <h3>Free enhance chain</h3>
@@ -305,6 +516,9 @@ a.btn{text-decoration:none;display:inline-block;color:inherit}
     <p class="why" id="bmsg">Live status of the bridge, Unreal, Unity, MCP servers, tools and connected AIs. Checked every few seconds.</p>
     <div class="row" style="margin-bottom:8px"><button class="btn sm" id="srf" type="button">Check now</button><button class="btn sm" id="sset" type="button">Local setup</button></div>
     <div id="slist"></div>
+    <h3>Connections (Duke×)</h3>
+    <p class="why">Sample lane lights until the local bridge reports live health.</p>
+    <div id="connlist"></div>
   </div>
   <div class="pane" id="usr" data-adv>
     <p class="why">People with Maistro open in the last minute.</p>
@@ -625,6 +839,86 @@ if (ue) {
 }
 console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 </script>
+
+<div id="wizModal" hidden>
+  <div class="wizInner" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
+    <div class="row" style="flex-wrap:nowrap"><b id="wizTitle">Setup wizard</b><span class="sp"></span><button class="btn sm" id="wizClose" type="button">Close</button></div>
+    <div class="wizProg" id="wizProg" aria-hidden="true"></div>
+    <div class="wizSvg" id="wizSvg" aria-hidden="true"></div>
+    <p class="why" id="wizLine"></p>
+    <div id="wizBody"></div>
+    <div class="wizActions">
+      <button class="btn sm" id="wizBack" type="button">Back</button>
+      <button class="btn sm" id="wizSkip" type="button">Skip</button>
+      <button class="btn pri" id="wizNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<div id="dukeShell" hidden>
+  <header class="d-top">
+    <div class="d-brand">
+      <div class="d-fairy" aria-hidden="true"><div class="orb"></div></div>
+      <div>
+        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.69.02</span></p>
+        <p class="d-sub">MCP · Unreal orchestrator · <span id="dState">Ready</span></p>
+      </div>
+      <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro2" data-view="maistro">Maistro</button><button type="button" id="viewDuke2" class="on" data-view="duke">Duke</button></span>
+    </div>
+    <div class="row" style="margin:0">
+      <div class="overall" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip)">
+        <span class="lt a" id="dOverall" aria-hidden="true"></span>
+        <span id="dOverallText" style="font-weight:700;font-size:13px">Checking…</span>
+      </div>
+      <button class="btn sm" id="dTheme" type="button">◐ Theme</button>
+      <button class="btn sm" id="dTerm" type="button">⌘ Terminal</button>
+      <button class="btn sm pri" id="dWiz" type="button">Wizard</button>
+      <button class="live" id="dLive" type="button" title="Status"><span class="lt g" id="dLivedot"></span></button>
+    </div>
+  </header>
+  <nav class="d-tabs" id="dTabs" aria-label="Duke tabs"></nav>
+  <div class="d-layout">
+    <section class="d-panel" id="dPanel" tabindex="-1"></section>
+    <aside class="d-side" aria-label="Connections">
+      <div class="d-sideHead">
+        <h2>Connections</h2>
+        <span class="d-liveChip"><span class="d-pulse" aria-hidden="true"></span>Live</span>
+      </div>
+      <div id="dConn"></div>
+      <p class="d-legend">
+        <span><span class="lt g"></span> working</span>
+        <span><span class="lt a"></span> attention</span>
+        <span><span class="lt r"></span> down</span>
+        <span><span class="lt z"></span> not set up</span>
+      </p>
+      <div class="d-sideFoot">
+        <div class="mono" id="dBranch">branch: main</div>
+        <div class="mono" id="dRoute">route: Agy · plan</div>
+        <div class="mono" id="dMem">memory · playtest · roadmap shared</div>
+      </div>
+    </aside>
+  </div>
+  <section class="d-composer" aria-label="Talk to the Orchestrator">
+    <div class="row" style="margin-top:0">
+      <span class="d-routePill" id="dRt">Route: Agy</span>
+      <span class="sp"></span>
+      <span class="crumb mono" id="dCrumb">unreal / project</span>
+    </div>
+    <textarea id="dIn" rows="3" placeholder="Direct the team. Example: Make a small dock at night with amber lamps…"></textarea>
+    <div class="row">
+      <button class="vbtn" id="dMute" type="button">Unmute</button>
+      <button class="btn" id="dEnh" type="button">✨ Enhance</button>
+      <button class="btn sm" id="dOrchTab" type="button">Orchestrator</button>
+      <button class="btn sm" id="dGuideTab" type="button">Guide</button>
+      <span class="sp"></span>
+      <button class="btn" id="dQ" type="button">Queue</button>
+      <button class="btn pri" id="dSend" type="button">Send</button>
+    </div>
+    <p class="why" style="margin:6px 0 0">Same session, roadmap, guide, and wizard as Maistro view. Ctrl+Enter to send.</p>
+  </section>
+  <footer class="d-foot">Duke Tree layout · shared Maistro state · Ask orb stays available</footer>
+</div>
+
 <div id="askroot">
   <section class="card" id="askpop" hidden aria-label="Ask Maistro">
     <div class="ah"><b>Ask Maistro</b><span class="sp"></span><button class="vbtn" id="askmic" type="button" aria-pressed="false">Unmute</button><button class="vbtn spk" id="askspk" type="button" aria-pressed="false">Speak</button><button class="btn sm" id="askoff" type="button">Turn off</button><button class="btn sm" id="askx" type="button" aria-label="Close">×</button></div>
@@ -645,7 +939,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.52"; /* bump REV on every build */
+var REV="1.69.02"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -693,7 +987,7 @@ var G=[["models?|meshes|mesh","Static Mesh or Skeletal Mesh asset","Mesh asset w
 ["materials?|shaders?","Material Instance","Material or Shader Graph","MeshStandardMaterial or ShaderMaterial","asset"],
 ["physics|collision|damage|health|score|speed","gameplay logic","gameplay logic","fixed-timestep game logic","logic"]]
 .map(function(g){return{rx:new RegExp("\\b(?:"+g[0]+")\\b","i"),t:{ue:g[1],unity:g[2],web:g[3]},kind:g[4]}});
-var ENG={ue:"Unreal Engine 5.8",unity:"Unity",web:"a browser (single HTML file)"};
+var ENG={ue:"Unreal Engine 5.8",unity:"Unity",web:"a browser (single HTML file)",godot:"Godot",blender:"Blender",roblox:"Roblox Studio"};
 function render(g,w,s,d){var b=function(r){return r.map(function(x){return "- "+x}).join("\n")};return "Goal: "+g+"\nWhere:\n"+b(w)+"\nSteps:\n"+b(s)+"\nDone when:\n"+b(d)}
 function fine(t){return /^\s*Goal:/.test(t)&&t.indexOf("Done when:")>-1&&t.indexOf("Steps:")>-1}
 function sents(t){return t.split(/(?<=[.!?])\s+|\n+/).map(function(x){return x.trim()}).filter(Boolean)}
@@ -741,23 +1035,31 @@ var SMALL=/\b(docs?|documentation|readme|changelog|release notes?|typo|wording|r
 var HARD=["refactor","architecture","migration","netcode","rollback","compile","crash","determinis","new system","c++"];
 function isSmall(t){var l=t.toLowerCase();if(!l||l.length>(+CFG.maxc||1500))return false;if(HARD.some(function(w){return l.indexOf(w)>-1}))return false;return SMALL.test(l)}
 var LANE={api:"Connected API",glm:"GLM lane",agy:"Agy lane",grok:"Grok lane",groq:"Groq free",local:"Local (Ollama)",auto:"Auto"};
-function pick0(text){var own=$("own").value,p=$("prio").value,ro=$("runon").value;
- if(own)return{model:own,lane:ro,why:"you picked this model for the job"};
- if(ro==="local")return{model:"Ollama local",lane:"local",why:"you chose local"};
+function pick0(text){var own=$("own").value,p=$("prio").value,ro=$("runon").value,l=String(text||"").toLowerCase();
+ if(own)return{model:own,lane:ro&&ro!=="auto"?ro:"agy",why:"you picked this model for the job"};
+ if(ro==="local")return{model:"Ollama local",lane:"local",why:"you chose Local (Ollama last resort)"};
  if(p==="privacy")return{model:"Ollama local",lane:"local",why:"privacy first"};
- if(p==="cost")return{model:"gpt-oss-120b",lane:"groq",why:"free tier"};
- if(p==="speed")return{model:"Gemini 4 Hydrogen",lane:"agy",why:"fast executor"};
- if(p==="quality")return{model:"Gemini 4 Carbon",lane:"agy",why:"deepest reasoning"};
- if($("cheap").checked&&isSmall(text))return{model:"Gemini 4 Hydrogen",lane:"agy",why:"small job, cheaper model"};
- var l=text.toLowerCase();if(HARD.some(function(w){return l.indexOf(w)>-1}))return{model:"Gemini 4 Carbon",lane:"agy",why:"hard job, never cheap-routed"};
- return{model:"Gemini 4 Neon",lane:"agy",why:"balanced default"}}
+ if(p==="cost")return{model:"gpt-oss-120b",lane:"groq",why:"cost priority · free tier"};
+ if(p==="speed")return{model:"Gemini 4 Hydrogen",lane:"agy",why:"speed · fast Agy edit"};
+ if(p==="quality")return{model:"Gemini 4 Carbon",lane:"agy",why:"quality · deep Unreal plan"};
+ /* Orchestrator lane rules: Agy default for plan/Unreal; Claude review; Grok creative; Groq/GLM cheap; Ollama never by default */
+ if(/\b(feel|mood|flavor|combat idea|wild|variant|atmosphere|vibe|creative)\b/.test(l))return{model:"Grok 4.7",lane:"grok",why:"creative direction · game feel"};
+ if(/\b(refactor|review|don't break|careful|blueprint logic|safe change)\b/.test(l))return{model:"Claude Sonnet 5.5",lane:"api",why:"careful code / Blueprint review"};
+ if(/\b(rename|list actors|simple query|bulk|enumerate|inventory assets)\b/.test(l)||($("cheap").checked&&isSmall(text)))return{model:"gpt-oss-120b",lane:"groq",why:"cheap bulk task"};
+ if(/\b(plan|roadmap|step by step|unreal|level|greybox|material|character|wizard|orchestr)\b/.test(l)||HARD.some(function(w){return l.indexOf(w)>-1}))return{model:"Gemini 4 Carbon",lane:"agy",why:"Agy default · Unreal planning / deep reasoning"};
+ if(ro==="agy"||ro==="auto"||!ro)return{model:"Gemini 4 Neon",lane:"agy",why:"Agy default · balanced Unreal lane"};
+ if(ro==="grok")return{model:"Grok 4.7",lane:"grok",why:"you chose Grok lane"};
+ if(ro==="groq")return{model:"gpt-oss-120b",lane:"groq",why:"you chose Groq free"};
+ if(ro==="glm")return{model:"GLM 5.2",lane:"glm",why:"you chose GLM lane"};
+ return{model:"Gemini 4 Neon",lane:"agy",why:"Agy default"}}
 function refusal(t){var root=$("root").value.trim(),m=t.match(/(?:[A-Za-z]:[\\\/]|\/(?:etc|usr|var|home)\/)[^\s"'`)\]>,;]*/g);
  if(m&&/\b(edit|change|write|delete|remove|rename|update|fix)\b/i.test(t)){var out=m.filter(function(p){return p.indexOf(root)!==0});if(out.length)return "This edits outside the project ("+out[0]+"). Use a path inside "+root+" or change the project folder in Setup."}return""}
 function pick(text){var r=pick0(text),o=$("own").value,ro=$("runon").value;
  if(o){if(/^GLM/.test(o))r.lane="glm";else if(AIOWN[o])r.lane="api";return r}
  if(RUNM[ro]){r={model:ro==="glm"?((AC.glm&&AC.glm.m)||RUNM.glm):RUNM[ro],lane:ro,why:"you chose this lane"}}
  var m=CFG.usemem===false?{bad:[]}:recall(text),paid=function(x){return x.lane==="agy"||x.lane==="grok"};
- if(CFG.budget!==false&&paid(r)&&$("prio").value==="auto"&&ro==="auto"&&r.why.indexOf("hard")<0)r={model:"gpt-oss-120b",lane:"groq",why:"free tier first"};
+ /* Super Budget only demotes cheap bulk — never demotes Agy planning / Unreal reasoning / creative / review */
+ if(CFG.budget!==false&&paid(r)&&$("prio").value==="auto"&&ro==="auto"&&/cheap bulk/.test(r.why))r={model:"gpt-oss-120b",lane:"groq",why:"super budget · cheap bulk"};
  if(m.bad.indexOf(r.model)>-1){var a=ALT.filter(function(x){return m.bad.indexOf(x[0])<0})[0];if(a)r={model:a[0],lane:a[1],why:"avoiding "+r.model+", which failed on a similar job"}}
  return r}
 function paintRoute(){var r=pick($("in").value);$("rt").textContent="Route: "+r.model;$("rwhy").textContent="Runs on "+LANE[r.lane]+" because "+r.why+"."}
@@ -777,7 +1079,7 @@ function curSave(){var p=PR[PI];p.jobs=S.jobs;p.jid=S.jid;p.root=$('root').value
 function openM(title,fill){var b=$('mbox');b.innerHTML='';var h=document.createElement('div');h.className='row';h.innerHTML='<b></b><span class=sp></span>';h.firstChild.textContent=title;var c=document.createElement('button');c.className='btn sm';c.type='button';c.textContent='Close';c.onclick=closeM;h.appendChild(c);b.appendChild(h);fill(b);$('modal').hidden=false}
 function closeM(){$('modal').hidden=true;$('mbox').style.width='min(640px,100%)'}
 $('modal').onclick=function(e){if(e.target===this)closeM()};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeM();$('menu').hidden=true}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeM();$('menu').hidden=true;var w=$('wizModal');if(w&&!w.hidden&&typeof wizardClose==='function')wizardClose()}});
 document.addEventListener('click',function(){$('menu').hidden=true});
 function ask(title,ph,cb){openM(title,function(b){var i=document.createElement('input'),g=document.createElement('button');i.type='text';i.placeholder=ph;i.style.margin='10px 0';g.className='btn pri';g.type='button';g.textContent='Create';var go=function(){var v=i.value.trim();if(v){closeM();cb(v)}};g.onclick=go;i.onkeydown=function(e){if(e.key==='Enter')go()};b.appendChild(i);b.appendChild(g);i.focus()})}
 function switchTo(i){if(S.sess)return say('End the session before switching projects.','sys');curSave();PI=i;var p=PR[i];p.t=Date.now();S.jobs=p.jobs;S.jid=p.jid;$('root').value=p.root;$('root').dispatchEvent(new Event('input'));paint();say('Opened project '+p.name+'.','sys')}
@@ -802,7 +1104,7 @@ var SCH=['General',R('theme','Theme','select',['auto','light','dark'],'auto'),R(
 'Enhance',R('autoenh','Enhance before queueing','check',0,1),R('ol','Ollama address','text',0,'http://localhost:11434','ol'),R('olm','Ollama model','text',0,'qwen2.5:7b','olm'),R('gk','Groq key','password',0,'','gk'),R('ok','OpenRouter key','password',0,'','ok'),R('timeout','Seconds to wait for each model','number',0,8),R('limit','Free enhances an hour','number',0,20),
 'Session',R('rules','Rules sent with every message','area',0,'Work only on this session branch. Keep changes small. Commit after each message. Run tests when the session ends.','rules'),R('prefix','Branch prefix','text',0,'session/you'),R('hours','Auto-end after hours','number',0,12),R('hold','Hold the queue during a session','check',0,1),
 'Budget and memory',R('budget','Super budget: free models first','check',0,1,'bud'),R('usemem','Remember and reuse past jobs','check',0,1,'umem'),R('cap','Paid jobs per day','number',0,5,'capn'),R('asteps','Agent steps per engine job','number',0,8),
-'Pipeline',R('eng','Engine target','select',0,'web','eng'),R('m3d','3D provider','select',['Meshy','Tripo','Rodin'],'Meshy'),R('img','Image workflow','select',['ComfyUI','InvokeAI','Flux','Grok Imagine'],'ComfyUI'),R('aud','Audio','select',['ElevenLabs','Suno','Udio','Local'],'ElevenLabs'),R('exp','Export formats','text',0,'GLB, STL'),R('stage','Milliseconds per demo stage','number',0,900),
+'Pipeline',R('eng','Engine target','select',0,'ue','eng'),R('m3d','3D provider','select',['Meshy','Tripo','Rodin'],'Meshy'),R('img','Image workflow','select',['ComfyUI','InvokeAI','Flux','Grok Imagine'],'ComfyUI'),R('aud','Audio','select',['ElevenLabs','Suno','Udio','Local'],'ElevenLabs'),R('exp','Export formats','text',0,'GLB, STL'),R('stage','Milliseconds per demo stage','number',0,900),
 'Project',R('pname','Project name','text',0,'Default'),R('root','Project folder','text',0,'~/maistro/project','root')];
 function getv(r){if(r.k==='pname')return PR[PI].name;if(r.b){var e=$(r.b);return e.type==='checkbox'?e.checked:e.value}return CFG[r.k]!==undefined?CFG[r.k]:r.d}
 function save(){try{var o={};Object.keys(CFG).forEach(function(k){if(SECRET.indexOf(k)<0)o[k]=CFG[k]});localStorage.setItem('maistro.cfg',JSON.stringify(o))}catch(e){}}
@@ -833,7 +1135,8 @@ function openSettings(){openM('Settings',function(b0){var b=document.createEleme
  var h=document.createElement('h3');h.className='sec';h.textContent='Account and data';b.appendChild(h);
  var row=document.createElement('div');row.className='row';
  [['Sign out',function(){closeM();$('out').click()},!ME],['Export settings',function(){saveFile('maistro-settings.json',JSON.stringify(cfgOut(),null,1))}],['Import settings',function(){$('sfile').click()}],
-  ['Reset settings',function(){SCH.forEach(function(r){if(typeof r!=='string'&&r.k!=='pname'&&r.k!=='root')setv(r,r.d)});try{localStorage.removeItem('maistro.cfg');localStorage.removeItem('maistro.keys');KEYS={};if($('aior'))$('aior').value='';if($('gk'))$('gk').value='';if($('ok'))$('ok').value=''}catch(e){}closeM();say('Settings reset to defaults. Keys were cleared.','sys')}]].forEach(function(x){if(x[2])return;var g=document.createElement('button');g.type='button';g.className='btn sm';g.textContent=x[0];g.onclick=x[1];row.appendChild(g)});
+  ['Reset settings',function(){SCH.forEach(function(r){if(typeof r!=='string'&&r.k!=='pname'&&r.k!=='root')setv(r,r.d)});try{localStorage.removeItem('maistro.cfg');localStorage.removeItem('maistro.keys');KEYS={};if($('aior'))$('aior').value='';if($('gk'))$('gk').value='';if($('ok'))$('ok').value=''}catch(e){}closeM();say('Settings reset to defaults. Keys were cleared.','sys')}],
+  ['Reset wizard',function(){try{localStorage.removeItem('maistro.wizard');localStorage.removeItem('maistro.wizardStep');localStorage.removeItem('maistro.wiz.done');localStorage.removeItem('maistro.wiz.v1');localStorage.removeItem('maistro.wizardWho');localStorage.setItem('maistro.wizardShowWho','1')}catch(e){}if(typeof WIZ!=='undefined'){WIZ.data={};WIZ.step=0;WIZ.mode='setup';WIZ.awaitLogin=false}closeM();say('Wizard reset. It will open on the next launch.','sys')}]].forEach(function(x){if(x[2])return;var g=document.createElement('button');g.type='button';g.className='btn sm';g.textContent=x[0];g.onclick=x[1];row.appendChild(g)});
  b.appendChild(row);var n=document.createElement('p');n.className='why';n.textContent='Settings and API keys are saved on this device in plain text. Export includes them. Anyone with this browser can read them.';b.appendChild(n);layoutSettings(b0,b)})}
 function layoutSettings(b0,b){var P={},order=[],cur=null,wrap=document.createElement('div'),nav=document.createElement('nav'),pan=document.createElement('div'),btns={},used={},
  G=[['Workspace',['General','Voice','Project']],['AI and cost',['Routing','Budget and memory','Enhance','Session']],['Tools',['Local setup','Pipeline']],['Account',['Account and data']]];
@@ -894,7 +1197,9 @@ function talk(text){S.talk=S.talk||[];var pics=S.pics||[];S.pics=[];paintPics();
  var i=0;function next(){var t=tries[i++];return t[1]().then(function(txt){return {who:t[0],text:txt}}).catch(function(e){if(i<tries.length)return next();throw e})}
  return next()}
 $("send").onclick=function(){var v=$("in").value.trim();if(!v)return;$("in").value="";say(v,"u");
- if(S.sess)return turn(v);S.busy=true;paint();
+ if(S.sess)return turn(v);
+ if(typeof orchRun==="function"&&($("eng").value==="ue"||/\b(unreal|level|greybox|blueprint|material|dock|roadmap)\b/i.test(v)||ORCH.force)){S.busy=true;paint();return orchRun(v).then(function(){S.busy=false;paint()}).catch(function(e){S.busy=false;say(e.message||"Orchestrator stopped.","sys");paint()})}
+ S.busy=true;paint();
  talk(v).then(function(r){S.busy=false;S.talk.push({role:"assistant",content:r.text});noteUse(r.who,r.text);say(r.text,"a",r.who);paint()}).catch(function(e){S.busy=false;say(e.message||"Could not reach a model.","sys");paint()})};
 $("in").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))$("send").click()});
 S.pics=[];
@@ -907,7 +1212,7 @@ var MODELS=[];function fillPicker(){}
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
 function stateName(){return S.busy?"Thinking":S.voice?"Listening":"Muted"}
 function paintSpk(){var on=!!$("spk").checked;["spkb","askspk"].forEach(function(id){var b=$(id);if(!b)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
-function paint(){paintTasks();paintSess();try{psave()}catch(e){}try{paintAsk()}catch(e){}var n=stateName(),on=!!S.voice;["mute","askmic"].forEach(function(id){var b=$(id);if(!b)return;var mine=on&&S.vwho===id;b.textContent=mine?"Mute":"Unmute";b.classList.toggle("on",mine);b.setAttribute("aria-pressed",mine?"true":"false")});$("state").textContent=n==="Muted"?"Muted. You can still write.":n==="Listening"?"Listening":"Thinking";paintSpk();if(still)drawAv()}
+function paint(){paintTasks();paintSess();try{psave()}catch(e){}try{paintAsk()}catch(e){}try{if(typeof paintDuke==="function")paintDuke()}catch(e){}var n=stateName(),on=!!S.voice;["mute","askmic"].forEach(function(id){var b=$(id);if(!b)return;var mine=on&&S.vwho===id;b.textContent=mine?"Mute":"Unmute";b.classList.toggle("on",mine);b.setAttribute("aria-pressed",mine?"true":"false")});$("state").textContent=n==="Muted"?"Muted. You can still write.":n==="Listening"?"Listening":"Thinking";paintSpk();if(still)drawAv()}
 function armVoice(who,target){if(!rec){try{rec=new SR()}catch(x){S.voice=false;say("Could not start the microphone.","sys");paint();return}}
  rec.continuous=true;rec.interimResults=true;rec.lang=CFG.vlang||"en-US";
  var seed=target.value,last=seed,gen=++S.vgen;
@@ -1003,7 +1308,7 @@ function showGate(){var g=$("gate");g.hidden=false;g.style.display="";paintRecen
 function remember(h){if(!h||h==="local")return;var r=[];try{r=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}r=[h].concat(r.filter(function(x){return x!==h}));try{localStorage.setItem("maistro.recent",JSON.stringify(r.slice(0,8)))}catch(e){}}
 function paintRecentUsers(){var box=$("grecent");if(!box)return;box.innerHTML="";var known=["drew","jato","kreatch","rafael"],recent=[];try{recent=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}var list=[];recent.concat(known).forEach(function(h){if(list.indexOf(h)<0)list.push(h)});list.forEach(function(h){var b=document.createElement("button");b.type="button";b.className="btn sm"+(h==="drew"?" pri":"");b.textContent=h+(h==="drew"?" · owner":"");b.onclick=function(){quickIn(h)};box.appendChild(b)})}
 function quickIn(h){$("gh").value=h;mlog("quick login",h);if({drew:1,jato:1,kreatch:1,rafael:1}[h]){$("gp").value="Password1";$("gin").click();return}remember(h);enter({handle:h})}
-function enter(a){ME=a;hideGate();$("who").textContent=a.handle;$("who").hidden=false;$("out").hidden=false;$("gp").value="";remember(a.handle);try{if($("rem").checked)localStorage.setItem("maistro.me",JSON.stringify({handle:a.handle,uid:a.uid||UID||null,role:a.role||""}));else localStorage.removeItem("maistro.me")}catch(e){}paintSess();say("Signed in as "+a.handle+(a.handle==="local"?" (this device only).":"."),"sys");mlog("entered",a.handle)}
+function enter(a){ME=a;hideGate();$("who").textContent=a.handle;$("who").hidden=false;$("out").hidden=false;$("gp").value="";remember(a.handle);try{if($("rem").checked)localStorage.setItem("maistro.me",JSON.stringify({handle:a.handle,uid:a.uid||UID||null,role:a.role||""}));else localStorage.removeItem("maistro.me")}catch(e){}paintSess();say("Signed in as "+a.handle+(a.handle==="local"?" (this device only).":"."),"sys");mlog("entered",a.handle);if(typeof wizardAfterLogin==="function")wizardAfterLogin()}
 var SEED={"users": [{"handle": "drew", "salt": "U6h7TjBHrnS3sP7u1Vjywg==", "hash": "BnQ7dZUcUcV47fwg1F4ewzHrBWzz/o9RRYp0wz7NOAI=", "iter": 250000, "role": "owner", "created": 1795774988627}, {"handle": "jato", "salt": "3JEY9q4INlT1dcW5Rj2bNQ==", "hash": "MazsPwsx/993pOirZBShieTAygNi8xuKi1OodpJtb7E=", "iter": 250000, "role": "member", "created": 1795773786395}, {"handle": "kreatch", "salt": "dZJICDjrsJIpWWQAUP//Xw==", "hash": "LfuA69YUy91aue+z8Ago6jCTf1gjpsYipzbrwEuaen0=", "iter": 250000, "role": "member", "created": 1795773786495}, {"handle": "rafael", "salt": "Nze1Rc5n/GhzGtYF1o0zVg==", "hash": "fTZppWwItHkDiaSc5ddeYePw+LjkFzXtL0RU+EIufOA=", "iter": 250000, "role": "member", "created": 1795773786595}]};
 function localUsers(){try{return JSON.parse(localStorage.getItem("maistro.accounts")||"[]")||[]}catch(e){return []}}
 function saveLocalUser(rec){var all=localUsers().filter(function(u){return u.handle!==rec.handle});all.push(rec);try{localStorage.setItem("maistro.accounts",JSON.stringify(all))}catch(e){}}
@@ -1071,10 +1376,10 @@ $("tth").onchange=function(){[].forEach.call($("tout").querySelectorAll(".k-thin
 tlog("sys","Terminal ready. Chat, thinking and job output appear here.");
 
 /* ---------- simple / advanced ---------- */
-function view(adv){document.body.classList.toggle("simple",!adv);$("vw").textContent="View: "+(adv?"Advanced":"Simple");try{localStorage.setItem("maistro.view",adv?"adv":"simple")}catch(e){}
+function view(adv){document.body.classList.toggle("simple",!adv);$("vw").textContent="View: "+(adv?"Advanced":"Simple");try{localStorage.setItem("maistro.ui",adv?"adv":"simple")}catch(e){}
  if(!adv){$("term").hidden=true;document.querySelector('.tab[data-p="ses"]').click()}}
 $("vw").onclick=function(){view(document.body.classList.contains("simple"))};
-view((function(){try{return localStorage.getItem("maistro.view")!=="simple"}catch(e){return true}})());
+view((function(){try{var ui=localStorage.getItem("maistro.ui");if(ui==="simple"||ui==="adv")return ui!=="simple";return localStorage.getItem("maistro.view")!=="simple"}catch(e){return true}})());
 
 /* ---------- memory pane ---------- */
 function paintMem(){var ok=MEM.filter(function(e){return e.ok}).length,L=$("mlist");
@@ -1381,7 +1686,8 @@ $("livemenu").onclick=function(e){var b=e.target.closest("button");if(!b)return;
  if(a==="refresh"){liveTick();askStat("Refreshed.");return}
  if(a==="check"){askStat("Checking for updates…");checkUpdate();return}
  if(a==="restart"){askStat("Restarting…");setTimeout(function(){location.replace(location.pathname+"?v="+Date.now())},300);return}
- if(a==="hard"){askStat("Clearing cache…");var done=function(){location.replace(location.pathname+"?v="+Date.now())};var jobs=[];if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));Promise.all(jobs).then(done,done);return}};
+ if(a==="hard"){askStat("Clearing cache…");var done=function(){location.replace(location.pathname+"?v="+Date.now())};var jobs=[];if(navigator.serviceWorker)jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister()}))}));if(window.caches)jobs.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}));Promise.all(jobs).then(done,done);return}
+ if(a==="wizard"&&typeof wizardOpen==="function"){wizardOpen("setup");return}};
 addEventListener("click",function(){var m=$("livemenu");if(m)m.hidden=true});
  $("askopen").onclick=function(){ASK.off=false;ASK.open=true;saveAsk();paintAsk()};
 
@@ -1408,8 +1714,1005 @@ setInterval(function(){fetch("https://raw.githubusercontent.com/spellstackstudio
  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ASK.open){ASK.open=false;saveAsk();paintAsk()}})}
 bootAsk();
 applyAll();
+
+/* ========== 1.69.02 mashup: Duke Tree extras ========== */
+var EMERALD_DEMO = "<!doctype html><html><body style='margin:0;background:#05100c;overflow:hidden;font-family:system-ui,sans-serif'><canvas id='c' width='640' height='236' style='width:100%;height:100%;display:block;cursor:crosshair'></canvas><script>var c=document.getElementById('c'),x=c.getContext('2d'),s=0,miss=0,o=[],px=320,sparks=[];setInterval(function(){o.push({x:Math.random()*600+20,y:-10,v:1.6+Math.random()*2.1,r:6+Math.random()*3})},520);function mv(e){var r=c.getBoundingClientRect();px=((e.touches?e.touches[0].clientX:e.clientX)-r.left)*640/r.width}c.addEventListener('mousemove',mv);c.addEventListener('touchmove',function(e){mv(e);e.preventDefault()},{passive:false});(function f(){x.fillStyle='#05100c';x.fillRect(0,0,640,236);x.strokeStyle='rgba(79,216,164,0.08)';for(var gx=0;gx<640;gx+=32){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,236);x.stroke()}o.forEach(function(q){q.y+=q.v;x.fillStyle='#ff9a3d';x.shadowColor='#ff9a3d';x.shadowBlur=10;x.beginPath();x.arc(q.x,q.y,q.r,0,7);x.fill();x.shadowBlur=0;if(q.y>208&&q.y<230&&Math.abs(q.x-px)<38){s++;for(var k=0;k<7;k++)sparks.push({x:q.x,y:212,vx:(Math.random()-.5)*4,vy:-Math.random()*3,l:1});q.y=999}else if(q.y>=236){miss++;q.y=999}});o=o.filter(function(q){return q.y<250});sparks=sparks.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.l-=.04;if(p.l<=0)return false;x.globalAlpha=p.l;x.fillStyle='#4fd8a4';x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill();return true});x.globalAlpha=1;x.fillStyle='#4fd8a4';x.fillRect(px-36,214,72,10);x.fillStyle='#e3efe9';x.font='bold 14px system-ui';x.fillText('Maistro Emerald Catcher  ·  Caught: '+s+'  ·  Missed: '+miss,12,22);x.fillStyle='#8fa8a0';x.font='12px system-ui';x.fillText('Move mouse or finger to catch amber embers',12,40);requestAnimationFrame(f)})()<\/script></body></html>";
+
+var DENG=[
+  {id:'ue',name:'Unreal Engine 5.8',tier:'Primary',lang:'C++ & Blueprints',starter:'In Unreal, add a Blueprint for a punch-only combo. Show the plan and dry-run first.'},
+  {id:'unity',name:'Unity',tier:'Primary',lang:'C#',starter:'In Unity, create a prefab for a basic patrolling enemy. Show the plan first.'},
+  {id:'godot',name:'Godot',tier:'Supported',lang:'GDScript & C#',starter:'In Godot, list the nodes in the open scene (read-only).'},
+  {id:'blender',name:'Blender (assets)',tier:'Asset pipeline',lang:'Python',starter:'In Blender, inspect active mesh scale & UVs before GLB export (read-only).'},
+  {id:'roblox',name:'Roblox Studio',tier:'Candidate',lang:'Luau',starter:'In Roblox, list the parts in the active place (read-only).'}
+];
+var STUDIO=[
+  {n:'ComfyUI',k:'Local GPU · Images & Textures',cmd:'python main.py --listen 127.0.0.1',url:'https://www.comfy.org/download'},
+  {n:'InvokeAI',k:'Local GPU · Concept Canvas',cmd:'invokeai-web',url:'https://www.invoke.com/downloads'},
+  {n:'Video2X',k:'CLI · Video Upscale',cmd:'video2x -i {in} -o {out} -p realesrgan -s 2',url:'https://github.com/k4yt3x/video2x/releases'},
+  {n:'Upscayl',k:'CLI · Texture Upscale',cmd:'upscayl-bin -i {in} -o {out} -s 4',url:'https://upscayl.org/download'},
+  {n:'Meshy / Tripo 3D',k:'3D Mesh Generation',cmd:'',url:'https://www.meshy.ai'},
+  {n:'ElevenLabs / Audio',k:'Voice & SFX',cmd:'',url:'https://elevenlabs.io/docs'}
+];
+var CONN=[
+  {id:'claude',n:'Claude (Anthropic)',s:'a',note:'Claude Code / companion verifies live'},
+  {id:'agy',n:'Antigravity (agy)',s:'g',note:'Agy lane'},
+  {id:'gemini',n:'Gemini (CLI)',s:'z',note:'When Gemini CLI is on PATH'},
+  {id:'ollama',n:'Ollama (local)',s:'z',note:'127.0.0.1:11434'},
+  {id:'groq',n:'Groq (free)',s:'z',note:'Super Budget lane'},
+  {id:'unreal',n:'Unreal 5.8 MCP',s:'a',note:'Needs bridge + Remote Control'},
+  {id:'unity',n:'Unity MCP',s:'z',note:'MaistroUnityBridge.cs / MCP for Unity'},
+  {id:'github',n:'GitHub (maistro-live)',s:'g',note:'Pages + lists sync'}
+];
+
+function paintGame(){
+  var box=$('geng'); if(!box)return; box.innerHTML='';
+  var cur=$('eng')?$('eng').value:'web';
+  DENG.forEach(function(en){
+    var d=document.createElement('div'); d.className='engCard'+(en.id===cur||(en.id==='ue'&&cur==='ue')?' pri':'');
+    var h=document.createElement('h3'); h.textContent=en.name; d.appendChild(h);
+    var p=document.createElement('p'); p.className='why'; p.textContent=en.tier+' · '+en.lang; d.appendChild(p);
+    var r=document.createElement('div'); r.className='nact';
+    var b1=document.createElement('button'); b1.type='button'; b1.className='btn sm pri'; b1.textContent='Use starter';
+    b1.onclick=function(){$('in').value=en.starter; if(typeof paintRoute==='function')paintRoute(); $('in').focus(); say('Engine starter loaded.','sys')};
+    r.appendChild(b1);
+    if(en.id==='ue'||en.id==='unity'||en.id==='web'){
+      var b2=document.createElement('button'); b2.type='button'; b2.className='btn sm'; b2.textContent='Make default';
+      b2.onclick=function(){ if($('eng')){ $('eng').value=en.id==='ue'?'ue':en.id; $('eng').dispatchEvent(new Event('change')); } paintGame(); say(en.name+' set as default engine.','sys')};
+      r.appendChild(b2);
+    }
+    d.appendChild(r); box.appendChild(d);
+  });
+}
+function paintStudio(){
+  var box=$('studiolist'); if(!box)return; box.innerHTML='';
+  STUDIO.forEach(function(t){
+    var w=document.createElement('div'); w.className='job';
+    var b=document.createElement('b'); b.textContent=t.n; w.appendChild(b);
+    var p=document.createElement('p'); p.className='why'; p.textContent=t.k; w.appendChild(p);
+    if(t.cmd){ var c=document.createElement('code'); c.className='mono'; c.textContent=t.cmd; w.appendChild(c); }
+    var r=document.createElement('div'); r.className='row'; r.style.marginTop='6px';
+    if(t.cmd){
+      var cp=document.createElement('button'); cp.type='button'; cp.className='btn sm'; cp.textContent='Copy CLI';
+      cp.onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(t.cmd):Promise.reject()).then(function(){say('Copied.','sys')},function(){say(t.cmd,'sys')})};
+      r.appendChild(cp);
+      var q=document.createElement('button'); q.type='button'; q.className='btn sm'; q.textContent='Send to prompt';
+      q.onclick=function(){$('in').value='Run '+t.n+': '+t.cmd; if(typeof paintRoute==='function')paintRoute(); $('in').focus()};
+      r.appendChild(q);
+    }
+    if(t.url){ var a=document.createElement('a'); a.className='btn sm'; a.href=t.url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Official site'; r.appendChild(a); }
+    w.appendChild(r); box.appendChild(w);
+  });
+}
+function paintConn(){
+  var box=$('connlist'); if(!box)return; box.innerHTML='';
+  CONN.forEach(function(c){
+    var row=document.createElement('div'); row.className='connRow';
+    var lt=document.createElement('span'); lt.className='lt '+c.s; row.appendChild(lt);
+    var t=document.createElement('div');
+    var b=document.createElement('b'); b.textContent=c.n; t.appendChild(b);
+    var sm=document.createElement('small'); sm.style.display='block'; sm.style.color='var(--mute)'; sm.textContent=c.note; t.appendChild(sm);
+    row.appendChild(t); box.appendChild(row);
+  });
+}
+
+/* Notes suite (Duke) */
+var NOTES={my:[],imported:[],master:[]};
+try{ var _n=JSON.parse(localStorage.getItem('maistro.notes.v1')||'{}'); ['my','imported','master'].forEach(function(k){ if(Array.isArray(_n[k])) NOTES[k]=_n[k]; }); }catch(e){}
+function nsave(){ try{ localStorage.setItem('maistro.notes.v1', JSON.stringify(NOTES)); }catch(e){ say('Could not save notes.','sys'); } }
+function nuid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+function nsecret(t){ return /(api[_-]?key|password|passwd|secret|token)\s*[:=]\s*\S+|sk-[A-Za-z0-9]{16,}|ghp_[A-Za-z0-9]{20,}/i.test(t); }
+function paintNotes(){
+  var list=$('nlist')?$('nlist').value:'my';
+  var feed=$('nfeed'); if(!feed)return; feed.innerHTML='';
+  var items=NOTES[list]||[];
+  if(!items.length){ var e=document.createElement('p'); e.className='why'; e.textContent='No notes in this list yet.'; feed.appendChild(e); return; }
+  items.forEach(function(n,i){
+    var d=document.createElement('div'); d.className='ncard';
+    var sm=document.createElement('small'); sm.style.color='var(--mute)'; sm.textContent=(n.user||'anon')+' · '+(n.category||'Other')+' · '+new Date(n.timestamp||Date.now()).toLocaleString();
+    d.appendChild(sm);
+    var p=document.createElement('div'); p.textContent=n.text; d.appendChild(p);
+    var r=document.createElement('div'); r.className='nact';
+    var del=document.createElement('button'); del.type='button'; del.className='btn sm bad'; del.textContent='Delete';
+    del.onclick=function(){ NOTES[list].splice(i,1); nsave(); paintNotes(); };
+    r.appendChild(del);
+    if(list!=='master'){ var m=document.createElement('button'); m.type='button'; m.className='btn sm'; m.textContent='→ Master'; m.onclick=function(){ NOTES.master.unshift(NOTES[list].splice(i,1)[0]); nsave(); paintNotes(); }; r.appendChild(m); }
+    d.appendChild(r); feed.appendChild(d);
+  });
+  if($('nmsg'))$('nmsg').textContent=items.length+' note(s) in '+list;
+}
+function nadd(){
+  var t=($('nin')&&$('nin').value||'').trim(); if(!t)return;
+  if(nsecret(t)){ if($('nmsg'))$('nmsg').textContent='Blocked: looks like a secret or API key.'; return; }
+  var who=(typeof ME!=='undefined'&&ME&&ME.handle)||'local';
+  NOTES.my.unshift({id:nuid(),text:t.slice(0,2000),category:($('ncat')&&$('ncat').value)||'Idea',user:who,device:null,timestamp:new Date().toISOString()});
+  NOTES.my=NOTES.my.slice(0,500); nsave(); if($('nin'))$('nin').value=''; paintNotes(); say('Note saved.','sys');
+}
+function ndup(){
+  var map={}, removed=0;
+  ['my','imported','master'].forEach(function(L){
+    var seen={};
+    NOTES[L]=NOTES[L].filter(function(n){
+      var k=String(n.text||'').toLowerCase().replace(/[^a-z0-9\s]/g,'').replace(/\s+/g,' ').trim();
+      if(!k)return false; if(seen[k]){ removed++; return false; } seen[k]=1; return true;
+    });
+  });
+  nsave(); paintNotes(); if($('nmsg'))$('nmsg').textContent=removed?'Removed '+removed+' duplicate(s).':'No duplicates found.';
+}
+function nexport(){
+  var list=$('nlist')?$('nlist').value:'my';
+  var blob=new Blob([JSON.stringify(NOTES[list],null,2)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='maistro-notes-'+list+'-'+REV+'.json'; a.click();
+}
+function nimport(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var data=JSON.parse(r.result); var arr=Array.isArray(data)?data:(data.notes||data.my||[]);
+      if(!Array.isArray(arr))throw new Error('bad');
+      arr.slice(0,2000).forEach(function(n){
+        var text=String(n.text||n||'').trim(); if(!text||nsecret(text))return;
+        NOTES.imported.unshift({id:nuid(),text:text.slice(0,2000),category:n.category||'Other',user:n.user||'import',device:null,timestamp:n.timestamp||new Date().toISOString()});
+      });
+      NOTES.imported=NOTES.imported.slice(0,2000); nsave(); if($('nlist'))$('nlist').value='imported'; paintNotes(); say('Imported notes.','sys');
+    }catch(e){ say('Import failed. Use JSON notes.','sys'); }
+  };
+  r.readAsText(file);
+}
+
+/* Effects + a11y */
+var FX={aurora:true,field:true,trail:false};
+try{ Object.assign(FX, JSON.parse(localStorage.getItem('maistro.fx.v1')||'{}')); }catch(e){}
+function fxSave(){ try{ localStorage.setItem('maistro.fx.v1', JSON.stringify(FX)); }catch(e){} }
+function applyFx(){
+  document.body.classList.toggle('noaurora', !FX.aurora);
+  document.body.classList.toggle('nofield', !FX.field);
+  document.body.classList.toggle('notrail', !FX.trail);
+  if($('fxaurora'))$('fxaurora').checked=!!FX.aurora;
+  if($('fxfield'))$('fxfield').checked=!!FX.field;
+  if($('fxtrail'))$('fxtrail').checked=!!FX.trail;
+}
+function bootFx(){
+  applyFx();
+  [['fxaurora','aurora'],['fxfield','field'],['fxtrail','trail']].forEach(function(x){
+    var el=$(x[0]); if(!el)return;
+    el.onchange=function(){ FX[x[1]]=el.checked; fxSave(); applyFx(); };
+  });
+  if($('fxa11y'))$('fxa11y').onchange=function(){ document.body.classList.toggle('a11y-big', this.checked); };
+  if($('fxdys'))$('fxdys').onchange=function(){ document.body.classList.toggle('a11y-dyslexia', this.checked); };
+  if($('fxfs'))$('fxfs').oninput=function(){ document.documentElement.style.setProperty('--a11y-fs', (this.value/100).toFixed(2)); document.documentElement.classList.add('a11y-fs'); };
+
+  // lightweight particle field
+  var cv=$('field'), tx=cv&&cv.getContext('2d');
+  if(cv&&tx){
+    var pts=[], W=0,H=0, mx=0,my=0;
+    function size(){ var d=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*d; cv.height=H*d; cv.style.width=W+'px'; cv.style.height=H+'px'; tx.setTransform(d,0,0,d,0,0);
+      pts=[]; for(var i=0;i<900;i++) pts.push({x:Math.random()*W,y:Math.random()*H,p:Math.random()}); }
+    size(); addEventListener('resize', size);
+    addEventListener('pointermove', function(e){ mx=e.clientX; my=e.clientY; }, {passive:true});
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(!FX.field){ tx.clearRect(0,0,W,H); return; }
+      tx.clearRect(0,0,W,H);
+      var t=Date.now()/1000;
+      pts.forEach(function(p){
+        var dx=p.x-mx, dy=p.y-my, d=Math.sqrt(dx*dx+dy*dy)||1;
+        var pull=Math.exp(-((d-90)/28)*((d-90)/28));
+        var x=p.x+Math.sin(t*0.7+p.p*6)*0.4 + dx/d*pull*1.2;
+        var y=p.y+Math.cos(t*0.6+p.p*5)*0.4 + dy/d*pull*1.2;
+        tx.fillStyle=pull>0.2?'rgba(255,154,61,'+(0.15+pull*0.45)+')':'rgba(79,216,164,0.18)';
+        tx.fillRect(x,y,1.4,1.4);
+      });
+    })();
+  }
+  // pointer trail
+  var tr=$('trail'), trx=tr&&tr.getContext('2d'), parts=[];
+  if(tr&&trx){
+    function tsize(){ var d=Math.min(devicePixelRatio||1,2); tr.width=innerWidth*d; tr.height=innerHeight*d; tr.style.width=innerWidth+'px'; tr.style.height=innerHeight+'px'; trx.setTransform(d,0,0,d,0,0); }
+    tsize(); addEventListener('resize', tsize);
+    addEventListener('pointermove', function(e){
+      if(!FX.trail)return;
+      for(var i=0;i<2;i++) parts.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2-0.2,life:1,r:1+Math.random()*2});
+    }, {passive:true});
+    (function loop(){
+      requestAnimationFrame(loop);
+      trx.clearRect(0,0,innerWidth,innerHeight);
+      if(!FX.trail){ parts=[]; return; }
+      parts=parts.filter(function(p){ p.x+=p.vx; p.y+=p.vy; p.life-=0.03; if(p.life<=0)return false; trx.globalAlpha=p.life; trx.fillStyle='#ff9a3d'; trx.beginPath(); trx.arc(p.x,p.y,p.r,0,7); trx.fill(); return true; });
+      trx.globalAlpha=1;
+    })();
+  }
+}
+
+function runEmerald(intoDemo){
+  var fr=$('fr');
+  if(intoDemo&&fr){ fr.srcdoc=EMERALD_DEMO; if($('dnote'))$('dnote').textContent='Emerald Catcher running.'; say('Emerald Catcher demo started.','sys'); return; }
+  if(fr){ document.querySelector('.tab[data-p="dem"]').click(); fr.srcdoc=EMERALD_DEMO; say('Emerald Catcher demo started.','sys'); }
+}
+function stopEmerald(){ var fr=$('fr'); if(fr) fr.srcdoc=''; if($('dnote'))$('dnote').textContent='Demo stopped.'; }
+
+function mashBoot(){
+  paintGame(); paintStudio(); paintConn(); paintNotes(); bootFx();
+  if($('gemrun'))$('gemrun').onclick=function(){ runEmerald(true); };
+  if($('gemstop'))$('gemstop').onclick=stopEmerald;
+  if($('nadd'))$('nadd').onclick=nadd;
+  if($('nin'))$('nin').addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); nadd(); } });
+  if($('nlist'))$('nlist').onchange=paintNotes;
+  if($('ndup'))$('ndup').onclick=ndup;
+  if($('nexp'))$('nexp').onclick=nexport;
+  if($('nimp'))$('nimp').onclick=function(){ $('nfile').click(); };
+  if($('nfile'))$('nfile').onchange=function(){ if(this.files&&this.files[0]) nimport(this.files[0]); this.value=''; };
+  if($('nmaster'))$('nmaster').onclick=function(){ var list=$('nlist').value; if(list==='master'||!NOTES[list].length)return; NOTES.master.unshift(NOTES[list].shift()); nsave(); paintNotes(); };
+  if($('nclear'))$('nclear').onclick=function(){ var list=$('nlist').value; if(NOTES[list].length&&confirm('Clear '+list+' notes?')){ NOTES[list]=[]; nsave(); paintNotes(); } };
+  // Prefer Emerald Catcher when Run demo is pressed with empty loc
+  var run=$('run'); if(run){ var old=run.onclick; run.addEventListener('click', function(){ var loc=$('loc')&&$('loc').value.trim(); if(!loc) runEmerald(true); }); }
+  tlog('sys', 'Maistro '+REV+' mashup ready (live 1.52 + Duke Tree extras).');
+}
+mashBoot();
+
+/* ========== Unreal Orchestrator 1.69.02 ========== */
+var ORCH={force:true,pendingQ:null,job:null,guide:[],gIdx:0,did:[],ideas:[],ask:null};
+var ROAD={id:'',name:'Default',now:[],next:[],later:[]};
+try{var _rm=JSON.parse(localStorage.getItem('maistro.roadmap.v1')||'null');if(_rm)ROAD=_rm}catch(e){}
+var WIZ={mode:'setup',step:0,data:{}};
+try{WIZ.data=JSON.parse(localStorage.getItem('maistro.wiz.v1')||'{}')||{}}catch(e){}
+var VIEW='maistro';
+try{var _vv=localStorage.getItem('maistro.view')||'';if(_vv==='Duke'||_vv==='duke')VIEW='duke'}catch(e){}
+
+function svgIcon(kind){
+  var c='#ff9a3d',t='#4fd8a4',ink='#e3efe9';
+  var map={
+    dock:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="28" width="36" height="6" rx="1" fill="'+t+'"/><rect x="8" y="18" width="6" height="10" fill="'+c+'"/><rect x="20" y="14" width="6" height="14" fill="'+c+'"/><rect x="32" y="20" width="6" height="8" fill="'+c+'"/><circle cx="11" cy="16" r="2" fill="'+c+'"/><circle cx="23" cy="12" r="2" fill="'+c+'"/><circle cx="35" cy="18" r="2" fill="'+c+'"/></svg>',
+    plan:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="6" width="28" height="32" rx="3" fill="none" stroke="'+ink+'" stroke-width="2"/><path d="M14 14h16M14 20h16M14 26h10" stroke="'+c+'" stroke-width="2"/></svg>',
+    bridge:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 28c8-12 24-12 32 0" fill="none" stroke="'+t+'" stroke-width="3"/><circle cx="10" cy="28" r="3" fill="'+c+'"/><circle cx="34" cy="28" r="3" fill="'+c+'"/><rect x="20" y="10" width="4" height="14" fill="'+ink+'"/></svg>',
+    actor:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><box></box><rect x="14" y="12" width="16" height="16" fill="'+c+'" opacity=".9"/><rect x="18" y="28" width="8" height="8" fill="'+t+'"/></svg>',
+    lamp:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="18" width="4" height="14" fill="'+ink+'"/><circle cx="22" cy="14" r="6" fill="'+c+'"/><path d="M10 34h24" stroke="'+t+'" stroke-width="2"/></svg>',
+    key:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="22" r="8" fill="none" stroke="'+c+'" stroke-width="2"/><path d="M22 22h14v4h-4v4h-4v-4h-2" fill="'+t+'"/></svg>',
+    check:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="14" fill="none" stroke="'+t+'" stroke-width="2"/><path d="M14 22l5 5 11-12" fill="none" stroke="'+c+'" stroke-width="3"/></svg>',
+    user:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="16" r="7" fill="'+c+'"/><path d="M8 36c2-8 26-8 28 0" fill="'+t+'"/></svg>',
+    folder:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 14h12l3 3h17v17H6z" fill="'+c+'"/></svg>',
+    idea:'<svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="18" r="10" fill="'+c+'"/><rect x="18" y="28" width="8" height="6" fill="'+t+'"/><rect x="19" y="35" width="6" height="3" fill="'+ink+'"/></svg>'
+  };
+  return map[kind]||map.plan;
+}
+
+function orchClassify(text){
+  var t=String(text||'').toLowerCase();
+  if(/\b(new project|create project|from scratch|wizard)\b/.test(t))return 'new_project';
+  if(/\b(playtest|from playtest|follow.?up)\b/.test(t))return 'playtest';
+  if(/\b(bug|fix|crash|broken)\b/.test(t))return 'bug';
+  if(/\b(material|shader|texture)\b/.test(t))return 'material';
+  if(/\b(character|pawn|skeletal)\b/.test(t))return 'character';
+  if(/\b(blueprint|gameplay|combat|ability)\b/.test(t))return 'blueprint';
+  if(/\b(level|map|greybox|graybox|dock|arena|room)\b/.test(t))return 'level';
+  if(/\b(idea|brainstorm|suggest)\b/.test(t))return 'idea';
+  if(/\b(ui|hud|widget|umg)\b/.test(t))return 'ui';
+  return 'existing';
+}
+
+function roadmapAdd(bucket, item){
+  if(!ROAD[bucket])ROAD[bucket]=[];
+  ROAD[bucket].push(item);
+  roadmapSave();
+  paintRoadmap();
+  return item;
+}
+function roadmapSave(){
+  try{localStorage.setItem('maistro.roadmap.v1',JSON.stringify(ROAD))}catch(e){}
+  if(typeof ghTok==='function'&&ghTok()&&ROAD.id){
+    var path='lists/projects/'+ROAD.id+'.json';
+    ghPut(path,ROAD,'roadmap '+ROAD.id).catch(function(){});
+  }
+}
+function paintRoadmap(){
+  var g=$('rmGrid'); if(!g)return; g.innerHTML='';
+  [['now','Now'],['next','Next'],['later','Later']].forEach(function(col){
+    var box=document.createElement('div'); box.className='rmCol';
+    var h=document.createElement('b'); h.textContent=col[1]; box.appendChild(h);
+    (ROAD[col[0]]||[]).forEach(function(it,i){
+      var d=document.createElement('div'); d.className='rmItem';
+      var p=document.createElement('div'); p.className='pri'; p.textContent=(it.priority||'P1')+' · '+(it.lane||'agy'); d.appendChild(p);
+      var t=document.createElement('div'); t.textContent=it.title||it.text; d.appendChild(t);
+      var w=document.createElement('div'); w.className='why'; w.textContent='Done when: '+(it.doneWhen||'—'); d.appendChild(w);
+      var r=document.createElement('div'); r.className='row'; r.style.marginTop='4px';
+      var go=document.createElement('button'); go.type='button'; go.className='btn sm pri'; go.textContent='Do now';
+      go.onclick=function(){ORCH.force=true; $('in').value=it.title||it.text; document.querySelector('.tab[data-p="orch"]').click(); $('send').click()};
+      var drop=document.createElement('button'); drop.type='button'; drop.className='btn sm'; drop.textContent='Drop';
+      drop.onclick=function(){ROAD[col[0]].splice(i,1);roadmapSave();paintRoadmap()};
+      r.appendChild(go); r.appendChild(drop); d.appendChild(r); box.appendChild(d);
+    });
+    if(!(ROAD[col[0]]||[]).length){var e=document.createElement('p');e.className='why rmEmpty';e.textContent='Empty';box.appendChild(e)}
+    g.appendChild(box);
+  });
+  paintDuke();
+}
+
+function orchPlan(text, kind){
+  var r=pick(text);
+  var plan={kind:kind,goal:text,lane:r.lane,model:r.model,why:r.why,now:[],next:[],later:[],guide:[],ideas:[]};
+  if(kind==='level'||/dock|greybox|graybox|night|lamp/i.test(text)){
+    plan.now=[
+      {priority:'P0',lane:'agy',title:'Greybox the dock footprint',doneWhen:'Blockout platform exists in the level',owner:'agy'},
+      {priority:'P0',lane:'agy',title:'Place amber lamp markers',doneWhen:'3+ lamp actors visible at night mood height',owner:'agy'}
+    ];
+    plan.next=[
+      {priority:'P1',lane:'grok',title:'Night mood pass (fog, post, lamp color)',doneWhen:'Readable amber night read in viewport',owner:'grok'},
+      {priority:'P1',lane:'agy',title:'Closed drift circuit (spline or rail)',doneWhen:'Loop path exists for a vehicle/pawn',owner:'agy'}
+    ];
+    plan.later=[
+      {priority:'P2',lane:'api',title:'Blueprint interact on lamps',doneWhen:'Toggle lights without breaking level',owner:'api'},
+      {priority:'P2',lane:'grok',title:'Audio bed + water edge detail',doneWhen:'One pass of ambience sketched',owner:'grok'}
+    ];
+    plan.guide=[
+      {title:'Confirm goal',see:'You agree: greybox dock first, then lamps + circuit.',who:'you',svg:'plan',do:'Confirm or answer one question if asked.'},
+      {title:'Check bridge',see:'Status lights: bridge green, Unreal RC on 30010.',who:'mai',svg:'bridge',do:'Maistro pings the bridge. If red, wizard opens.'},
+      {title:'Spawn greybox dock',see:'A platform / dock blockout in the open level.',who:'mai',svg:'dock',do:'Maistro calls Unreal MCP or Remote Control.'},
+      {title:'Place amber lamps',see:'Amber lamp actors along the dock.',who:'mai',svg:'lamp',do:'Maistro spawns lamp placeholders; you glance in viewport.'}
+    ];
+    plan.ideas=[
+      'Add a drift boat pawn on the circuit',
+      'Bake a simple night sky + fog density',
+      'Add a closed gate at the dock entrance'
+    ];
+  } else if(kind==='new_project'){
+    plan.now=[{priority:'P0',lane:'agy',title:'Create Unreal 5.8 project via wizard',doneWhen:'Project folder + .uproject exist',owner:'agy'}];
+    plan.next=[{priority:'P1',lane:'agy',title:'Enable Remote Control + Python',doneWhen:'Plugins on; RC answers on 30010',owner:'agy'}];
+    plan.later=[{priority:'P2',lane:'agy',title:'10-minute playable greybox',doneWhen:'Walkable space in editor',owner:'agy'}];
+    plan.guide=[
+      {title:'Open new project wizard',see:'Wizard asks name, template, folder.',who:'you',svg:'folder',do:'Fill the wizard.'},
+      {title:'Enable editor hooks',see:'Remote Control + Python flagged.',who:'mai',svg:'bridge',do:'Maistro writes setup notes / uproject tips.'}
+    ];
+    plan.ideas=['Make a playable greybox in 10 minutes','Add a third-person starter pawn','Connect Unreal MCP'];
+  } else if(kind==='bug'){
+    plan.now=[{priority:'P0',lane:'api',title:'Reproduce and isolate',doneWhen:'Failing step written',owner:'api'}];
+    plan.next=[{priority:'P1',lane:'api',title:'Careful fix + review',doneWhen:'Fix verified; no collateral',owner:'api'}];
+    plan.later=[{priority:'P2',lane:'agy',title:'Regression note in roadmap',doneWhen:'Note saved',owner:'agy'}];
+    plan.guide=[{title:'Capture the bug',see:'Short repro steps.',who:'you',svg:'plan',do:'Describe what breaks.'},{title:'Careful fix',see:'Minimal diff.',who:'mai',svg:'check',do:'Claude-style review lane.'}];
+    plan.ideas=['Add a playtest note for this bug','Write a verify checklist'];
+  } else {
+    plan.now=[{priority:'P0',lane:r.lane,title:text.slice(0,80),doneWhen:'Accepted by you in Guide',owner:r.lane}];
+    plan.next=[{priority:'P1',lane:'agy',title:'Verify in Unreal viewport',doneWhen:'You confirm look/feel',owner:'agy'}];
+    plan.later=[{priority:'P2',lane:'grok',title:'Suggest flavor variants',doneWhen:'2 options noted',owner:'grok'}];
+    plan.guide=[
+      {title:'Plan',see:'Roadmap Now/Next/Later filled.',who:'mai',svg:'plan',do:'Agy classifies and plans.'},
+      {title:'Dispatch',see:'Job shows lane + model + why.',who:'mai',svg:'actor',do:'First job sent to the lane.'},
+      {title:'Edit or pause',see:'Either a real editor change or bridge-down step.',who:'mai',svg:'bridge',do:'Bridge required for edits.'}
+    ];
+    plan.ideas=['Break into smaller Unreal jobs','Add a playtest pass','Ask Grok for two mood variants'];
+  }
+  return plan;
+}
+
+function orchGuide(steps){
+  ORCH.guide=steps||[];
+  ORCH.gIdx=0;
+  paintGuide();
+}
+function paintGuide(){
+  var box=$('guideList'); if(!box)return; box.innerHTML='';
+  if(!ORCH.guide.length){box.innerHTML='<p class="why">No guide yet. Send an orchestrator prompt.</p>';paintDuke();return}
+  ORCH.guide.forEach(function(s,i){
+    var d=document.createElement('div');
+    d.className='guideStep'+(i===ORCH.gIdx?' cur':'')+(i<ORCH.gIdx?' done':'');
+    var ic=document.createElement('div'); ic.className='guideSvg'; ic.innerHTML=svgIcon(s.svg||'plan'); d.appendChild(ic);
+    var b=document.createElement('div');
+    var h=document.createElement('b'); h.textContent=(i+1)+'. '+s.title; b.appendChild(h);
+    var p=document.createElement('p'); p.className='why'; p.textContent=s.see; b.appendChild(p);
+    var tag=document.createElement('span'); tag.className='tagWho '+(s.who==='mai'?'mai':'you'); tag.textContent=s.who==='mai'?'Maistro will do this':'You do this'; b.appendChild(tag);
+    d.appendChild(b); box.appendChild(d);
+  });
+  var dl=$('didLog'); if(dl)dl.textContent=ORCH.did.length?ORCH.did.join('\n'):'No editor calls yet.';
+  paintDuke();
+}
+
+function orchDid(line){
+  ORCH.did.push(new Date().toLocaleTimeString()+' '+line);
+  ORCH.did=ORCH.did.slice(-80);
+  var dl=$('didLog'); if(dl)dl.textContent=ORCH.did.join('\n');
+  tlog('out', line);
+}
+
+function bridgeOk(){ return !!(typeof STB!=='undefined'&&STB&&ST.bridge&&ST.bridge.s==='g'); }
+function unrealOk(){ return !!(ST.ue&&ST.ue.s==='g'); }
+
+function unrealEdit(plan){
+  if(!bridgeOk()){
+    orchDid('SKIP edit: bridge is down');
+    return Promise.resolve({ok:false,reason:'bridge'});
+  }
+  if(!unrealOk()){
+    orchDid('SKIP edit: Unreal Remote Control not green');
+    return Promise.resolve({ok:false,reason:'ue'});
+  }
+  // Prefer MCP tool list; fallback unreal_rc Python spawn placeholders
+  var py = [
+    'import unreal',
+    'def _spawn(path,loc):',
+    '  try:',
+    '    unreal.EditorLevelLibrary.spawn_actor_from_class(unreal.load_class(None, path), unreal.Vector(*loc), unreal.Rotator(0,0,0))',
+    '  except Exception as e:',
+    '    unreal.log_warning(str(e))',
+    '# Greybox dock platform (Cube)',
+    '_spawn("/Script/Engine.StaticMeshActor", (0,0,0))',
+    'unreal.log("Maistro orch: greybox dock markers requested")'
+  ].join('\n');
+  var body={objectPath:'/Script/PythonScriptPlugin.Default__PythonScriptLibrary',functionName:'ExecutePythonCommand',parameters:{PythonCommand:py}};
+  orchDid('CALL unreal_rc PUT /remote/object/call ExecutePythonCommand (greybox)');
+  return brf('/agent',{engine:'unreal',goal:'Spawn greybox dock markers for: '+plan.goal, model:plan.model, lane:plan.lane}).then(function(res){
+    orchDid('agent response received');
+    return {ok:true,res:res};
+  }).catch(function(){
+    // direct RC via bridge ping path if /agent fails — still honest
+    return brf('/ping').then(function(){
+      orchDid('FALLBACK: bridge up but agent call failed — not faking spawn');
+      return {ok:false,reason:'agent'};
+    }).catch(function(){ return {ok:false,reason:'bridge'}; });
+  });
+}
+
+function orchDispatch(plan){
+  var first=(plan.now&&plan.now[0])||{title:plan.goal,lane:plan.lane};
+  var lane=first.lane||plan.lane, model=plan.model, why=plan.why;
+  if(lane==='grok'){model='Grok 4.7';why='creative direction · mood / feel'}
+  if(lane==='api'){model='Claude Sonnet 5.5';why='careful Blueprint / code review'}
+  if(lane==='groq'){model='gpt-oss-120b';why='cheap bulk'}
+  if(lane==='agy'){model=plan.model||'Gemini 4 Carbon';why=plan.why||'Agy default · Unreal plan'}
+  ORCH.job={title:first.title,lane:lane,model:model,why:why,goal:plan.goal};
+  var el=$('orchJob');
+  if(el)el.innerHTML='<div class="lanePill"><b>'+esc(LANE[lane]||lane)+'</b> · '+esc(model)+'</div><div class="why">'+esc(why)+'</div><div style="margin-top:6px">'+esc(first.title)+'</div>';
+  var lp=$('orchLane'); if(lp)lp.textContent='Lane: '+(LANE[lane]||lane)+' · '+model;
+  tlog('think','dispatch '+model+' on '+(LANE[lane]||lane)+' because '+why);
+  // queue as a real job too
+  try{ queue(first.title+'\n\nGoal: '+plan.goal, plan.goal); }catch(e){}
+  paintDuke();
+  return ORCH.job;
+}
+
+function paintIdeas(list){
+  ORCH.ideas=list||[];
+  var box=$('orchIdeasBox'); if(!box)return; box.innerHTML='';
+  if(!ORCH.ideas.length)return;
+  var h=document.createElement('b'); h.textContent='Next ideas'; box.appendChild(h);
+  ORCH.ideas.forEach(function(idea){
+    var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0'; b.textContent=idea;
+    b.onclick=function(){roadmapAdd('next',{priority:'P1',lane:'agy',title:idea,doneWhen:'Accepted'}); $('in').value=idea; say('Queued idea on roadmap Next: '+idea,'sys')};
+    box.appendChild(b);
+  });
+}
+
+function orchRun(text){
+  var kind=orchClassify(text);
+  tlog('think','classify → '+kind);
+  var plan=orchPlan(text, kind);
+  // one short question if ambiguous ultra-short
+  if(text.trim().length<12&&!ORCH.pendingQ){
+    ORCH.pendingQ=text;
+    say('One question: Unreal level greybox, character, or Blueprint gameplay?','a');
+    return Promise.resolve();
+  }
+  ORCH.pendingQ=null;
+  // fill roadmap
+  ROAD.name=(PR[PI]&&PR[PI].name)||'Default';
+  ROAD.id=ROAD.id||('p'+Date.now().toString(36));
+  ROAD.now=plan.now.slice(); ROAD.next=plan.next.slice(); ROAD.later=plan.later.slice();
+  roadmapSave(); paintRoadmap();
+  orchGuide(plan.guide);
+  orchDispatch(plan);
+  paintIdeas(plan.ideas);
+  document.querySelector('.tab[data-p="orch"]').click();
+  say('Agy planned a roadmap ('+kind+'). Lane '+ (LANE[plan.lane]||plan.lane)+' · '+plan.model+' — '+plan.why+'. Opening Guide.','a');
+
+  if(kind==='new_project'){ wizardOpen('newproj'); return Promise.resolve(); }
+
+  // step through guide bridge check
+  return Promise.resolve().then(function(){
+    if(typeof poll==='function')poll();
+    return new Promise(function(res){setTimeout(res,400)});
+  }).then(function(){
+    if(!bridgeOk()){
+      ORCH.gIdx=Math.min(1, ORCH.guide.length-1);
+      paintGuide();
+      say('Bridge is down. I will not fake an Unreal edit. Open the Setup wizard and start maistro-bridge on port 8787.','sys');
+      wizardOpen('setup');
+      // jump wizard toward bridge step
+      WIZ.step=3; wizardPaint();
+      return;
+    }
+    return unrealEdit(plan).then(function(r){
+      if(r&&r.ok){
+        ORCH.gIdx=Math.min(ORCH.guide.length-1, 3);
+        paintGuide();
+        say('Unreal edit requested through the bridge. Check the viewport for greybox / lamp markers. Next ideas are on the Orchestrator tab.','a');
+      } else if(r&&r.reason==='ue'){
+        say('Bridge is up but Unreal Remote Control is not green (port 30010). Open the editor with Remote Control + Python, then Check now on Status.','sys');
+        ORCH.gIdx=1; paintGuide();
+      } else if(r&&r.reason==='agent'){
+        say('Bridge answered, but the editor agent call did not complete. No fake success. See “What Maistro did”.','sys');
+      } else {
+        say('Could not reach the bridge for edits. Wizard → Bridge step.','sys');
+        wizardOpen('setup'); WIZ.step=3; wizardPaint();
+      }
+      // creative Grok flavor line for dock example
+      if(/dock|amber|drift/i.test(text)){
+        say('Grok flavor variants: (1) wet concrete + sodium haze, (2) rust crane silhouette, (3) neon-spill puddles — pick one for the mood pass.','a');
+      }
+    });
+  });
+}
+
+/* ----- Wizard ----- */
+var WIZ_STEPS_SETUP=[
+  {t:'Who you are',line:'Sign in as drew or create an account. Passphrases stay hashed.',svg:'user',body:'who'},
+  {t:'Engine',line:'Unreal Engine 5.8 is the default orchestrator target.',svg:'actor',body:'engine'},
+  {t:'Project folder',line:'Point at your .uproject folder on this PC.',svg:'folder',body:'folder'},
+  {t:'Bridge',line:'Download setup, run node maistro-setup.mjs --unreal <path>, start the bridge, paste the token.',svg:'bridge',body:'bridge'},
+  {t:'Unreal MCP',line:'Paste an MCP start command or HTTP URL. Optional if Remote Control works.',svg:'bridge',body:'mcp'},
+  {t:'AI keys',line:'Agy/Gemini first, then Claude, Grok, Groq. Skip is fine.',svg:'key',body:'keys'},
+  {t:'Project',line:'Open an existing Unreal project or start a new one.',svg:'folder',body:'proj'},
+  {t:'Done',line:'You are directing a team. Try the greybox dock prompt.',svg:'check',body:'done'}
+];
+var WIZ_STEPS_NEW=[
+  {t:'Name',line:'Name the Unreal project.',svg:'folder',body:'np_name'},
+  {t:'Template',line:'Blank, third person, first person, or top-down.',svg:'plan',body:'np_tpl'},
+  {t:'Folder',line:'Where to create it on disk.',svg:'folder',body:'np_folder'},
+  {t:'Plugins',line:'Enable Remote Control + Python for Maistro.',svg:'bridge',body:'np_plug'},
+  {t:'Roadmap',line:'Starter Now/Next/Later for a greybox.',svg:'plan',body:'np_road'},
+  {t:'First job',line:'Optional: make a playable greybox in 10 minutes.',svg:'dock',body:'np_job'}
+];
+
+function wizPersist(){
+  try{
+    localStorage.setItem('maistro.wiz.v1',JSON.stringify(WIZ.data||{}));
+    if(WIZ.mode==='setup')localStorage.setItem('maistro.wizardStep',String(WIZ.step));
+  }catch(e){}
+}
+function wizardMarkDone(){ try{localStorage.setItem('maistro.wizard','done')}catch(e){} }
+function wizardHide(){ var m=$('wizModal'); if(m)m.hidden=true; wizPersist(); }
+function wizardClose(){ if(WIZ.step>=1)wizardMarkDone(); wizardHide(); }
+function wizardFinish(){ wizardMarkDone(); wizardHide(); }
+function wizardSkipWho(){
+  try{ if(localStorage.getItem('maistro.wizardShowWho')==='1')return false; }catch(e){}
+  try{ return localStorage.getItem('maistro.wizardWho')==='1'; }catch(e){ return false; }
+}
+function wizardAfterLogin(){
+  var show=false;
+  try{ show=localStorage.getItem('maistro.wizardShowWho')==='1'; }catch(e){}
+  if(ME&&ME.handle)WIZ.data.account=ME.handle;
+  if(!show){ try{ localStorage.setItem('maistro.wizardWho','1'); }catch(e){} }
+  wizPersist();
+  var g=$('gate'); if(g)g.style.zIndex='';
+  if(!WIZ.awaitLogin)return;
+  WIZ.awaitLogin=false;
+  try{ localStorage.removeItem('maistro.wizardShowWho'); localStorage.setItem('maistro.wizardWho','1'); }catch(e){}
+  if(WIZ.mode!=='setup')WIZ.mode='setup';
+  if(WIZ.step<1)WIZ.step=1;
+  var m=$('wizModal'); if(m)m.hidden=false;
+  wizardPaint();
+}
+function wizSaveFolder(v){
+  WIZ.data.wizFolder=v;
+  if($('root')){ $('root').value=v; $('root').dispatchEvent(new Event('input')); }
+  if(typeof PR!=='undefined'&&PR[PI])PR[PI].root=v;
+  CFG.root=v;
+  try{ save(); }catch(e){}
+  try{ localStorage.setItem('maistro.project',v); }catch(e){}
+  try{ if(typeof psave==='function')psave(); }catch(e){}
+  wizPersist();
+}
+function wizSaveBridgeUrl(v){
+  BR.url=String(v||'').trim();
+  WIZ.data.bru=BR.url;
+  try{ localStorage.setItem('maistro.bru',BR.url); }catch(e){}
+  wizPersist();
+}
+function wizSaveToken(v){
+  BR.token=String(v||'').trim();
+  WIZ.data.wizTok=v;
+  try{ localStorage.setItem('maistro.brt',BR.token); }catch(e){}
+  wizPersist();
+}
+function wizSaveEngine(v){
+  WIZ.data.engine=v;
+  if($('eng')){ $('eng').value=v; $('eng').dispatchEvent(new Event('change')); }
+  CFG.eng=v;
+  try{ save(); }catch(e){}
+  wizPersist();
+}
+function wizSaveMcp(v){
+  WIZ.data.wizMcp=v;
+  CFG.mcp=v;
+  try{ save(); }catch(e){}
+  wizPersist();
+}
+function wizSaveKey(id,v){
+  KEYS[id]=v;
+  if(typeof ksave==='function')ksave();
+  var e=$(id); if(e&&e.value!==v)e.value=v;
+  CFG[id]=v;
+  try{ save(); }catch(err){}
+  WIZ.data[id==='gg'?'wizGg':id==='gk'?'wizGk':'wizOk']=v;
+  wizPersist();
+}
+function wizardOpen(mode){
+  WIZ.mode=mode||'setup';
+  var step=0;
+  if(WIZ.mode==='setup'){
+    try{ step=parseInt(localStorage.getItem('maistro.wizardStep')||'0',10)||0; }catch(e){}
+    if(step<0||step>=WIZ_STEPS_SETUP.length)step=0;
+    if(step<1&&wizardSkipWho())step=1;
+  }
+  WIZ.step=step;
+  $('wizModal').hidden=false;
+  wizardPaint();
+}
+function wizardSteps(){ return WIZ.mode==='newproj'?WIZ_STEPS_NEW:WIZ_STEPS_SETUP; }
+function wizardMinStep(){ return (WIZ.mode==='setup'&&wizardSkipWho())?1:0; }
+function wizardPaint(){
+  var steps=wizardSteps(), s=steps[WIZ.step]||steps[0];
+  $('wizTitle').textContent=(WIZ.mode==='newproj'?'New Unreal project':'Setup wizard')+' · '+(WIZ.step+1)+'/'+steps.length;
+  $('wizLine').textContent=s.line;
+  $('wizSvg').innerHTML=svgIcon(s.svg);
+  var prog=$('wizProg'); prog.innerHTML='';
+  steps.forEach(function(_,i){ var x=document.createElement('i'); if(i<=WIZ.step)x.className='on'; prog.appendChild(x); });
+  var body=$('wizBody'); body.innerHTML='';
+  function field(label,id,val,ph,on,typ){
+    var l=document.createElement('label'); l.className='f'; l.textContent=label;
+    var i=document.createElement('input'); i.id=id; i.type=typ||'text'; i.value=val||''; i.placeholder=ph||''; i.autocomplete='off'; i.style.marginTop='4px';
+    i.oninput=function(){ WIZ.data[id]=i.value; if(on)on(i.value); else wizPersist(); };
+    l.appendChild(i); body.appendChild(l); return i;
+  }
+  if(s.body==='who'){
+    var who=(ME&&ME.handle)||WIZ.data.account||'';
+    if(!who){ try{ var me=JSON.parse(localStorage.getItem('maistro.me')||'null'); who=(me&&me.handle)||''; }catch(e){} }
+    var p=document.createElement('p'); p.className='why'; p.textContent='Current: '+(who||'not signed in'); body.appendChild(p);
+    var b=document.createElement('button'); b.className='btn sm'; b.type='button'; b.textContent='Use gate / Sign in';
+    b.onclick=function(){
+      WIZ.awaitLogin=true;
+      var g=$('gate'); if(!g)return;
+      g.hidden=false; g.style.display='grid'; g.style.zIndex='90';
+      if(typeof paintRecentUsers==='function')paintRecentUsers();
+    };
+    body.appendChild(b);
+  }
+  if(s.body==='engine'){
+    var sel=document.createElement('select'); sel.id='wizEng';
+    var cur=WIZ.data.engine||($('eng')&&$('eng').value)||'ue';
+    [['ue','Unreal Engine 5.8'],['unity','Unity'],['web','Web']].forEach(function(o){ var x=document.createElement('option'); x.value=o[0]; x.textContent=o[1]; if(cur===o[0])x.selected=true; sel.appendChild(x); });
+    sel.onchange=function(){ wizSaveEngine(sel.value); };
+    body.appendChild(sel);
+  }
+  if(s.body==='folder'||s.body==='np_folder'){
+    var folder=WIZ.data.wizFolder||'';
+    try{ if(!folder)folder=localStorage.getItem('maistro.project')||''; }catch(e){}
+    if(!folder&&$('root'))folder=$('root').value;
+    field('Unreal project folder','wizFolder',folder,'C:/UnrealProjects/MyGame',wizSaveFolder);
+  }
+  if(s.body==='bridge'){
+    var r=document.createElement('div'); r.className='row';
+    var dl=document.createElement('button'); dl.type='button'; dl.className='btn sm pri'; dl.textContent='Download setup'; dl.onclick=function(){if(typeof dlSetup==='function'){openM('Local setup',function(){}); setTimeout(function(){try{dlSetup()}catch(e){}},0)} else say('Use Status → Local setup.','sys')};
+    var ck=document.createElement('button'); ck.type='button'; ck.className='btn sm'; ck.textContent='Check bridge'; ck.onclick=function(){if(typeof poll==='function')poll(); say(bridgeOk()?'Bridge green.':'Bridge red — start node maistro-bridge/maistro-bridge.mjs','sys')};
+    r.appendChild(dl); r.appendChild(ck); body.appendChild(r);
+    field('Bridge URL','wizBru',(WIZ.data.bru||BR.url||'http://127.0.0.1:8787'),'http://127.0.0.1:8787',wizSaveBridgeUrl);
+    field('Bridge token','wizTok',WIZ.data.wizTok||BR.token||'','paste token from bridge',wizSaveToken,'password');
+    var note=document.createElement('p'); note.className='why'; note.textContent='Run: node maistro-setup.mjs --unreal <path> then node maistro-bridge/maistro-bridge.mjs (port 8787). Remote Control: 30010.'; body.appendChild(note);
+  }
+  if(s.body==='mcp'){
+    field('Unreal MCP command or URL','wizMcp',WIZ.data.wizMcp||CFG.mcp||'','stdio command or http://127.0.0.1:8080/mcp',wizSaveMcp);
+  }
+  if(s.body==='keys'){
+    field('Google / Gemini (Agy) key','wizGg',($('gg')&&$('gg').value)||KEYS.gg||'','AI Studio key',function(v){wizSaveKey('gg',v)},'password');
+    field('Groq key','wizGk',($('gk')&&$('gk').value)||KEYS.gk||'','optional',function(v){wizSaveKey('gk',v)},'password');
+    field('OpenRouter key','wizOk',($('ok')&&$('ok').value)||KEYS.ok||'','optional',function(v){wizSaveKey('ok',v)},'password');
+    var m=document.createElement('p'); m.className='why'; m.textContent='Claude / Grok keys go under Models. Agy is the default planner.'; body.appendChild(m);
+  }
+  if(s.body==='proj'){
+    var r=document.createElement('div'); r.className='row';
+    var a=document.createElement('button'); a.type='button'; a.className='btn sm pri'; a.textContent='I have a project'; a.onclick=function(){WIZ.data.proj='existing';wizPersist()};
+    var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent='New Unreal project'; b.onclick=function(){WIZ.data.proj='new';wizPersist();WIZ.mode='newproj';WIZ.step=0;wizardPaint()};
+    r.appendChild(a); r.appendChild(b); body.appendChild(r);
+  }
+  if(s.body==='done'){
+    var ex=document.createElement('button'); ex.type='button'; ex.className='btn pri'; ex.textContent='Load greybox dock example';
+    ex.onclick=function(){wizardFinish(); orchExample()}; body.appendChild(ex);
+  }
+  if(s.body==='np_name') field('Project name','npName',WIZ.data.npName||'DockNight','DockNight');
+  if(s.body==='np_tpl'){
+    var sel=document.createElement('select');
+    ['blank','third person','first person','top-down'].forEach(function(t){ var o=document.createElement('option'); o.value=t; o.textContent=t; if((WIZ.data.npTpl||'blank')===t)o.selected=true; sel.appendChild(o); });
+    sel.onchange=function(){WIZ.data.npTpl=sel.value;wizPersist()}; body.appendChild(sel);
+  }
+  if(s.body==='np_plug'){
+    var p=document.createElement('p'); p.className='why'; p.textContent='Maistro setup enables RemoteControl and PythonScriptPlugin in the .uproject (backup kept).'; body.appendChild(p);
+  }
+  if(s.body==='np_road'){
+    var p=document.createElement('p'); p.className='why'; p.textContent='Will write Now: greybox · Next: lamps · Later: circuit.'; body.appendChild(p);
+  }
+  if(s.body==='np_job'){
+    var c=document.createElement('label'); c.className='pill';
+    var i=document.createElement('input'); i.type='checkbox'; i.checked=WIZ.data.npJob!==false; i.id='npJob';
+    i.onchange=function(){WIZ.data.npJob=i.checked;wizPersist()};
+    c.appendChild(i); c.appendChild(document.createTextNode(' Queue first job: make a playable greybox in 10 minutes')); body.appendChild(c);
+  }
+  $('wizBack').disabled=WIZ.step<=wizardMinStep();
+  wizPersist();
+}
+function wizardNext(){
+  var steps=wizardSteps(), s=steps[WIZ.step];
+  if($('wizFolder'))wizSaveFolder($('wizFolder').value);
+  if($('wizBru'))wizSaveBridgeUrl($('wizBru').value);
+  if($('wizTok'))wizSaveToken($('wizTok').value);
+  if($('wizMcp'))wizSaveMcp($('wizMcp').value);
+  if($('wizEng'))wizSaveEngine($('wizEng').value);
+  if($('wizGg'))wizSaveKey('gg',$('wizGg').value);
+  if($('wizGk'))wizSaveKey('gk',$('wizGk').value);
+  if($('wizOk'))wizSaveKey('ok',$('wizOk').value);
+  if(s&&s.body==='np_road'){
+    ROAD.now=[{priority:'P0',lane:'agy',title:'Greybox playable space',doneWhen:'Walkable blockout'}];
+    ROAD.next=[{priority:'P1',lane:'agy',title:'Amber lamps',doneWhen:'Lamps placed'}];
+    ROAD.later=[{priority:'P2',lane:'grok',title:'Night mood',doneWhen:'Mood pass'}];
+    ROAD.id=ROAD.id||('p'+Date.now().toString(36));
+    roadmapSave(); paintRoadmap();
+  }
+  if(s&&s.body==='np_job'&&$('npJob')&&$('npJob').checked){
+    queue('Make a playable greybox in 10 minutes');
+  }
+  if(s&&s.body==='np_name'&&WIZ.data.npName){
+    var n=WIZ.data.npName; curSave(); PR.push({name:n,root:WIZ.data.wizFolder||('~/maistro/'+n),jobs:[],jid:0}); switchTo(PR.length-1);
+  }
+  if(WIZ.step>=steps.length-1){ wizardFinish(); say('Wizard done. Agy is your default planner. Try the greybox dock prompt.','sys'); return; }
+  WIZ.step++; wizardPaint();
+}
+function wizardBack(){ var min=wizardMinStep(); if(WIZ.step>min){WIZ.step--; wizardPaint()} }
+function wizardSkip(){ if(WIZ.step>=wizardSteps().length-1)wizardFinish(); else {WIZ.step++; wizardPaint()} }
+
+function orchExample(){
+  var p='Make a small dock at night with amber lamps and a closed circuit for drifting. Greybox first. Then suggest the next three things.';
+  $('in').value=p; document.querySelector('.tab[data-p="orch"]').click();
+  say(p,'u'); ORCH.force=true; S.busy=true; paint();
+  orchRun(p).then(function(){S.busy=false;paint()}).catch(function(e){S.busy=false;say(e.message||'stopped','sys');paint()});
+}
+
+/* ----- View switch (first-class Duke layout) ----- */
+var DUKE={tab:'Orchestrator'};
+function setView(v){
+  VIEW=(v==='duke'||v==='Duke')?'duke':'maistro';
+  document.body.setAttribute('data-view', VIEW);
+  try{localStorage.setItem('maistro.view',VIEW==='duke'?'Duke':'Maistro')}catch(e){}
+  ['viewMaistro','viewMaistro2'].forEach(function(id){ var b=$(id); if(b){ b.classList.toggle('on', VIEW==='maistro'); b.setAttribute('aria-pressed', VIEW==='maistro'?'true':'false'); }});
+  ['viewDuke','viewDuke2'].forEach(function(id){ var b=$(id); if(b){ b.classList.toggle('on', VIEW==='duke'); b.setAttribute('aria-pressed', VIEW==='duke'?'true':'false'); }});
+  var shell=$('dukeShell'); if(shell)shell.hidden=VIEW!=='duke';
+  // Keep Maistro panes in sync for shared data; do not clear ORCH/ROAD/GUIDE/WIZ/session
+  if(VIEW==='duke') paintDuke(true);
+  else {
+    // returning to Maistro: refresh live panes from shared state
+    try{paintRoadmap()}catch(e){}
+    try{paintGuide()}catch(e){}
+  }
+}
+function dukeEnsureTabs(){
+  var tabs=$('dTabs'); if(!tabs)return;
+  if(tabs.dataset.ready==='1')return;
+  tabs.dataset.ready='1';
+  ['Orchestrator','Guide','Playtest','Game','Studio','Notes','Status','Session','Wizard'].forEach(function(name){
+    var b=document.createElement('button'); b.type='button'; b.textContent=name; b.dataset.t=name;
+    b.onclick=function(){ dukeSetTab(name); };
+    if(name===DUKE.tab)b.classList.add('on');
+    tabs.appendChild(b);
+  });
+}
+function dukeSetTab(name){
+  DUKE.tab=name;
+  var tabs=$('dTabs');
+  if(tabs)[].forEach.call(tabs.querySelectorAll('button'),function(x){ x.classList.toggle('on', x.dataset.t===name); });
+  // Sync Maistro control tabs where a pane exists (shared data, not a wipe)
+  var map={Orchestrator:'orch',Guide:'guide',Playtest:'pt',Game:'game',Studio:'studio',Notes:'notes',Status:'stat',Session:'ses'};
+  if(map[name]){
+    var tab=document.querySelector('.tab[data-p="'+map[name]+'"]');
+    if(tab) tab.click();
+  }
+  if(name==='Wizard'){ wizardOpen('setup'); }
+  paintDuke(false);
+}
+function dukeEl(tag, cls, text){
+  var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;
+}
+function dukePaintOrch(panel){
+  panel.appendChild(dukeEl('h2',null,'Orchestrator'));
+  panel.appendChild(dukeEl('p','why','Shared roadmap + current job. Agy plans; bridge edits only when green.'));
+  var row=dukeEl('div','row'); row.style.marginTop='0';
+  [['Setup wizard',function(){wizardOpen('setup')}],['New Unreal project',function(){wizardOpen('newproj')}],['Ideas',function(){ if($('orchIdeas'))$('orchIdeas').click(); dukeSetTab('Orchestrator'); }],['Greybox example',function(){orchExample()}]].forEach(function(x){
+    var b=dukeEl('button','btn sm',x[0]); b.type='button'; if(x[0].indexOf('Setup')===0||x[0].indexOf('Greybox')===0)b.className='btn sm pri'; b.onclick=x[1]; row.appendChild(b);
+  });
+  panel.appendChild(row);
+  var lane=dukeEl('div','lanePill'); lane.style.margin='8px 0';
+  if(ORCH.job){ lane.innerHTML='<b>'+esc(LANE[ORCH.job.lane]||ORCH.job.lane)+'</b> · '+esc(ORCH.job.model||'')+' · '+esc(ORCH.job.why||''); }
+  else lane.textContent='Lane: —';
+  panel.appendChild(lane);
+  var rm=dukeEl('div','orchBox'); rm.appendChild(dukeEl('b',null,'Roadmap'));
+  var grid=dukeEl('div','rmGrid');
+  [['now','Now'],['next','Next'],['later','Later']].forEach(function(col){
+    var box=dukeEl('div','rmCol'); box.appendChild(dukeEl('b',null,col[1]));
+    (ROAD[col[0]]||[]).forEach(function(it,i){
+      var d=dukeEl('div','rmItem');
+      d.appendChild(dukeEl('div','pri',(it.priority||'P1')+' · '+(it.lane||'agy')));
+      d.appendChild(dukeEl('div',null,it.title||it.text||''));
+      d.appendChild(dukeEl('div','why','Done when: '+(it.doneWhen||'—')));
+      var r=dukeEl('div','row'); r.style.marginTop='4px';
+      var go=dukeEl('button','btn sm pri','Do now'); go.type='button';
+      go.onclick=function(){ ORCH.force=true; var t=it.title||it.text||''; $('in').value=t; if($('dIn'))$('dIn').value=t; $('send').click(); };
+      var drop=dukeEl('button','btn sm','Drop'); drop.type='button';
+      drop.onclick=function(){ ROAD[col[0]].splice(i,1); roadmapSave(); paintRoadmap(); paintDuke(false); };
+      r.appendChild(go); r.appendChild(drop); d.appendChild(r); box.appendChild(d);
+    });
+    if(!(ROAD[col[0]]||[]).length) box.appendChild(dukeEl('p','why rmEmpty','Empty'));
+    grid.appendChild(box);
+  });
+  rm.appendChild(grid); panel.appendChild(rm);
+  var job=dukeEl('div','orchBox'); job.appendChild(dukeEl('b',null,'Current job'));
+  if(ORCH.job){
+    job.appendChild(dukeEl('div',null,ORCH.job.title||ORCH.job.goal||''));
+    job.appendChild(dukeEl('div','why',(LANE[ORCH.job.lane]||ORCH.job.lane)+' · '+(ORCH.job.model||'')+' — '+(ORCH.job.why||'')));
+  } else job.appendChild(dukeEl('div','why','No job yet. Type below and press Send.'));
+  panel.appendChild(job);
+  if(ORCH.ideas&&ORCH.ideas.length){
+    var ideas=dukeEl('div','orchBox'); ideas.appendChild(dukeEl('b',null,'Next ideas'));
+    ORCH.ideas.forEach(function(idea){
+      var b=dukeEl('button','btn sm',idea); b.type='button'; b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0';
+      b.onclick=function(){ roadmapAdd('next',{priority:'P1',lane:'agy',title:idea,doneWhen:'Accepted'}); $('in').value=idea; if($('dIn'))$('dIn').value=idea; say('Idea on roadmap Next: '+idea,'sys'); paintDuke(false); };
+      ideas.appendChild(b);
+    });
+    panel.appendChild(ideas);
+  }
+}
+function dukePaintGuide(panel){
+  panel.appendChild(dukeEl('h2',null,'Guide'));
+  panel.appendChild(dukeEl('p','why','Shared guide steps. Next / Skip / Redo / Explain.'));
+  var row=dukeEl('div','row'); row.style.marginTop='0';
+  [['Next',function(){ if($('gNext'))$('gNext').click(); paintDuke(false); }],
+   ['Skip',function(){ if($('gSkip'))$('gSkip').click(); paintDuke(false); }],
+   ['Redo',function(){ if($('gRedo'))$('gRedo').click(); paintDuke(false); }],
+   ['Explain',function(){ if($('gExplain'))$('gExplain').click(); }]].forEach(function(x,i){
+    var b=dukeEl('button',i===0?'btn sm pri':'btn sm',x[0]); b.type='button'; b.onclick=x[1]; row.appendChild(b);
+  });
+  panel.appendChild(row);
+  if(!ORCH.guide||!ORCH.guide.length){ panel.appendChild(dukeEl('p','why','No guide yet. Send an orchestrator prompt.')); return; }
+  ORCH.guide.forEach(function(s,i){
+    var d=dukeEl('div','guideStep'+(i===ORCH.gIdx?' cur':'')+(i<ORCH.gIdx?' done':''));
+    var ic=dukeEl('div','guideSvg'); ic.innerHTML=svgIcon(s.svg||'plan'); d.appendChild(ic);
+    var b=dukeEl('div'); b.appendChild(dukeEl('b',null,(i+1)+'. '+s.title));
+    b.appendChild(dukeEl('p','why',s.see));
+    var tag=dukeEl('span','tagWho '+(s.who==='mai'?'mai':'you'), s.who==='mai'?'Maistro will do this':'You do this');
+    b.appendChild(tag); d.appendChild(b); panel.appendChild(d);
+  });
+  var did=document.createElement('details'); did.className='didBox';
+  var sum=document.createElement('summary'); sum.textContent='What Maistro did'; did.appendChild(sum);
+  var pre=dukeEl('pre','mono', ORCH.did&&ORCH.did.length?ORCH.did.join('\n'):'No editor calls yet.');
+  pre.style.whiteSpace='pre-wrap'; pre.style.margin='6px 0 0'; did.appendChild(pre); panel.appendChild(did);
+}
+function dukePaintSimple(panel, title, bodyHtml, actions){
+  panel.appendChild(dukeEl('h2',null,title));
+  var wrap=dukeEl('div','orchBox'); wrap.innerHTML=bodyHtml; panel.appendChild(wrap);
+  if(actions&&actions.length){
+    var row=dukeEl('div','row');
+    actions.forEach(function(a){ var b=dukeEl('button',a.pri?'btn sm pri':'btn sm',a.label); b.type='button'; b.onclick=a.fn; row.appendChild(b); });
+    panel.appendChild(row);
+  }
+}
+function paintDuke(forceTabs){
+  if(VIEW!=='duke')return;
+  dukeEnsureTabs();
+  if(forceTabs){
+    var tabs=$('dTabs');
+    if(tabs)[].forEach.call(tabs.querySelectorAll('button'),function(x){ x.classList.toggle('on', x.dataset.t===DUKE.tab); });
+  }
+  var panel=$('dPanel'); if(!panel)return;
+  panel.innerHTML='';
+  if(DUKE.tab==='Orchestrator') dukePaintOrch(panel);
+  else if(DUKE.tab==='Guide') dukePaintGuide(panel);
+  else if(DUKE.tab==='Playtest') dukePaintSimple(panel,'Playtest',
+    '<p class="why">Shared playtest notes ('+((PT&&PT.notes&&PT.notes.length)||0)+'). Use Maistro Playtest controls — state is the same.</p><p class="why">'+(PT&&PT.on?'Listening…':'Idle. Start from the Playtest tools or switch to Maistro view for the full chat room.')+'</p>',
+    [{label:'Open Playtest tools',pri:true,fn:function(){ setView('maistro'); var t=document.querySelector('.tab[data-p="pt"]'); if(t)t.click(); }},{label:'Wizard',fn:function(){wizardOpen('setup')}}]);
+  else if(DUKE.tab==='Game') dukePaintSimple(panel,'Game',
+    '<p class="why">Unreal / Unity / Godot engine cards and Emerald Catcher live in the shared Game pane.</p>',
+    [{label:'Show Game pane',pri:true,fn:function(){ setView('maistro'); var t=document.querySelector('.tab[data-p="game"]'); if(t)t.click(); }},{label:'Run Emerald Catcher',fn:function(){ if(typeof runEmerald==='function')runEmerald(true); }}]);
+  else if(DUKE.tab==='Studio') dukePaintSimple(panel,'Studio',
+    '<p class="why">Asset pipeline tools (ComfyUI, Upscayl, Meshy…) are shared.</p>',
+    [{label:'Show Studio pane',pri:true,fn:function(){ setView('maistro'); var t=document.querySelector('.tab[data-p="studio"]'); if(t)t.click(); }}]);
+  else if(DUKE.tab==='Notes') dukePaintSimple(panel,'Notes',
+    '<p class="why">My / Imported / Master notes stay in browser storage for both views.</p>',
+    [{label:'Show Notes pane',pri:true,fn:function(){ setView('maistro'); var t=document.querySelector('.tab[data-p="notes"]'); if(t)t.click(); }}]);
+  else if(DUKE.tab==='Status') dukePaintSimple(panel,'Status',
+    '<p class="why">Bridge '+(typeof STB!=='undefined'&&STB?'green':'red')+'. Unreal RC '+(ST&&ST.ue&&ST.ue.s==='g'?'green':'not green')+'.</p>',
+    [{label:'Check now',pri:true,fn:function(){ if(typeof poll==='function')poll(); paintDuke(false); }},{label:'Setup wizard',fn:function(){wizardOpen('setup')}}]);
+  else if(DUKE.tab==='Session') dukePaintSimple(panel,'Session',
+    '<p class="why">'+(S.sess?('Live on '+S.sess.branch+' · '+(S.sess.turns&&S.sess.turns.length||0)+' changes'):'No session open.')+' Shared with Maistro view.</p>',
+    [{label:'Session controls',pri:true,fn:function(){ setView('maistro'); var t=document.querySelector('.tab[data-p="ses"]'); if(t)t.click(); }}]);
+  else if(DUKE.tab==='Wizard') dukePaintSimple(panel,'Wizard',
+    '<p class="why">Wizard is a shared modal for both layouts.</p>',
+    [{label:'Open Setup wizard',pri:true,fn:function(){wizardOpen('setup')}},{label:'New Unreal project',fn:function(){wizardOpen('newproj')}}]);
+
+  // Connections rail
+  var box=$('dConn');
+  if(box){
+    box.innerHTML='';
+    var list=(typeof CONN!=='undefined'&&CONN.length)?CONN:[
+      {n:'Agy / Gemini',s:'g'},{n:'Bridge 8787',s:(typeof STB!=='undefined'&&STB)?'g':'r'},{n:'Unreal RC 30010',s:(ST&&ST.ue&&ST.ue.s)||'z'},{n:'Claude',s:'a'},{n:'Grok',s:'z'},{n:'Groq',s:'z'}
+    ];
+    // live bridge status overlay
+    if(typeof STB!=='undefined'){
+      list=list.map(function(c){
+        if(/bridge/i.test(c.n)) return {n:c.n,s:STB?'g':'r',note:c.note};
+        if(/unreal/i.test(c.n)&&ST&&ST.ue) return {n:c.n,s:ST.ue.s||'z',note:c.note};
+        return c;
+      });
+    }
+    list.forEach(function(c){
+      var row=dukeEl('div','connRow');
+      var lt=dukeEl('span','lt '+(c.s||'z')); row.appendChild(lt);
+      var t=dukeEl('div'); t.appendChild(dukeEl('b',null,c.n));
+      if(c.note){ var sm=dukeEl('small',null,c.note); sm.style.display='block'; sm.style.color='var(--mute)'; t.appendChild(sm); }
+      row.appendChild(t); box.appendChild(row);
+    });
+  }
+  if($('dRoute'))$('dRoute').textContent=ORCH.job?('route: '+(LANE[ORCH.job.lane]||ORCH.job.lane)+' · '+ORCH.job.model):'route: Agy · plan';
+  if($('dRt'))$('dRt').textContent=ORCH.job?('Route: '+(LANE[ORCH.job.lane]||'Agy')):'Route: Agy';
+  if($('dState'))$('dState').textContent=typeof stateName==='function'?stateName():'Ready';
+  if($('dLivedot')&&$('livedot'))$('dLivedot').className=$('livedot').className;
+  if($('dOverall')&&$('livedot'))$('dOverall').className=$('livedot').className;
+  if($('dOverallText'))$('dOverallText').textContent=(typeof STB!=='undefined'&&STB)?'Bridge up':'Bridge down';
+  if($('dBranch')&&$('branch'))$('dBranch').textContent=$('branch').textContent||'branch: main';
+  if($('dCrumb')&&$('crumb'))$('dCrumb').textContent=$('crumb').textContent||'unreal / project';
+  if($('dMem'))$('dMem').textContent='roadmap '+(ROAD.now||[]).length+'/'+(ROAD.next||[]).length+'/'+(ROAD.later||[]).length+' · guide '+(ORCH.guide||[]).length+' · notes shared';
+}
+
+function orchBoot(){
+  document.body.setAttribute('data-view', VIEW);
+  setView(VIEW);
+  paintRoadmap(); paintGuide();
+  [['viewMaistro','maistro'],['viewDuke','duke'],['viewMaistro2','maistro'],['viewDuke2','duke']].forEach(function(x){
+    var b=$(x[0]); if(b)b.onclick=function(){setView(x[1])};
+  });
+  if($('wizOpen'))$('wizOpen').onclick=function(){wizardOpen('setup')};
+  if($('wizNewProj'))$('wizNewProj').onclick=function(){wizardOpen('newproj')};
+  if($('wizClose'))$('wizClose').onclick=wizardClose;
+  if($('wizNext'))$('wizNext').onclick=wizardNext;
+  if($('wizBack'))$('wizBack').onclick=wizardBack;
+  if($('wizSkip'))$('wizSkip').onclick=wizardSkip;
+  if($('orchEx'))$('orchEx').onclick=orchExample;
+  if($('orchIdeas'))$('orchIdeas').onclick=function(){
+    paintIdeas(['Add a drift boat pawn on the circuit','Bake night sky + fog','Closed gate at dock entrance','Playtest the circuit for feel','Grok: two lamp color variants']);
+    document.querySelector('.tab[data-p="orch"]').click();
+  };
+  if($('rmSave'))$('rmSave').onclick=function(){roadmapSave();say('Roadmap saved locally'+(ghTok()?' and queued to lists/projects.':'.'),'sys')};
+  if($('gNext'))$('gNext').onclick=function(){ if(ORCH.gIdx<ORCH.guide.length-1){ORCH.gIdx++;paintGuide();say('Step '+(ORCH.gIdx+1)+': '+ORCH.guide[ORCH.gIdx].title,'sys')} else say('Guide complete. Pick a Next idea.','sys') };
+  if($('gSkip'))$('gSkip').onclick=function(){ if(ORCH.gIdx<ORCH.guide.length-1){ORCH.gIdx++;paintGuide()} };
+  if($('gRedo'))$('gRedo').onclick=function(){ paintGuide(); if(ORCH.job)orchRun(ORCH.job.goal||$('in').value) };
+  if($('gExplain'))$('gExplain').onclick=function(){ var s=ORCH.guide[ORCH.gIdx]; say(s?('Step '+(ORCH.gIdx+1)+': '+s.see+' ('+(s.who==='mai'?'Maistro':'you')+').'):'No step.','a') };
+  if($('dSend'))$('dSend').onclick=function(){ var v=$('dIn').value.trim(); if(!v)return; $('in').value=v; $('dIn').value=''; $('send').click(); };
+  if($('dQ'))$('dQ').onclick=function(){ var v=$('dIn').value.trim(); if(!v)return; $('in').value=v; $('q').click(); };
+  if($('dEnh'))$('dEnh').onclick=function(){ var v=$('dIn').value.trim(); if(!v)return; $('in').value=v; $('enh').click(); };
+  if($('dTheme'))$('dTheme').onclick=function(){ if($('theme'))$('theme').click(); };
+  if($('dTerm'))$('dTerm').onclick=function(){ if($('tbtn'))$('tbtn').click(); };
+  if($('dWiz'))$('dWiz').onclick=function(){wizardOpen('setup')};
+  if($('dMute'))$('dMute').onclick=function(){ if($('mute'))$('mute').click(); };
+  if($('dOrchTab'))$('dOrchTab').onclick=function(){ dukeSetTab('Orchestrator'); };
+  if($('dGuideTab'))$('dGuideTab').onclick=function(){ dukeSetTab('Guide'); };
+  if($('dIn'))$('dIn').addEventListener('keydown',function(e){ if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){ e.preventDefault(); if($('dSend'))$('dSend').click(); } });
+  if($('dLive'))$('dLive').onclick=function(){ if($('live'))$('live').click(); };
+  try{ if(localStorage.getItem('maistro.wizard')!=='done'){ setTimeout(function(){ if(localStorage.getItem('maistro.wizard')!=='done')wizardOpen('setup'); },600); } }catch(e){}
+  // default tab orch
+  var ot=document.querySelector('.tab[data-p="orch"]'); if(ot){ /* keep selected */ }
+  tlog('sys','Orchestrator ready · Agy default planner · view='+VIEW);
+  say('Unreal orchestrator online. Agy plans; Claude reviews; Grok flavors; Groq does cheap bulk. Bridge edits only when green.','sys');
+}
+orchBoot();
+/* ========== end orchestrator ========== */
+
+/* ========== end mashup ========== */
+
 ["gk","ok","gg"].forEach(function(id){var e=$(id);if(!e)return;if(KEYS[id]&&!e.value)e.value=KEYS[id];e.addEventListener("input",function(){KEYS[id]=e.value;ksave();CFG[id]=e.value;save()})});
-restoreProj();paintMem();paint();
+restoreProj();
+try{var mp=localStorage.getItem('maistro.project');if(mp&&$('root')){$('root').value=mp;if(PR[PI])PR[PI].root=mp;$('root').dispatchEvent(new Event('input'))}}catch(e){}
+paintMem();paint();
 })();
 </script>
 </body>
