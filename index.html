@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.69.02</title>
+<title>Maistro 1.70.00</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -249,13 +249,62 @@ body[data-view="duke"] #askroot{z-index:40}
 .connRow .lt{width:9px;height:9px;border-radius:50%;flex:none}
 .connRow .lt.g{background:var(--ok)}.connRow .lt.a{background:var(--acc)}.connRow .lt.r{background:var(--bad)}.connRow .lt.z{background:var(--mute);opacity:.5}
 
+/* ===== 1.70 studio shell ===== */
+:root{--bg:#e6eeea;--panel:#f6faf8;--field:#fff;--glass:#f6faf8;--win:#f6faf8;--ink:#14241e;--mute:#5b736a;--line:rgba(20,36,30,.14);--acc:#d26512;--acc-ink:#fff;--ok:#0f7a56;--bad:#b3261e;--chip:rgba(20,36,30,.06);--user:#d5ebe2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07110e;--panel:#10211c;--field:#0c1a16;--glass:#10211c;--win:#10211c;--ink:#e7f2ec;--mute:#93ada3;--line:rgba(231,242,236,.14);--acc:#ff9a3d;--acc-ink:#1a0e00;--ok:#3dce98;--bad:#ff7a70;--chip:rgba(231,242,236,.08);--user:#1a3d32}}
+:root[data-theme="dark"]{--bg:#07110e;--panel:#10211c;--field:#0c1a16;--glass:#10211c;--win:#10211c;--ink:#e7f2ec;--mute:#93ada3;--line:rgba(231,242,236,.14);--acc:#ff9a3d;--acc-ink:#1a0e00;--ok:#3dce98;--bad:#ff7a70;--chip:rgba(231,242,236,.08);--user:#1a3d32}
+body{background:radial-gradient(820px 420px at 100% -8%,rgba(255,154,61,.18),transparent 56%),radial-gradient(720px 480px at -8% 110%,rgba(61,206,152,.16),transparent 52%),var(--bg)}
+.aurora i{opacity:.1}
+.app{gap:10px;padding:12px;height:100dvh}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+body:not(.noglass) .card{background:var(--panel)}
+.side{padding:12px;gap:8px}
+.brand{font-size:16px;letter-spacing:-.01em}
+.brand canvas,#mini{border-radius:8px}
+.btn{min-height:36px;padding:6px 12px;border-radius:10px}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.top{padding:10px 12px;gap:8px;background:transparent}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+#mmodel{flex:1 1 240px;min-width:0;padding:0!important;margin:0}
+#pickmodel,#picklvl,select,input[type=text],input[type=password],.pane textarea{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.stage{display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:4px 16px 0}
+#av{width:52px;height:52px}
+.state{font-size:13px}
+#log{padding:12px 16px 8px;gap:8px}
+.m.a{align-self:flex-start;background:var(--chip);padding:8px 12px;border-radius:14px}
+.m.u{border-radius:14px}
+.m.sys{max-width:92%;text-align:center}
+.comp{margin:0 12px 12px;padding:10px;border-radius:14px;background:var(--field)}
+.comp textarea{min-height:64px}
+#ctl .tabs{display:flex;flex-wrap:nowrap;grid-template-columns:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding:8px;-webkit-overflow-scrolling:touch}
+.tab{width:auto;flex:0 0 auto;white-space:nowrap;border-radius:999px;padding:7px 12px}
+.tab .popb{margin-left:8px}
+#reclist,#tasks{padding:8px}
+#reclist button,#rqlist button{border-radius:10px}
+.foot{padding-top:10px}
+.gate{background:var(--bg)}
+.gate .box{width:min(440px,92vw);padding:22px;background:var(--panel);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.gate .lede{margin:8px 0 4px;font-size:15px;line-height:1.45}
+#glog{max-height:88px}
+#dukeShell .d-top,#dukeShell .d-tabs,#dukeShell .d-panel,#dukeShell .d-side,#dukeShell .d-composer{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
+#wizModal{background:rgba(7,17,14,.86)}
+#wizModal .wizInner{background:#10211c;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+@media(max-width:1020px){
+  .app{grid-template-columns:1fr;height:auto;min-height:100dvh}
+  #mainc{overflow:visible;min-height:68vh}
+  #log{min-height:200px}
+  .comp{margin-bottom:88px}
+  #ctl .tabs{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){.aurora i,#av,#askorb{animation:none}}
+
 </style>
 </head>
 <body>
 <div class="aurora" id="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="trail" aria-hidden="true"></canvas>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.69.02</span></div><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.70.00</span></div><p class="lede">Direct a small AI team at an Unreal project. One prompt becomes a plan, then an edit when the bridge is green.</p><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -295,7 +344,7 @@ body[data-view="duke"] #askroot{z-index:40}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.69.02</span><span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro" class="on" data-view="maistro">Maistro</button><button type="button" id="viewDuke" data-view="duke">Duke</button></span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.70.00</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -310,17 +359,20 @@ body[data-view="duke"] #askroot{z-index:40}
 <div class="grip" id="gl" title="Drag to resize"></div>
 <main class="card" id="mainc" aria-label="Conversation">
   <div class="top">
-  <div class="row" id="mmodel" style="padding:6px 10px 0;gap:8px"><select id="pickmodel" title="Model" style="max-width:100%;flex:1;min-width:0"></select><select id="picklvl" title="Reasoning strength" style="max-width:100%;flex:0 1 120px"></select><span class="mono" id="curuse2" style="font-size:12px">Usage: 0</span></div>
+  <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro" class="on" data-view="maistro">Maistro</button><button type="button" id="viewDuke" data-view="duke">Duke</button></span>
+  <div class="row" id="mmodel" style="padding:0;gap:8px"><select id="pickmodel" title="Model" style="max-width:100%;flex:1;min-width:0"></select><select id="picklvl" title="Reasoning strength" style="max-width:100%;flex:0 1 120px"></select><span class="mono" id="curuse2" style="font-size:12px">Usage: 0</span></div>
     <span class="crumb mono" id="crumb">this machine / project</span><span class="sp"></span>
+    <div class="tools">
     <button class="vbtn" id="mute" type="button" aria-pressed="false">Unmute</button>
     <button class="vbtn spk" id="spkb" type="button" aria-pressed="false">Speak replies</button>
     <input type="checkbox" id="spk" hidden>
     <span class="pill" id="who" hidden></span><button class="btn sm" id="out" type="button" hidden>Sign out</button><button class="btn sm" id="vw" type="button">View</button><button class="btn sm" id="sbtn" type="button" data-adv>Status</button><button class="btn sm" id="tbtn" type="button" data-adv>Terminal</button><button class="btn sm" id="theme" type="button">Theme</button>
+    </div>
   </div>
-  <div class="stage"><canvas id="av" width="150" height="150" aria-hidden="true"></canvas><div class="state" id="state" role="status">Muted. You can still write.</div></div>
+  <div class="stage"><canvas id="av" width="150" height="150" aria-hidden="true"></canvas><div class="state" id="state" role="status">Voice is off. Type below.</div></div>
   <div id="log" aria-live="polite"></div>
   <div class="comp">
-    <textarea id="in" placeholder="Talk to Maistro, or paste a picture"></textarea>
+    <textarea id="in" placeholder="Direct the team. Example: a small dock at night, amber lamps, greybox first."></textarea>
     <div class="row" id="picstrip"></div>
     <div class="row">
       <span class="pill" id="rt" data-adv>Route: auto</span><span class="sp"></span>
@@ -860,7 +912,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
     <div class="d-brand">
       <div class="d-fairy" aria-hidden="true"><div class="orb"></div></div>
       <div>
-        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.69.02</span></p>
+        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.70.00</span></p>
         <p class="d-sub">MCP · Unreal orchestrator · <span id="dState">Ready</span></p>
       </div>
       <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro2" data-view="maistro">Maistro</button><button type="button" id="viewDuke2" class="on" data-view="duke">Duke</button></span>
@@ -939,7 +991,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.69.02"; /* bump REV on every build */
+var REV="1.70.00"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -974,7 +1026,7 @@ function say(t,who,meta){tlog(who==="sys"?"sys":"dlg",(who==="u"?"you> ":who==="
  if(who!=="sys")d.innerHTML="<small>"+(who==="u"?"You":"Maistro")+(meta?" \u2022 "+meta:"")+"</small>";
  d.appendChild(document.createTextNode(t));$("log").appendChild(d);$("log").scrollTop=1e9;
  if((who==="a"||who==="ask")&&$("spk").checked&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.rate=+CFG.rate||1;speechSynthesis.speak(u)}}
-say("Hi. Write or speak a task. Enhance rewrites it for free, Queue adds it to the board, and Start session lets us work live on a branch.","a");
+say("Tell me what to build. I plan it with Agy, pick a lane, and only change Unreal when the bridge is green. Queue saves a job. Send starts it.","a");
 
 /* ---------- enhance (free chain, then built-in rewrite) ---------- */
 var G=[["models?|meshes|mesh","Static Mesh or Skeletal Mesh asset","Mesh asset with a MeshRenderer","THREE.Mesh with BufferGeometry","asset"],
@@ -1212,7 +1264,7 @@ var MODELS=[];function fillPicker(){}
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
 function stateName(){return S.busy?"Thinking":S.voice?"Listening":"Muted"}
 function paintSpk(){var on=!!$("spk").checked;["spkb","askspk"].forEach(function(id){var b=$(id);if(!b)return;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")})}
-function paint(){paintTasks();paintSess();try{psave()}catch(e){}try{paintAsk()}catch(e){}try{if(typeof paintDuke==="function")paintDuke()}catch(e){}var n=stateName(),on=!!S.voice;["mute","askmic"].forEach(function(id){var b=$(id);if(!b)return;var mine=on&&S.vwho===id;b.textContent=mine?"Mute":"Unmute";b.classList.toggle("on",mine);b.setAttribute("aria-pressed",mine?"true":"false")});$("state").textContent=n==="Muted"?"Muted. You can still write.":n==="Listening"?"Listening":"Thinking";paintSpk();if(still)drawAv()}
+function paint(){paintTasks();paintSess();try{psave()}catch(e){}try{paintAsk()}catch(e){}try{if(typeof paintDuke==="function")paintDuke()}catch(e){}var n=stateName(),on=!!S.voice;["mute","askmic"].forEach(function(id){var b=$(id);if(!b)return;var mine=on&&S.vwho===id;b.textContent=mine?"Mute":"Unmute";b.classList.toggle("on",mine);b.setAttribute("aria-pressed",mine?"true":"false")});$("state").textContent=n==="Muted"?"Voice is off. Type below.":n==="Listening"?"Listening":"Thinking";paintSpk();if(still)drawAv()}
 function armVoice(who,target){if(!rec){try{rec=new SR()}catch(x){S.voice=false;say("Could not start the microphone.","sys");paint();return}}
  rec.continuous=true;rec.interimResults=true;rec.lang=CFG.vlang||"en-US";
  var seed=target.value,last=seed,gen=++S.vgen;
@@ -1308,7 +1360,7 @@ function showGate(){var g=$("gate");g.hidden=false;g.style.display="";paintRecen
 function remember(h){if(!h||h==="local")return;var r=[];try{r=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}r=[h].concat(r.filter(function(x){return x!==h}));try{localStorage.setItem("maistro.recent",JSON.stringify(r.slice(0,8)))}catch(e){}}
 function paintRecentUsers(){var box=$("grecent");if(!box)return;box.innerHTML="";var known=["drew","jato","kreatch","rafael"],recent=[];try{recent=JSON.parse(localStorage.getItem("maistro.recent")||"[]")||[]}catch(e){}var list=[];recent.concat(known).forEach(function(h){if(list.indexOf(h)<0)list.push(h)});list.forEach(function(h){var b=document.createElement("button");b.type="button";b.className="btn sm"+(h==="drew"?" pri":"");b.textContent=h+(h==="drew"?" · owner":"");b.onclick=function(){quickIn(h)};box.appendChild(b)})}
 function quickIn(h){$("gh").value=h;mlog("quick login",h);if({drew:1,jato:1,kreatch:1,rafael:1}[h]){$("gp").value="Password1";$("gin").click();return}remember(h);enter({handle:h})}
-function enter(a){ME=a;hideGate();$("who").textContent=a.handle;$("who").hidden=false;$("out").hidden=false;$("gp").value="";remember(a.handle);try{if($("rem").checked)localStorage.setItem("maistro.me",JSON.stringify({handle:a.handle,uid:a.uid||UID||null,role:a.role||""}));else localStorage.removeItem("maistro.me")}catch(e){}paintSess();say("Signed in as "+a.handle+(a.handle==="local"?" (this device only).":"."),"sys");mlog("entered",a.handle);if(typeof wizardAfterLogin==="function")wizardAfterLogin()}
+function enter(a){ME=a;hideGate();$("who").textContent=a.handle;$("who").hidden=false;$("out").hidden=false;$("gp").value="";remember(a.handle);try{if($("rem").checked)localStorage.setItem("maistro.me",JSON.stringify({handle:a.handle,uid:a.uid||UID||null,role:a.role||""}));else localStorage.removeItem("maistro.me")}catch(e){}paintSess();say("Signed in as "+a.handle+(a.handle==="local"?" (this device only).":"."),"sys");mlog("entered",a.handle);try{if(typeof wizardAfterLogin==="function")wizardAfterLogin()}catch(e){}}
 var SEED={"users": [{"handle": "drew", "salt": "U6h7TjBHrnS3sP7u1Vjywg==", "hash": "BnQ7dZUcUcV47fwg1F4ewzHrBWzz/o9RRYp0wz7NOAI=", "iter": 250000, "role": "owner", "created": 1795774988627}, {"handle": "jato", "salt": "3JEY9q4INlT1dcW5Rj2bNQ==", "hash": "MazsPwsx/993pOirZBShieTAygNi8xuKi1OodpJtb7E=", "iter": 250000, "role": "member", "created": 1795773786395}, {"handle": "kreatch", "salt": "dZJICDjrsJIpWWQAUP//Xw==", "hash": "LfuA69YUy91aue+z8Ago6jCTf1gjpsYipzbrwEuaen0=", "iter": 250000, "role": "member", "created": 1795773786495}, {"handle": "rafael", "salt": "Nze1Rc5n/GhzGtYF1o0zVg==", "hash": "fTZppWwItHkDiaSc5ddeYePw+LjkFzXtL0RU+EIufOA=", "iter": 250000, "role": "member", "created": 1795773786595}]};
 function localUsers(){try{return JSON.parse(localStorage.getItem("maistro.accounts")||"[]")||[]}catch(e){return []}}
 function saveLocalUser(rec){var all=localUsers().filter(function(u){return u.handle!==rec.handle});all.push(rec);try{localStorage.setItem("maistro.accounts",JSON.stringify(all))}catch(e){}}
@@ -1590,7 +1642,7 @@ function dayKey(t){return new Date(t||Date.now()).toISOString().slice(0,10)}
 function mergeItems(items,texts,user){items=items||[];(texts||[]).forEach(function(text){var k=String(text).toLowerCase(),hit=items.filter(function(it){return String(it.text).toLowerCase()===k})[0];if(hit){hit.n=(hit.n||1)+1;hit.by=hit.by||[];if(hit.by.indexOf(user)<0)hit.by.push(user);hit.t=Date.now()}else items.push({text:text,n:1,by:[user],t:Date.now()})});items.sort(function(a,b){return (b.n||0)-(a.n||0)});return items.slice(0,300)}
 function ghB64(t){return btoa(unescape(encodeURIComponent(t)))}
 function ghTok(){return ($("ght")&&$("ght").value||KEYS.ght||"").trim()}
-function ghGet(path){var raw="https://raw.githubusercontent.com/"+GH.owner+"/"+GH.repo+"/"+GH.branch+"/"+path+"?t="+Date.now();return fetch(raw,{cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("read "+r.status);return r.json()}).catch(function(){var h={Accept:"application/vnd.github+json"};var tok=ghTok();if(tok)h.Authorization="Bearer "+tok;return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path+"?ref="+GH.branch,{headers:h,cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("read "+r.status);return r.json()}).then(function(j){if(!j||!j.content)return j;return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))})})}
+function ghGet(path){if(!GH||!GH.owner)return Promise.reject(new Error("not ready"));var raw="https://raw.githubusercontent.com/"+GH.owner+"/"+GH.repo+"/"+GH.branch+"/"+path+"?t="+Date.now();return fetch(raw,{cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("read "+r.status);return r.json()}).catch(function(){var h={Accept:"application/vnd.github+json"};var tok=ghTok();if(tok)h.Authorization="Bearer "+tok;return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path+"?ref="+GH.branch,{headers:h,cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("read "+r.status);return r.json()}).then(function(j){if(!j||!j.content)return j;return JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,"")))))})})}
 function ghPut(path,obj,msg,attempt){var tok=ghTok();if(!tok)return Promise.reject(new Error("Add a GitHub token to save lists."));attempt=attempt||0;return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path+"?ref="+GH.branch+"&t="+Date.now(),{headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"},cache:"no-store"}).then(function(r){return r.status===404?{}:r.json()}).then(function(cur){var body={message:msg,content:ghB64(JSON.stringify(obj,null,2)),branch:GH.branch};if(cur&&cur.sha)body.sha=cur.sha;return fetch("https://api.github.com/repos/"+GH.owner+"/"+GH.repo+"/contents/"+path,{method:"PUT",headers:{Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)})}).then(function(r){if(r.ok)return r.json();return r.json().then(function(j){var m=j.message||("save "+r.status);if(attempt<3&&/does not match|sha/i.test(m))return ghPut(path,obj,msg,attempt+1);throw new Error(m)})})}
 function askStat(t,bad){var e=$("askstat");if(!e)return;e.textContent=t;e.className=bad?"why err":"why"}
 var GHLOCK=Promise.resolve();
@@ -1954,6 +2006,7 @@ var ORCH={force:true,pendingQ:null,job:null,guide:[],gIdx:0,did:[],ideas:[],ask:
 var ROAD={id:'',name:'Default',now:[],next:[],later:[]};
 try{var _rm=JSON.parse(localStorage.getItem('maistro.roadmap.v1')||'null');if(_rm)ROAD=_rm}catch(e){}
 var WIZ={mode:'setup',step:0,data:{}};
+if(typeof ME!=='undefined'&&ME&&ME.handle){WIZ.data.account=ME.handle;try{if(localStorage.getItem('maistro.wizardShowWho')!=='1')localStorage.setItem('maistro.wizardWho','1')}catch(e){}}
 try{WIZ.data=JSON.parse(localStorage.getItem('maistro.wiz.v1')||'{}')||{}}catch(e){}
 var VIEW='maistro';
 try{var _vv=localStorage.getItem('maistro.view')||'';if(_vv==='Duke'||_vv==='duke')VIEW='duke'}catch(e){}
@@ -2274,6 +2327,7 @@ function wizardSkipWho(){
   try{ return localStorage.getItem('maistro.wizardWho')==='1'; }catch(e){ return false; }
 }
 function wizardAfterLogin(){
+  if(typeof WIZ==='undefined'||!WIZ||!WIZ.data)return;
   var show=false;
   try{ show=localStorage.getItem('maistro.wizardShowWho')==='1'; }catch(e){}
   if(ME&&ME.handle)WIZ.data.account=ME.handle;
