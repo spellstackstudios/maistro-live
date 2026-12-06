@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.70.01</title>
+<title>Maistro 1.70.02</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -288,6 +288,28 @@ body:not(.noglass) .card{background:var(--panel)}
 #glog{max-height:88px}
 #dukeShell .d-top,#dukeShell .d-tabs,#dukeShell .d-panel,#dukeShell .d-side,#dukeShell .d-composer{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}
 #gate,#modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center}
+.fxbtn{font-weight:700}
+.fxmenu{position:fixed;z-index:76;width:min(300px,92vw);padding:14px;display:flex;flex-direction:column;gap:2px;background:#10211c;color:#e7f2ec;border:1px solid rgba(231,242,236,.18);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.fxmenu[hidden]{display:none!important}
+.fxmenu h2{font-size:15px;margin:0 0 6px}
+.fxmenu label{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px;font-size:14px;cursor:pointer;color:#e7f2ec}
+.fxmenu label.master{border-bottom:1px solid rgba(231,242,236,.14);padding-bottom:6px;margin-bottom:4px;font-weight:700}
+.fxmenu input{position:absolute;opacity:0;width:1px;height:1px}
+.fxmenu .switch{flex:none;width:44px;height:26px;border-radius:999px;background:rgba(231,242,236,.16);border:1px solid rgba(231,242,236,.2);position:relative}
+.fxmenu .switch::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.fxmenu input:checked+.switch{background:#ff9a3d}
+.fxmenu input:checked+.switch::after{transform:translateX(18px)}
+.fxmenu input:focus-visible+.switch{outline:2px solid #ff9a3d;outline-offset:2px}
+.fxmenu .btns{display:flex;gap:8px;margin-top:8px}
+.fxmenu .btns button{flex:1}
+body.fxglass .card,body.fxglass #dukeShell .d-panel,body.fxglass #dukeShell .d-side,body.fxglass #dukeShell .d-composer,body.fxglass #dukeShell .d-top{background:rgba(16,33,28,.62);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+body:not(.noglow) .card{--mx:50%;--my:0%}
+body:not(.noglow) .card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(160px circle at var(--mx) var(--my), rgba(255,154,61,.22), transparent 70%);opacity:0}
+body:not(.noglow) .card:hover::before{opacity:1}
+body.nofairy .d-fairy,body.nofairy .d-fairy *{animation:none!important}
+body.nomotion .aurora i,body.nomotion #av,body.nomotion #askorb,body.nomotion .d-fairy,body.nomotion .d-fairy *{animation:none!important}
+.d-fairy .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.85;box-shadow:0 0 6px #ff9a3d}
+body.nofairy .d-fairy .spark{display:none}
 #modal{z-index:75;background:rgba(7,17,14,.72)}
 #wizModal{background:rgba(7,17,14,.86)}
 #wizModal .wizInner{background:#10211c;box-shadow:0 24px 70px rgba(0,0,0,.5)}
@@ -306,7 +328,7 @@ body:not(.noglass) .card{background:var(--panel)}
 <div class="aurora" id="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="trail" aria-hidden="true"></canvas>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.70.01</span></div><p class="lede">Direct a small AI team at an Unreal project. One prompt becomes a plan, then an edit when the bridge is green.</p><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.70.02</span></div><p class="lede">Direct a small AI team at an Unreal project. One prompt becomes a plan, then an edit when the bridge is green.</p><p class="why" id="gmsg">Sign in. Accounts are shared.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -346,7 +368,7 @@ body:not(.noglass) .card{background:var(--panel)}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Tasks">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.70.01</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.70.02</span><button class="live" id="live" type="button" title="Status"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New, open, import or export" title="New, open, import or export">+</button><button class="btn sm" id="gear" type="button" aria-label="Settings" title="Settings">⚙︎</button><button class="btn sm fxbtn" id="fxBtn" type="button" aria-expanded="false" aria-controls="fxMenu">✦ Effects</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <details id="rec" open><summary>📁 Recent projects</summary><div id="reclist"></div></details>
   <details id="rq" open><summary>🧾 Recent queue</summary><div id="rqlist"></div></details>
@@ -894,6 +916,7 @@ if (ue) {
 console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 </script>
 
+<div id="fxMenu" class="fxmenu" role="group" aria-label="Visual effects" hidden></div>
 <div id="wizModal" hidden>
   <div class="wizInner" role="dialog" aria-modal="true" aria-labelledby="wizTitle">
     <div class="row" style="flex-wrap:nowrap"><b id="wizTitle">Setup wizard</b><span class="sp"></span><button class="btn sm" id="wizClose" type="button">Close</button></div>
@@ -912,9 +935,9 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <div id="dukeShell" hidden>
   <header class="d-top">
     <div class="d-brand">
-      <div class="d-fairy" aria-hidden="true"><div class="orb"></div></div>
+      <div class="d-fairy" aria-hidden="true"><i class="spark" style="left:6px;top:8px"></i><i class="spark" style="right:4px;top:18px"></i><div class="orb"></div></div>
       <div>
-        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.70.01</span></p>
+        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.70.02</span></p>
         <p class="d-sub">MCP · Unreal orchestrator · <span id="dState">Ready</span></p>
       </div>
       <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro2" data-view="maistro">Maistro</button><button type="button" id="viewDuke2" class="on" data-view="duke">Duke</button></span>
@@ -924,6 +947,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
         <span class="lt a" id="dOverall" aria-hidden="true"></span>
         <span id="dOverallText" style="font-weight:700;font-size:13px">Checking…</span>
       </div>
+      <button class="btn sm fxbtn" id="fxBtn2" type="button" aria-expanded="false" aria-controls="fxMenu">✦ Effects</button>
       <button class="btn sm" id="dTheme" type="button">◐ Theme</button>
       <button class="btn sm" id="dTerm" type="button">⌘ Terminal</button>
       <button class="btn sm pri" id="dWiz" type="button">Wizard</button>
@@ -993,7 +1017,7 @@ console.log('Next: node ' + path.join(out, 'maistro-bridge.mjs'));
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.70.01"; /* bump REV on every build */
+var REV="1.70.02"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function sha(){return Math.random().toString(16).slice(2,9)}
@@ -1913,19 +1937,59 @@ function nimport(file){
   r.readAsText(file);
 }
 
-/* Effects + a11y */
-var FX={aurora:true,field:true,trail:false};
+/* Effects + a11y — Duke Tree ✦ Effects menu */
+var FX={glass:false,aurora:true,field:true,trail:false,glow:true,fairy:true,motion:true};
 try{ Object.assign(FX, JSON.parse(localStorage.getItem('maistro.fx.v1')||'{}')); }catch(e){}
+var FX_ROWS=[['glass','Glass blur and texture'],['aurora','Animated aurora background'],['field','Particle ring field'],['trail','Pointer trail'],['glow','Pointer glow on panels'],['fairy','Fairy sparkles'],['motion','UI animations']];
 function fxSave(){ try{ localStorage.setItem('maistro.fx.v1', JSON.stringify(FX)); }catch(e){} }
 function applyFx(){
+  document.body.classList.toggle('fxglass', !!FX.glass);
+  document.body.classList.toggle('noglass', !FX.glass);
   document.body.classList.toggle('noaurora', !FX.aurora);
   document.body.classList.toggle('nofield', !FX.field);
   document.body.classList.toggle('notrail', !FX.trail);
+  document.body.classList.toggle('noglow', !FX.glow);
+  document.body.classList.toggle('nofairy', !FX.fairy);
+  document.body.classList.toggle('nomotion', !FX.motion);
   if($('fxaurora'))$('fxaurora').checked=!!FX.aurora;
   if($('fxfield'))$('fxfield').checked=!!FX.field;
   if($('fxtrail'))$('fxtrail').checked=!!FX.trail;
+  FX_ROWS.forEach(function(r){ var el=$('fx-'+r[0]); if(el) el.checked=!!FX[r[0]]; });
+  var all=$('fx-all'); if(all) all.checked=FX_ROWS.every(function(r){ return !!FX[r[0]]; });
 }
 function bootFx(){
+  var menu=$('fxMenu');
+  if(menu && !menu.childNodes.length){
+    var h=document.createElement('h2'); h.textContent='Visual effects'; menu.appendChild(h);
+    function sw(label, id, key, master){
+      var lab=document.createElement('label'); if(master) lab.className='master';
+      var span=document.createElement('span'); span.textContent=label;
+      var input=document.createElement('input'); input.type='checkbox'; input.id=id; input.checked=master?FX_ROWS.every(function(r){return !!FX[r[0]]}):!!FX[key];
+      var knob=document.createElement('span'); knob.className='switch';
+      lab.appendChild(span); lab.appendChild(input); lab.appendChild(knob); menu.appendChild(lab);
+      return input;
+    }
+    var master=sw('All effects','fx-all','',true);
+    var boxes={};
+    FX_ROWS.forEach(function(r){
+      boxes[r[0]]=sw(r[1],'fx-'+r[0],r[0],false);
+      boxes[r[0]].onchange=function(){ FX[r[0]]=boxes[r[0]].checked; fxSave(); applyFx(); };
+    });
+    master.onchange=function(){ FX_ROWS.forEach(function(r){ FX[r[0]]=master.checked; }); fxSave(); applyFx(); };
+    var btns=document.createElement('div'); btns.className='btns';
+    function act(t, fn){ var b=document.createElement('button'); b.type='button'; b.className='btn sm'; b.textContent=t; b.onclick=fn; btns.appendChild(b); }
+    act('Reset', function(){ FX.glass=false; FX.aurora=true; FX.field=true; FX.trail=false; FX.glow=true; FX.fairy=true; FX.motion=true; fxSave(); applyFx(); });
+    act('Plain mode', function(){ FX_ROWS.forEach(function(r){ FX[r[0]]=false; }); fxSave(); applyFx(); });
+    menu.appendChild(btns);
+    function place(btn){ var r=btn.getBoundingClientRect(); menu.style.top=(r.bottom+8)+'px'; menu.style.left=Math.max(8, Math.min(innerWidth-menu.offsetWidth-8, r.right-300))+'px'; }
+    function openFx(btn){ var show=menu.hidden; menu.hidden=!show; ['fxBtn','fxBtn2'].forEach(function(id){ var b=$(id); if(b) b.setAttribute('aria-expanded', show?'true':'false'); }); if(show){ menu.hidden=false; place(btn); } }
+    ['fxBtn','fxBtn2'].forEach(function(id){ var b=$(id); if(!b)return; b.onclick=function(e){ e.stopPropagation(); openFx(b); }; });
+    document.addEventListener('click', function(e){ if(!menu.hidden && !menu.contains(e.target)) menu.hidden=true; });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !menu.hidden){ menu.hidden=true; } });
+    addEventListener('pointermove', function(e){
+      if(FX.glow){ var el=e.target.closest && e.target.closest('.card'); if(el){ var r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px'); } }
+    }, {passive:true});
+  }
   applyFx();
   [['fxaurora','aurora'],['fxfield','field'],['fxtrail','trail']].forEach(function(x){
     var el=$(x[0]); if(!el)return;
