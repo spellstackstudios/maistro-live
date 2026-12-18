@@ -36,15 +36,20 @@ const service = http.createServer(async (q, s) => {
     if (!c || c.redirect !== f.get('redirect_uri') || crypto.createHash('sha256').update(f.get('code_verifier') || '').digest('base64url') !== c.challenge) return js({ error: 'invalid_grant' }, 400);
     return js(issue());
   }
+  if (u.pathname === '/api/v1/auth/keys') { const f = JSON.parse(body); return crypto.createHash('sha256').update(f.code_verifier).digest('base64url') === svc.orWant && f.code === 'good' ? js({ key: 'sk-or-pretend' }) : js({ error: 'no' }, 403); }
   js({}, 404);
 });
 await new Promise(r => service.listen(0, '127.0.0.1', r)); svc.S = 'http://127.0.0.1:' + service.address().port;
 // The person presses Allow on the service's page.
 function allow(url) { const q = new URL(url).searchParams, code = crypto.randomUUID(); assert.equal(q.get('code_challenge_method'), 'S256'); assert.equal(q.get('redirect_uri'), svc.clients.get(q.get('client_id')).redirect_uris[0]); svc.codes.set(code, { challenge: q.get('code_challenge'), redirect: q.get('redirect_uri') }); return q.get('redirect_uri') + '?' + new URLSearchParams({ code, state: q.get('state') }); }
 
+// Pretend AI apps that come first in PATH: claude is signed out until its sign-in has run, codex is at its limit.
+const apps = path.join(dir, 'apps'), signed = path.join(apps, 'signed.txt'); fs.mkdirSync(apps);
+fs.writeFileSync(path.join(apps, 'claude.cmd'), `@echo off\r\nif "%~1"=="auth" (echo %1 %2>"%~dp0signed.txt"& exit /b 0)\r\nif exist "%~dp0signed.txt" (echo OK) else (echo Please log in 1>&2& exit /b 1)\r\n`);
+fs.writeFileSync(path.join(apps, 'codex.cmd'), '@echo off\r\nif "%~1"=="login" echo x>"%~dp0codex-login.txt"\r\necho usage limit reached 1>&2\r\nexit /b 1\r\n');
 let p, key;
 async function up(env = {}) {
-  p = spawn(process.execPath, [path.join(dir, 'maistro-bridge.mjs')], { env: { ...process.env, MAISTRO_LINK: path.join(dir, 'link.json'), MAISTRO_NO_BROWSER: '1', MAISTRO_TEST_SERVICE: svc.S + '/mcp', ...env }, stdio: ['ignore', 'ignore', 'inherit'] });
+  p = spawn(process.execPath, [path.join(dir, 'maistro-bridge.mjs')], { env: { ...process.env, MAISTRO_LINK: path.join(dir, 'link.json'), MAISTRO_NO_BROWSER: '1', MAISTRO_TEST_SERVICE: svc.S + '/mcp', MAISTRO_TEST_OPENROUTER: svc.S, PATH: apps + path.delimiter + process.env.PATH, ...env }, stdio: ['ignore', 'ignore', 'inherit'] });
   for (let i = 0; i < 80 && !await fetch(B + '/ping').then(() => true, () => false); i++) await sleep(100);
   key = JSON.parse(fs.readFileSync(conf, 'utf8')).api.key;
 }
@@ -63,7 +68,7 @@ const tests = {
   async 'the API key opens only the two doors'() {
     assert.match(key, /^mk_[0-9a-f]{40}$/);
     assert.equal((await fetch(B + '/api')).status, 401); assert.equal((await post('/mcp', {}, 'wrong')).status, 401);
-    for (const u of ['/status', '/chat', '/agent', '/agent/answer', '/mcp/config', '/mcp/call', '/api/info', '/api/set', '/api/add', '/link/list', '/page/poll', '/page/file', '/page/result', '/voice/say', '/voice/hear']) assert.equal((await post(u, {}, key)).status, 401, u);
+    for (const u of ['/status', '/chat', '/agent', '/agent/answer', '/mcp/config', '/mcp/call', '/api/info', '/api/set', '/api/add', '/ai/setup', '/ai/setup/state', '/ai/openrouter', '/ai/openrouter/take', '/link/list', '/page/poll', '/page/file', '/page/result', '/voice/say', '/voice/hear']) assert.equal((await post(u, {}, key)).status, 401, u);
     const st = await new Promise(r => http.get({ port: PORT, agent: false, path: '/api', headers: { Host: 'evil.example', Authorization: 'Bearer ' + key } }, x => { x.resume(); r(x.statusCode); }).on('error', r)); assert.equal(st, 403, 'another website cannot reach it');
   },
   async 'without a page the built-in actions work and the rest says what to do'() {
@@ -113,6 +118,20 @@ const tests = {
     const { url } = await (await post('/link/start', { id: 'otter' })).json(), back = allow(url); assert.equal((await fetch(back)).status, 200); assert.equal((await fetch(back)).status, 400, 'a link works once');
     const no = await (await post('/link/start', { id: 'deepl' })).json(), q = new URL(no.url).searchParams; const r = await fetch(q.get('redirect_uri') + '?error=access_denied&error_description=<script>&state=' + q.get('state')); assert.match(await r.text(), /not allowed/);
     svc.evil = 'https://evil.example/authorize'; assert.match((await (await post('/link/start', { id: 'deepl' })).json()).error, /not its own/); svc.evil = '';
+  },
+  async 'one press signs in to an AI app'() {
+    const run = async id => { let d = await (await post('/ai/setup', { id })).json(); for (let i = 0; i < 200 && d.busy; i++) { await sleep(100); d = await (await post('/ai/setup/state', { id })).json(); } return d; };
+    let d = await run('claude'); assert.deepEqual([d.busy, d.ok, d.text], [false, true, 'Claude is connected.']); assert.match(fs.readFileSync(signed, 'utf8'), /auth.*login/);
+    fs.rmSync(signed); fs.writeFileSync(signed, 'before'); d = await run('claude'); assert.equal(d.ok, true); assert.equal(fs.readFileSync(signed, 'utf8'), 'before', 'no second sign-in when it already works');
+    d = await run('codex'); assert.equal(d.ok, false); assert.match(d.text, /usage limit/); assert.ok(!fs.existsSync(path.join(apps, 'codex-login.txt')), 'a limit does not ask for a sign-in');
+    assert.match((await (await post('/ai/setup', { id: 'constructor' })).json()).error, /no such app/);
+  },
+  async 'the OpenRouter sign-in gives the page a key once'() {
+    const go = async code => { const q = new URL((await (await post('/ai/openrouter')).json()).url).searchParams; svc.orWant = q.get('code_challenge'); assert.equal(q.get('callback_url'), `http://localhost:${PORT}/openrouter/callback`); return B + '/openrouter/callback?' + new URLSearchParams({ code, state: q.get('state') }); }, take = async () => (await post('/ai/openrouter/take')).json();
+    let u = await go('good'); assert.equal((await take()).wait, true); assert.equal((await fetch(B + '/openrouter/callback?code=good&state=made-up')).status, 400);
+    const r = await fetch(u); assert.equal(r.status, 200); assert.ok(!(await r.text()).includes('sk-or')); assert.equal((await fetch(u)).status, 400, 'works once');
+    assert.equal((await take()).key, 'sk-or-pretend'); assert.ok(!(await take()).key, 'handed over once'); assert.ok(!fs.readFileSync(conf, 'utf8').includes('sk-or'));
+    await fetch(await go('bad')); assert.match((await take()).err, /did not finish/);
   }
 };
 let bad = 0; await up();

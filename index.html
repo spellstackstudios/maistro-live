@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.74.00</title>
+<title>Maistro 1.75.00</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -426,7 +426,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
 <div class="aurora" id="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="trail" aria-hidden="true"></canvas>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.74.00</span></div><p class="lede">Say what you want to build. Maistro plans it and builds it in your open Unreal project.</p><p class="why" id="gmsg">Tap your name, or sign in.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.75.00</span></div><p class="lede">Say what you want to build. Maistro plans it and builds it in your open Unreal project.</p><p class="why" id="gmsg">Tap your name, or sign in.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -468,7 +468,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Projects and jobs">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.74.00</span><button class="live" id="live" type="button" title="Updates and restart" aria-label="Updates and restart"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.75.00</span><button class="live" id="live" type="button" title="Updates and restart" aria-label="Updates and restart"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span></div>
   <div class="sideacts"><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" title="New, open, import or export">+ New or open</button><button class="btn sm" id="gear" type="button" title="Settings">⚙︎ Settings</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="new_unreal">New Unreal Project</button><button type="button" role="menuitem" data-a="connect">Connect a project or AI</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <h2 class="sideh">Jobs</h2>
@@ -807,7 +807,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
     <div id="askimpbox"></div><h3 class="sec" style="margin-top:12px">Done from lists</h3><div id="donelog"></div>
   </div>
   <div class="pane" id="ai" data-adv>
-    <p class='why'>The easy way is Connect, where you paste any key. Here you can fine-tune each provider: open a card to pick the model and reasoning strength. One OpenRouter key can stand in for any provider you have no key for. Keys are saved on this device in plain text.</p>
+    <p class='why'>Press Set up next to an AI and Maistro connects it. Open a card for the other ways. Here you can fine-tune each provider: open a card to pick the model and reasoning strength. One OpenRouter key can stand in for any provider you have no key for. Keys are saved on this device in plain text.</p>
     <label class="f">Google API key for chat (free)<input type="password" id="gg" placeholder="Paste your AI Studio key" autocomplete="off"></label>
     <p class="why">Used when you talk to Maistro. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a Google key</a>.</p>
     <label class='f'>One key for everything (OpenRouter, optional)<input type='password' id='aior' autocomplete='off'></label>
@@ -850,7 +850,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
     <div class="d-brand">
       <div class="d-fairy" aria-hidden="true"><i class="spark" style="left:6px;top:8px"></i><i class="spark" style="right:4px;top:18px"></i><div class="orb"></div></div>
       <div>
-        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.74.00</span></p>
+        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.75.00</span></p>
         <p class="d-sub">Unreal orchestrator · <span id="dState">Ready</span></p>
       </div>
       <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro2" data-view="maistro">Maistro</button><button type="button" id="viewDuke2" class="on" data-view="duke">Duke</button></span>
@@ -952,7 +952,7 @@ WinSpeech.prototype.start=function(){var me=this;if(me._run)throw new DOMExcepti
 WinSpeech.prototype.stop=function(){if(this._run)this._run.end()};
 WinSpeech.prototype.abort=function(){if(this._run){this._run.dead=1;this._run.end()}};
 if(WINDOWED)window.SpeechRecognition=window.webkitSpeechRecognition=WinSpeech;
-var REV="1.74.00"; /* bump REV on every build */
+var REV="1.75.00"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Planning","Building","Checking the result"],PRACTICE=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?"now":m+"m"}
@@ -1512,16 +1512,46 @@ function aiOwn(){var s=$('own'),v=s.value,g=document.getElementById('ownai');if(
  PV.forEach(function(p){var c=AI[p.id];if(!c||!c.on)return;var id=c.m+(c.l?':'+c.l:''),o=E('option',0,p.n+': '+id);o.value=id;AIOWN[id]=1;g.appendChild(o)});
  if(g.children.length)s.appendChild(g);s.value=v;paintRoute()}
 function aisave(){try{localStorage.setItem('maistro.ai',JSON.stringify(AI))}catch(e){}aiOwn()}
+/* Models: one press connects a provider. The best way comes first, the others are in the card. */
+// cli: apps that use the person's own account. key: what a key page can do for providers that have no other way.
+var SU={box:{},msg:{},open:{},sig:'',or:0},SUCLI={openai:['codex'],anthropic:['claude'],google:['agy','gemini'],xai:['grok']},SUNOTE={codex:'Uses your ChatGPT account',claude:'Uses your Claude account',agy:'Uses your Google account',gemini:'For work or school Google accounts',grok:'Uses your Grok account'};
+function suApp(id){return HUB?cliOf(id):null}
+function suName(id){return{codex:'Codex',claude:'Claude',agy:'Antigravity',gemini:'Gemini CLI',grok:'Grok'}[id]}
+function suState(p){var app=(SUCLI[p.id]||[]).map(suApp).filter(function(a){return a&&a.found&&a.ok})[0],m=SU.msg[p.id];
+ if(m&&m.busy)return['a',m.t];if(app)return['g','Connected with '+app.name];if((KEYS['ai:'+p.id]||'').trim()||(p.id==='google'&&(KEYS.gg||'').trim()))return['g','Connected with a key'];if(p.s&&p.ch.length&&AI[p.id]&&AI[p.id].on&&KEYS.or)return['g','Connected through OpenRouter'];return['x','Not connected']}
+function suSay(id,t,busy){SU.msg[id]={t:t,busy:!!busy};suPaint()}
+function suCli(p,id){if(!STB)return suSay(p.id,'This needs Maistro.exe open on this computer.');suSay(p.id,'Starting\u2026',1);
+ bapi('/ai/setup',{id:id}).then(function look(d){if(d.busy){suSay(p.id,d.text,1);return new Promise(function(r){setTimeout(r,1500)}).then(function(){return bapi('/ai/setup/state',{id:id})}).then(look)}
+  return bapi('/scan',{},40000).then(function(s){HUB.scan=s;fillModels()},function(){}).then(function(){suSay(p.id,d.text);paintHub();paintRoute();if(d.ok){say(d.text,'sys');runWaiting()}})}).catch(function(e){suSay(p.id,e.message)})}
+function suOr(p){var on=function(){aiS(p).on=true;aisave();paintAI();fillModels();suSay(p.id,p.n+' works through OpenRouter. Pick it under Connected AIs. Most models there cost money.')};if(KEYS.or)return on();
+ if(!STB)return suSay(p.id,'This needs Maistro.exe open on this computer.');var w=WINDOWED?null:window.open('about:blank','_blank'),me=++SU.or;suSay(p.id,'Sign in to OpenRouter in your browser and press Authorize\u2026',1);
+ bapi('/ai/openrouter').then(function(r){if(WINDOWED)chrome.webview.postMessage('open '+r.url);else if(w)w.location=r.url;else say('Open this page to sign in to OpenRouter: '+r.url,'sys');
+  return(function wait(){return new Promise(function(r){setTimeout(r,2000)}).then(function(){if(me!==SU.or)throw new Error('You started another sign-in.');return bapi('/ai/openrouter/take')}).then(function(x){if(x.wait)return wait();if(!x.key)throw new Error(x.err);putKey('openrouter',x.key);on()})})()}).catch(function(e){if(w&&me===SU.or)try{if(w.location.href==='about:blank')w.close()}catch(z){}suSay(p.id,e.message)})}
+function suKey(p){var m=SU.msg[p.id]||{};SU.msg[p.id]={t:'Make a key on the page that opened, copy it and paste it here.',key:1,busy:m.busy};suPaint();var a=E('a');a.href=p.k;a.target='_blank';a.rel='noopener noreferrer';a.click();var i=SU.box[p.id]&&SU.box[p.id].b.querySelector('input');if(i)i.focus()}
+function suPaste(p,key){key=key.trim();if(!key)return;var done=function(t){putKey(p.id,key);suSay(p.id,t)};if(!p.b)return done('Key saved. Maistro cannot check '+p.n+' keys.');suSay(p.id,'Checking with '+p.n+'\u2026',1);
+ var h=p.id==='anthropic'?{'x-api-key':key,'anthropic-version':'2023-06-01'}:{Authorization:'Bearer '+key};if(!STB)return done('Key saved. It could not be checked without Maistro.exe.');
+ bapi('/ai/key',{url:p.b+'/models',headers:h}).then(function(r){if(r.ok)return done(p.n+' is connected.');SU.msg[p.id]={key:1,t:[400,401,403].indexOf(r.status)>-1?p.n+' did not accept this key. Copy it again and check that nothing is missing.':p.n+' could not be reached. Try again.'};suPaint()}).catch(function(e){suSay(p.id,e.message)})}
+function suWays(p){var w=(SUCLI[p.id]||[]).map(function(id){var a=suApp(id);return{t:a&&a.found?(a.ok?'Check '+a.name+' again':'Sign in with '+suName(id)):'Install '+suName(id)+' and sign in',d:SUNOTE[id]+'. No key needed',f:function(){suCli(p,id)}}});
+ if(p.s&&p.ch.length)w.push({t:KEYS.or?'Use my OpenRouter account':'Sign in with OpenRouter',d:'One sign-in for many AIs. Most models cost money',f:function(){suOr(p)}});
+ if(p.id!=='midjourney')w.push({t:'Use an API key',d:'Opens the key page. Paste the key here and it connects',f:function(){suKey(p)}});return w}
+function suAdd(p,d,s){var h=E('span','row'),b=E('div');h.style.cssText='display:inline-flex;margin-left:8px;vertical-align:middle';h.dataset.own=b.dataset.own=1;s.appendChild(h);d.appendChild(b);SU.box[p.id]={p:p,d:d,h:h,b:b,sig:''};d.open=!!SU.open[p.id];d.ontoggle=function(){SU.open[p.id]=d.open}}
+// Only redraws a card when what it shows has changed, so a key being pasted is not lost.
+function suPaint(){Object.keys(SU.box).forEach(function(id){var x=SU.box[id],p=x.p,st=suState(p),m=SU.msg[id]||{},ways=suWays(p),sig=JSON.stringify([st,m,ways]);if(x.sig===sig)return;x.sig=sig;x.h.innerHTML=x.b.innerHTML='';
+ var l=E('span','lt '+st[0]);l.setAttribute('role','img');l.setAttribute('aria-label',{g:'Connected',a:'In progress',x:'Not connected'}[st[0]]);x.h.appendChild(l);
+ if(st[0]==='x'&&ways.length)x.h.appendChild(btn('Set up',function(e){e.preventDefault();e.stopPropagation();x.d.open=true;ways[0].f()},'pri'));
+ var t=E('p','why',m.t||(ways.length?st[1]+'. Choose how to connect:':'Midjourney has no way for other apps to connect.'));t.setAttribute('role','status');x.b.appendChild(t);
+ if(m.key){var i=E('input');i.type='password';i.autocomplete='off';i.placeholder='Paste your '+p.n+' key';i.setAttribute('aria-label',i.placeholder);i.style.marginBottom='6px';i.onpaste=function(){setTimeout(function(){suPaste(p,i.value)},0)};i.onkeydown=function(e){if(e.key==='Enter')suPaste(p,i.value)};x.b.appendChild(i)}
+ if(!m.busy)ways.forEach(function(w){x.b.appendChild(crow('x',w.t,w.d,[['Start',w.f]]))});else if(/OpenRouter/.test(m.t))x.b.appendChild(btn('Stop waiting',function(){SU.or++;suSay(id,'Stopped.')}))})}
 function paintAI(){var L=$('ailist');L.innerHTML='';PV.forEach(function(p){var c=aiS(p),all=p.ch.concat(p.md),d=E('details'),s=E('summary'),cb=E('input'),cur=E('span','why'),ms=E('select'),ls=E('select'),bi=E('input'),ki=E('input'),r=E('div','row'),o=E('p','why'),sh=function(){cur.textContent=' '+c.m+(c.l?':'+c.l:'')};
  cb.type='checkbox';cb.checked=c.on;cb.onclick=function(e){e.stopPropagation()};cb.onchange=function(){c.on=cb.checked;aisave()};sh();
- s.appendChild(cb);s.appendChild(document.createTextNode(' '));s.appendChild(E('b',0,p.n));s.appendChild(cur);d.appendChild(s);
+ s.appendChild(cb);s.appendChild(document.createTextNode(' '));s.appendChild(E('b',0,p.n));s.appendChild(cur);d.appendChild(s);suAdd(p,d,s);
  [[p.ch,'Chat and reasoning'],[p.md,'Media, audio and other']].forEach(function(g){if(!g[0].length)return;var og=document.createElement('optgroup');og.label=g[1];g[0].forEach(function(m){var x=E('option',0,m.id);x.value=m.id;og.appendChild(x)});ms.appendChild(og)});
  var fill=function(){var m=all.filter(function(x){return x.id===c.m})[0]||all[0];ls.innerHTML='';m.lv.forEach(function(t){var x=E('option',0,t[1]);x.value=t[0];ls.appendChild(x)});ls.disabled=!m.lv.length;if(!m.lv.length){ls.appendChild(E('option',0,'not applicable'));c.l=''}else{if(!m.lv.some(function(t){return t[0]===c.l}))c.l=dlv(m);ls.value=c.l}};
  ms.value=c.m;fill();ms.onchange=function(){c.m=ms.value;c.l='';fill();sh();aisave()};ls.onchange=function(){c.l=ls.value;sh();aisave()};
  [['Model',ms],['Reasoning strength',ls]].forEach(function(x){var l=E('label','f',x[0]);l.appendChild(x[1]);d.appendChild(l)});
  bi.type='text';bi.dataset.own=1;bi.placeholder='Base address';bi.value=c.v||'';bi.oninput=function(){c.v=bi.value;aisave()};ki.type='password';ki.placeholder='API key (saved on this device)';ki.autocomplete='off';ki.value=KEYS['ai:'+p.id]||'';ki.oninput=function(){KEYS['ai:'+p.id]=ki.value;ksave();fillModels();paintRoute();paintHub()};bi.style.marginBottom=ki.style.marginBottom='6px';d.appendChild(bi);d.appendChild(ki);
  var bt=function(l,fn){var x=E('button','btn sm',l);x.type='button';x.onclick=fn;r.appendChild(x)};
- bt('Test',function(){var t=aiT(p,c);testApp({id:t.via?'or':'ai:'+p.id,n:p.n,t:'api'},{v:t.u},function(m){o.textContent=m})});bt('Copy curl',function(){copy(aiCurl(p,c))});links(r,p.k,'Get API key',p.d);d.appendChild(r);d.appendChild(o);L.appendChild(d)})}
+ bt('Test',function(){var t=aiT(p,c);testApp({id:t.via?'or':'ai:'+p.id,n:p.n,t:'api'},{v:t.u},function(m){o.textContent=m})});bt('Copy curl',function(){copy(aiCurl(p,c))});links(r,p.k,'Get API key',p.d);d.appendChild(r);d.appendChild(o);L.appendChild(d)});suPaint()}
 $('aior').oninput=function(){KEYS.or=this.value;ksave();fillModels();paintHub()};if(KEYS.or)$('aior').value=KEYS.or;
 $('aiall').onclick=function(){KEYS.or=$('aior').value.trim();ksave();var n=0,v=0;PV.forEach(function(p){aiS(p).on=true;if(KEYS['ai:'+p.id])n++;else if(KEYS.or&&p.s)v++});aisave();paintAI();$('aimsg').textContent='Connected '+PV.length+' providers. '+n+' use their own key, '+v+' go through your OpenRouter key, '+(PV.length-n-v)+' still need a key in their card.';tlog('sys','connect all: '+PV.length+' providers enabled')};
 $('aioff').onclick=function(){PV.forEach(function(p){aiS(p).on=false});aisave();paintAI();$('aimsg').textContent='All providers disconnected.'};
@@ -1690,7 +1720,7 @@ function paintHub(){var ed=edFor(),b=aiNow(),eng=$('eng').value,rdy=engineReady(
  $('sbtn').innerHTML='';$('sbtn').appendChild(E('span','lt '+(HUB.bad?'r':rdy&&b?'g':'a')));$('sbtn').appendChild(document.createTextNode('Status'));
  redraw($('cmain'),'cmain',[rdy,!!b],function(x){x.appendChild(E('p','why',rdy&&b?'Everything is connected. Say what to build and press Send.':'Maistro finds your projects and AI apps and connects them for you.'))});
  redraw($('cue'),'cue',ueSig(),drawUE);redraw($('cai'),'cai',aiSig(),drawAI);redraw($('cun'),'cun',unSig(),drawUN);if(!STB)redraw($('clink'),'clink',[STB],drawLink);pgFillAi();redraw($('cmorebox'),'cmore',[EDS.length,isG('uemcp'),isG('uerc')],drawMore);
- paintStart(rdy,b,ed,p);if(WIZ.live&&!$('wizModal').hidden)WIZ.live();paintDukeRail()}
+ paintStart(rdy,b,ed,p);if(WIZ.live&&!$('wizModal').hidden)WIZ.live();suPaint();paintDukeRail()}
 var EXAMPLES=['A small dock at night with amber lamps','A stone arena with four pillars and a glowing floor','A jump course with ten platforms that get harder'];
 function paintStart(rdy,b,ed,p){var box=$('start'),done=rdy&&b;box.hidden=!!(done&&S.talked);if(box.hidden)return;
  redraw(box,'start',[rdy,b&&b.n,ed&&ed.project,p&&p.path,STB,HUB.polled,HUB.tok,HUB.conn,HUB.ai,HUB.scan&&HUB.scan.unreal.slice(0,1),$('eng').value],function(x){

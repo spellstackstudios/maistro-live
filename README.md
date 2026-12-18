@@ -23,7 +23,7 @@ There is nothing else to install, and it updates itself when you open it.
 - **No project yet?** Press **+ New or open**, then **New Unreal Project**. Maistro makes it, opens it and connects it.
 - **Project already open?** Maistro adds the plugin and tells you to close Unreal. It then opens the project again for you, because Unreal only loads a new plugin when it starts.
 - **Nothing connected yet?** Send your request anyway. Maistro keeps it and starts it as soon as it can.
-- **Which AI does it use?** Antigravity, Claude, Grok, Codex or Gemini if you are signed in to one on this computer, so you need no key. You can also paste a key, or use Ollama.
+- **Which AI does it use?** Antigravity, Claude, Grok, Codex or Gemini if you are signed in to one on this computer, so you need no key. To connect another one, set **View** to **Advanced**, open **Connect**, **Models** and press **Set up** next to it. You can also paste a key, or use Ollama.
 
 Works with Unreal 5.8 and 5.9 on Windows. Opening a project for the first time can take a few minutes while Unreal prepares it.
 

@@ -40,6 +40,10 @@ API, voice and services (1.73)
 - bridge/maistro-services.mjs is the sign-in for Otter and DeepL. Their tools are found by name, because nobody has tested it with a real account yet.
 - The prompt recipes (PGM in index.html) are in our own words. Do not paste text from those projects, and do not use their logos.
 
+One-click setup in Models (1.75)
+- SETUP in maistro-bridge.mjs has the maker's own installer and sign-in command for each AI app. The sign-in runs in its own window, and the bridge goes on when that window closes.
+- OpenRouter's callback uses localhost, not 127.0.0.1, because their docs only promise localhost. The key goes to the page once and is kept there with the other keys.
+
 Library (1.73)
 - No `await` at the top level of any file in bridge/: the exe loads them with require() and would not start. `npm start` does not show this, `npm test` does.
 - bridge/maistro-library.mjs is one SQLite file (node:sqlite) in the folder `library` next to the bridge. The page sends jobs, notes, prompts, playtests, the list and the roadmap by comparing them with what it sent last (lbState in index.html). Things that happen once, such as a chat or a recording, need an lbPut(). Give every entry a `ref` that never changes, or it is stored twice.

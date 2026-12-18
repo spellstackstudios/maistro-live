@@ -1,7 +1,7 @@
 {
 	"FileVersion": 3,
 	"Version": 1,
-	"VersionName": "1.74.00",
+	"VersionName": "1.75.00",
 	"FriendlyName": "Maistro",
 	"Description": "Connects this project to the Maistro app by itself. Describe what you want in Maistro and it appears in your level.",
 	"Category": "Maistro",

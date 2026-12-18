@@ -302,6 +302,58 @@ async function testAi(id) {
 }
 const listAis = () => Object.entries(CLI).map(([id, c]) => { const f = where(id), s = C.ai[id] || {}; return { id, name: c.n, found: !!f, ok: f ? s.ok : undefined, err: s.err || '', login: c.login, get: c.get }; });
 
+/* One press in Models: put the app on this computer if it is missing, open its own sign-in, then check that it answers. */
+// The installers are the makers' own, from their own sites. signin: the app's command that opens the sign-in page in the browser.
+const SETUP = {
+  agy: { ps: 'https://antigravity.google/cli/install.ps1', signin: ['login'] }, claude: { ps: 'https://claude.ai/install.ps1', signin: ['auth', 'login'] },
+  grok: { ps: 'https://x.ai/cli/install.ps1', signin: ['login'] }, codex: { ps: 'https://chatgpt.com/codex/install.ps1', signin: ['login'] },
+  gemini: { npm: '@google/gemini-cli', signin: [], hint: ' Choose "Sign in with Google", and close that window when it says you are signed in.' }
+};
+const DOING = {}; // id -> { busy, ok, text }
+async function installAi(id) {
+  const s = SETUP[id];
+  if (s.npm) {
+    const npm = where('npm'); if (!npm) throw new Error(CLI[id].n + ' needs Node.js, which is not on this computer. Use another way below.');
+    await new Promise(r => { const p = start(npm, ['install', '-g', s.npm], HOME), t = setTimeout(() => kill(p), 300000); p.stdout.resume(); p.stderr.resume(); p.stdin.on('error', () => {}); p.stdin.end(); p.on('error', r); p.on('close', () => { clearTimeout(t); r(); }); });
+  } else await ps(`$ProgressPreference='SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm ${s.ps} | iex`, 300000);
+  // An installer adds its folder to the person's PATH, but this program still has the old one.
+  const now = (await ps("[Environment]::GetEnvironmentVariable('Path','User')")).trim(), have = (process.env.PATH || '').split(path.delimiter);
+  process.env.PATH = [...have, ...now.split(path.delimiter).filter(x => x && !have.includes(x))].join(path.delimiter);
+  if (!where(id)) throw new Error(CLI[id].n + ' could not be installed. Get it from ' + CLI[id].get + ' and press Set up again.');
+}
+// Opens a window with the app's sign-in and waits until it closes.
+const signIn = id => new Promise((ok, no) => {
+  const p = spawn('cmd.exe', ['/d', '/s', '/c', `"start "Sign in to ${CLI[id].n}" /wait cmd.exe /d /c call ${[q(where(id)), ...SETUP[id].signin].join(' ')}"`], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true, cwd: HOME });
+  const t = setTimeout(() => { kill(p); no(new Error('The sign-in took too long. Press Set up to try again.')); }, 900000);
+  p.on('error', e => { clearTimeout(t); no(e); }); p.on('close', () => { clearTimeout(t); ok(); });
+});
+function setupAi(id) {
+  if (!Object.hasOwn(SETUP, id)) throw new Error('There is no such app.'); if (!WIN) throw new Error('This works on Windows only.');
+  if (DOING[id] && DOING[id].busy) return DOING[id];
+  const n = CLI[id].n, d = DOING[id] = { busy: true, ok: false, text: 'Starting\u2026' };
+  (async () => {
+    if (!where(id)) { d.text = 'Installing ' + n + '. This can take a few minutes\u2026'; await installAi(id); }
+    else { d.text = 'Checking ' + n + '\u2026'; const r = await testAi(id); if (r.ok) return; if (!/not signed in/.test(r.err)) throw new Error(r.err); }
+    d.text = 'Sign in to ' + n + ' on the page that opens.' + (SETUP[id].hint || ' Maistro continues by itself.'); await signIn(id);
+    d.text = 'Checking ' + n + '\u2026'; const r = await testAi(id); if (!r.ok) throw new Error(r.err);
+  })().then(() => { d.ok = true; d.text = n + ' is connected.'; }, e => { d.text = e.message; }).finally(() => { d.busy = false; });
+  return d;
+}
+// OpenRouter's sign-in gives Maistro a key of its own, so nobody copies one. The page fetches it once and keeps it with the other keys.
+const OR = process.env.MAISTRO_TEST_OPENROUTER || 'https://openrouter.ai'; let orAsk = null;
+function orStart() {
+  const state = crypto.randomBytes(24).toString('base64url'), verifier = crypto.randomBytes(48).toString('base64url'); orAsk = { state, verifier, until: Date.now() + 900000, key: '', err: '' };
+  return { url: OR + '/auth?' + new URLSearchParams({ callback_url: `http://localhost:${C.port}/openrouter/callback`, code_challenge: crypto.createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256', key_label: 'Maistro', state }) };
+}
+async function orBack(u) {
+  const a = orAsk; if (!a || !a.verifier || Date.now() > a.until || u.get('state') !== a.state) throw new Error('This sign-in is too old. Press Set up again in Maistro.');
+  const code_verifier = a.verifier; a.verifier = '';
+  const r = u.get('code') ? await J(OR + '/api/v1/auth/keys', { method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: u.get('code'), code_verifier, code_challenge_method: 'S256' }) }, 20000) : {};
+  if (!r.ok || !r.body || !r.body.key) { a.err = 'OpenRouter did not finish the sign-in. Press Set up again.'; throw new Error(a.err); }
+  a.key = String(r.body.key); return 'OpenRouter';
+}
+function orTake() { const a = orAsk; if (!a) return { err: 'The sign-in was stopped. Press Set up again.' }; if (a.key || a.err || Date.now() > a.until) { orAsk = null; return { key: a.key, err: a.key ? '' : a.err || 'The sign-in took too long. Press Set up again.' }; } return { wait: true }; }
+
 // Models come and go. If the chosen one is gone, ask the provider what it has and use the closest sensible one.
 const GOOD = [/neon|flash(?!.*(lite|tts|image|live))/i, /sonnet/i, /70b|120b/i, /mini|small|fast/i], SKIP = /embed|tts|whisper|image|vision-only|audio|live|guard|moderation|veo|imagen|rerank/i, MODEL = {};
 async function callApi(b, messages, signal) {
@@ -611,6 +663,10 @@ const API = {
     spawn('cmd.exe', ['/d', '/s', '/c', `"start "Sign in" cmd.exe /d /k "${q(f)}${CLI[b.id].login.split(' ').slice(1).map(x => ' ' + x).join('')}""`], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true, cwd: HOME }).on('error', () => {}).unref();
     delete C.ai[b.id]; save(); return { ok: true };
   },
+  '/ai/setup': b => setupAi(String(b.id)),
+  '/ai/setup/state': b => DOING[String(b.id)] || { busy: false, ok: false, text: 'Maistro was started again. Press Set up.' },
+  '/ai/openrouter': () => orStart(),
+  '/ai/openrouter/take': () => orTake(),
   '/chat': chat,
   '/unreal/connect': b => connectProject(b.project),
   '/unreal/open': async b => ({ engine: await openProject(checkProject(b.project)) }),
@@ -676,8 +732,8 @@ http.createServer(async (rq, s) => {
       return s.end(ok ? movePage() : 'This page is too old. Press the button in Maistro again.');
     }
     if (FILES[u.pathname]) { let t; try { t = fs.readFileSync(path.join(D, u.pathname)); } catch { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': FILES[u.pathname] }); return s.end(t); }
-    if (u.pathname === '/oauth/callback') {
-      let t, ok = true; try { t = await SV.back(u.searchParams) + ' is connected. You can close this tab and go back to Maistro.'; } catch (e) { ok = false; t = e.message; }
+    if (u.pathname === '/oauth/callback' || u.pathname === '/openrouter/callback') {
+      let t, ok = true; try { t = await (u.pathname === '/oauth/callback' ? SV.back(u.searchParams) : orBack(u.searchParams)) + ' is connected. You can close this tab and go back to Maistro.'; } catch (e) { ok = false; t = e.message; }
       s.writeHead(ok ? 200 : 400, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return s.end('<!doctype html><meta charset="utf-8"><title>Maistro</title><body style="font:18px system-ui;margin:20vh auto;max-width:32em;text-align:center"><p>' + t.replace(/[&<>]/g, c => '&#' + c.charCodeAt(0) + ';') + '</p>');
     }

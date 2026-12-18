@@ -1,5 +1,16 @@
 # Maistro Changelog
 
+## 2026-12-18 - Claude (Claude Code, Opus 5.5) - 1.75.00
+
+### Notes
+- Models: every AI has a Set up button. It installs the AI's app if it is missing, opens its sign-in and checks that it answers.
+- Open a card for the other ways: another app, one OpenRouter sign-in for many AIs, or an API key that connects as soon as you paste it.
+
+### Changes
+- Bridge: /ai/setup installs and signs in to an AI app, /ai/openrouter is the OpenRouter sign-in (PKCE).
+- index.html: 1.75.00. The setup part of each card in Models (names start with su).
+- scripts/test-api.mjs: tests both with pretend apps and a pretend OpenRouter.
+
 ## 2026-12-18 05:00 EST - Claude (Claude Code, Opus 5.5) - 1.74.00
 
 ### Notes
