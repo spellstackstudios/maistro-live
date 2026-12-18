@@ -1,0 +1,17 @@
+# Maistro Changelog
+
+## 2026-12-18 00:30 EST - Grok
+
+### Notes
+- Added live per-model usage display in the sidebar (updates on every model call).
+- Improved authentication UX in Models pane: individual Test buttons for Google/Groq/OpenRouter keys and bridge token.
+- Added portable launcher (START-MAISTRO.bat + launcher.js) so the app can be cloned to a folder and run with one double-click (requires Node.js once).
+- All user data (keys, projects, usage, settings) persists in the browser localStorage for the local origin http://127.0.0.1:8787.
+- Pushed updates to main.
+
+### Changes
+- index.html: revision 1.71.00, live usage panel, easier auth tests.
+- version.json: bumped to 1.71.00.
+- Added START-MAISTRO.bat, launcher.js, package.json, README-PORTABLE.txt.
+- Updated README.md with portable instructions.
+
