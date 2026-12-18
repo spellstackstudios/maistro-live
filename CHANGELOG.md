@@ -15,3 +15,14 @@
 - Added START-MAISTRO.bat, launcher.js, package.json, README-PORTABLE.txt.
 - Updated README.md with portable instructions.
 
+
+## 2026-12-18 00:32 EST - Grok
+
+### Notes
+- User reported missing package.json when trying to build .exe in X:\Maistro.
+- Confirmed package.json, launcher.js, and START-MAISTRO.bat are in the repo.
+- Improved START-MAISTRO.bat to be clearer and more robust (no npm required for normal use).
+- Reminder: pull latest or re-clone if files are missing.
+
+### Changes
+- Updated START-MAISTRO.bat with better messages and error handling.
