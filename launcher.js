@@ -1,6 +1,7 @@
 // Maistro.exe runs this file (scripts/build-exe.mjs packs it). It also works as: node launcher.js
-// 1) update the exe from the latest GitHub release  2) write the app to %LOCALAPPDATA%\Maistro  3) start the bridge and open the browser
-// Flags: --version  --no-update  --no-browser  --unity <project>  --unreal <project>
+// 1) update the exe from the latest GitHub release  2) write the app to %LOCALAPPDATA%\Maistro  3) start the bridge and open the Maistro window
+// The exe has no console. What it has to say goes to the window (window/MaistroWindow.cs), and closing the window stops Maistro.
+// Flags: --version  --no-update  --no-browser (no window)  --unity <project>  --unreal <project>
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
@@ -12,6 +13,7 @@ const { createRequire } = require('node:module');
 
 const FEED = process.env.MAISTRO_UPDATE_URL || 'https://github.com/spellstackstudios/maistro-live/releases/latest/download/';
 const DIR = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'Maistro');
+const WINDOW_FILES = ['MaistroWindow.exe', 'Microsoft.Web.WebView2.Core.dll', 'Microsoft.Web.WebView2.WinForms.dll', 'WebView2Loader.dll', 'WebView2-LICENSE.txt'];
 const PAGE_FILES = ['icon.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
 const args = process.argv.slice(2);
 const bundled = n => sea.isSea() ? Buffer.from(sea.getRawAsset(n)) : fs.readFileSync(path.join(__dirname, n));
@@ -50,7 +52,7 @@ async function update() {
       for await (const c of d.body) {
         fs.writeSync(out, c); hash.update(c); got += c.length;
         const pct = Math.min(100, Math.floor(got / latest.size * 100));
-        if (pct !== shown) { shown = pct; process.stdout.write(`\rUpdating to ${latest.rev}... ${pct}%`); }
+        if (pct !== shown) { shown = pct; process.stdout.write(`\rUpdating to ${latest.rev}... ${pct}%`); tell('say', `Updating to version ${latest.rev}… ${pct}%`); }
       }
     } finally { fs.closeSync(out); process.stdout.write('\n'); }
     if (hash.digest('hex') !== latest.sha256) throw new Error('the download was damaged');
@@ -67,17 +69,43 @@ async function update() {
   }
 }
 
+const QUIET = args.includes('--no-browser');
 function openBrowser(url) {
-  if (args.includes('--no-browser')) return;
-  exec(process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`);
+  if (QUIET) return;
+  exec(process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`, { windowsHide: true });
 }
+
+// The window program is written next to the app files. Every version has its own folder, because a file that is in use cannot be replaced.
+let win = null;
+function windowCmd() {
+  if (!sea.isSea()) return null;
+  try {
+    const files = WINDOW_FILES.map(f => [f, bundled(f)]), hash = crypto.createHash('sha256');
+    for (const [, b] of files) hash.update(b);
+    const all = path.join(DIR, 'window'), name = hash.digest('hex').slice(0, 12), dir = path.join(all, name);
+    fs.mkdirSync(dir, { recursive: true });
+    for (const [f, b] of files) { const p = path.join(dir, f); if (!fs.existsSync(p) || !fs.readFileSync(p).equals(b)) fs.writeFileSync(p, b); }
+    for (const d of fs.readdirSync(all)) if (d !== name) try { fs.rmSync(path.join(all, d), { recursive: true, force: true }); } catch {}
+    return [path.join(dir, 'MaistroWindow.exe'), '--data', path.join(DIR, 'window-data'), '--exe', process.execPath];
+  } catch (e) { console.log('No window: ' + e.message); return null; }
+}
+const tell = (what, text) => { if (win) win.stdin.write(what + ' ' + String(text).replace(/\s+/g, ' ') + '\n'); };
+function openWindow(cmd) {
+  win = spawn(cmd[0], [...cmd.slice(1), '--pipe'], { stdio: ['pipe', 'ignore', 'ignore'] });
+  win.stdin.on('error', () => {});
+  win.on('error', e => { console.log('No window: ' + e.message); win = null; if (started) openBrowser(home); });
+  win.on('exit', () => { if (win) process.exit(0); }); // the person closed it
+}
+// Maistro already runs: bring its window to the front.
+function showWindow(cmd, url) { spawn(cmd[0], [...cmd.slice(1), '--url', url], { detached: true, stdio: 'ignore' }).on('error', () => openBrowser(url)).unref(); }
 
 const alive = url => fetch(url + '/ping', { signal: AbortSignal.timeout(1500) }).then(r => r.json()).then(j => j.maistro === 1, () => false).catch(() => false);
 
 function fail(e) {
-  console.error('\nMaistro could not start: ' + (e && e.code === 'EADDRINUSE' ? `another program is using port ${e.port}. Close it and try again.` : (e && e.message) || e));
-  console.log('Press Enter to close this window.');
-  process.stdin.on('data', () => process.exit(1)).on('end', () => process.exit(1));
+  const why = 'Maistro could not start: ' + (e && e.code === 'EADDRINUSE' ? `another program is using port ${e.port}. Close it and try again.` : (e && e.message) || e);
+  console.error('\n' + why);
+  if (win) return tell('fail', why); // it stays until the person closes it
+  process.exit(1);
 }
 
 async function main() {
@@ -87,11 +115,22 @@ async function main() {
 
   let port = 8787;
   try { port = JSON.parse(fs.readFileSync(path.join(DIR, 'maistro.config.json'), 'utf8')).port || port; } catch {}
-  const url = 'http://127.0.0.1:' + port, linking = args.includes('--unity') || args.includes('--unreal');
-  if (!linking && await alive(url)) { console.log('Maistro is already running.'); return openBrowser(url); }
+  const url = home = 'http://127.0.0.1:' + port, linking = args.includes('--unity') || args.includes('--unreal');
+  if (!linking && await alive(url)) {
+    console.log('Maistro is already running.');
+    const cmd = !QUIET && windowCmd();
+    return cmd ? showWindow(cmd, url) : openBrowser(url);
+  }
+  const cmd = !QUIET && windowCmd();
+  if (cmd) {
+    // Before 1.74 the page ran in the browser, and what it saved is still there. The page offers to bring it over once.
+    if (!fs.existsSync(path.join(DIR, 'window-data')) && fs.existsSync(path.join(DIR, 'maistro.config.json'))) fs.writeFileSync(path.join(DIR, 'from-browser'), '');
+    openWindow(cmd);
+  }
 
   if (sea.isSea() && await update()) {
-    // This process waits so the new one keeps the same window.
+    // This process waits for the new one, which opens its own window.
+    const w = win; win = null; if (w) w.stdin.end();
     return spawn(process.execPath, [...args, '--no-update'], { stdio: 'inherit' }).on('exit', c => process.exit(c || 0)).on('error', fail);
   }
 
@@ -105,16 +144,17 @@ async function main() {
   try { load('./maistro-setup.mjs'); } finally { console.log = log; }
   if (linking && await alive(url)) return console.log('Project linked. Maistro is already running.');
 
-  if (args.includes('--no-browser')) process.env.MAISTRO_NO_BROWSER = '1';
+  if (QUIET) process.env.MAISTRO_NO_BROWSER = '1';
   if (sea.isSea()) process.env.MAISTRO_EXE = process.execPath; // so the Maistro button in Unreal can start this app
+  if (cmd) process.env.MAISTRO_WINDOW = JSON.stringify(cmd); // so the bridge can bring the window to the front
   load('./maistro-bridge.mjs');
   for (let i = 0; i < 40 && !await alive(url); i++) await wait(250);
   started = true;
-  console.log('\nKeep this window open while you use Maistro. Close it to stop.');
-  openBrowser(url);
+  console.log('\nMaistro is ready.');
+  if (win) tell('go', url); else openBrowser(url);
 }
 
 // Once the app runs, one failed request must not take it down.
-let started = false;
+let started = false, home = '';
 process.on('uncaughtException', e => started ? console.log('Something went wrong, but Maistro keeps running: ' + ((e && e.message) || e)) : fail(e));
 main().catch(fail);

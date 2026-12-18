@@ -63,7 +63,7 @@ class Mcp {
       if (!this.c.url && !this.c.command) throw new Error('not configured');
       if (this.ch) this.ch.kill();
       if (!this.c.url) {
-        this.ch = spawn(this.c.command, this.c.args || [], { stdio: ['pipe', 'pipe', 'inherit'], shell: WIN });
+        this.ch = spawn(this.c.command, this.c.args || [], { stdio: ['pipe', 'pipe', 'inherit'], shell: WIN, windowsHide: true });
         let b = ''; this.ch.stdout.on('data', d => { b += d; let i; while ((i = b.indexOf('\n')) >= 0) { const l = b.slice(0, i).trim(); b = b.slice(i + 1); if (!l) continue; try { const m = JSON.parse(l), p = this.w.get(m.id); if (p) { this.w.delete(m.id); m.error ? p.no(new Error(m.error.message)) : p.ok(m.result); } } catch {} } });
         this.ch.on('exit', () => { this.up = false; this.err = 'process exited'; }); this.ch.on('error', e => { this.up = false; this.err = e.message; });
       }
@@ -543,10 +543,24 @@ async function aloud({ text, voice: v, speed, stop }) {
 }
 const unreal = (t, a) => { const e = editor(); if (!e) throw new Error('Unreal is not connected. Use the action project with {"do":"connect"}.'); return tool(e, t, a); };
 const ACTS = path.join(D, 'maistro.actions.json');
+// Brings the Maistro window to the front, or opens the page in the browser when there is no window (npm start).
 function openPage() {
   if (process.env.MAISTRO_NO_BROWSER || !fs.existsSync(path.join(D, 'maistro.html'))) return false;
-  spawn('cmd.exe', ['/d', '/c', 'start', '', `http://127.0.0.1:${C.port}/`], { stdio: 'ignore', windowsHide: true }).on('error', () => {}); return true;
+  const [w, ...a] = WINDOW || [];
+  if (w) spawn(w, [...a, '--url', `http://127.0.0.1:${C.port}`], { detached: true, stdio: 'ignore' }).on('error', () => {}).unref(); else openBrowser('/');
+  return true;
 }
+const openBrowser = p => spawn('cmd.exe', ['/d', '/c', 'start', '', `http://127.0.0.1:${C.port}${p}`], { stdio: 'ignore', windowsHide: true }).on('error', () => {});
+
+/* ---------- from the browser to the window ---------- */
+// Before 1.74 Maistro ran in the browser, which kept the keys and projects. Only that browser can read them, so it opens one small page that hands them over.
+const WINDOW = (() => { try { return JSON.parse(process.env.MAISTRO_WINDOW); } catch { return null; } })(), BEFORE = path.join(D, 'from-browser');
+let move = null; // { code, until, data }
+const movePage = () => `<!doctype html><meta charset="utf-8"><title>Maistro</title><body style="font:18px system-ui;margin:20vh auto;max-width:32em;text-align:center"><p id="p">Copying\u2026</p><script>
+var d={},n=0,p=document.getElementById('p');for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k.indexOf('maistro.')===0){d[k]=localStorage.getItem(k);n++}}
+if(!n)p.textContent='This browser has nothing from Maistro. If you used another browser, copy the address of this page and open it there.';
+else fetch('/move/put',{method:'POST',headers:{Authorization:'Bearer ${C.token}'},body:JSON.stringify({code:'${move.code}',data:d})}).then(function(r){return r.json()}).then(function(r){p.textContent=r.error||'Done. Your keys and projects are in the Maistro window now. You can close this tab.'},function(){p.textContent='Maistro did not answer. Is it still open?'});
+</script>`;
 const api = createApi({
   rev: () => (plugRev(PLUG) || {}).rev || '', open: openPage, known: () => readJson(ACTS), remember: a => fs.writeFileSync(ACTS, JSON.stringify(a)), file: wavFile,
   instructions: 'Maistro builds games from plain requests in the Unreal or Unity project that is open on this computer. Call status first. To build something, call send with a plain request, or build with exact steps (help lists the steps). Check the result with picture and look, and take a job back with undo. Before Maistro deletes anything or runs code it asks the person in its window, and only they can answer. For anything without its own action: controls lists every button and field, press and fill use them, read reads a panel.',
@@ -583,6 +597,10 @@ const MEDIA = { mp3: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4', aac: 'aud
 
 const FILES = { '/icon.png': 'image/png', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png', '/manifest.json': 'application/json', '/maistro-setup.mjs': 'text/javascript' };
 const API = {
+  '/move/start': () => { move = { code: crypto.randomBytes(16).toString('hex'), until: Date.now() + 900000 }; if (!process.env.MAISTRO_NO_BROWSER) openBrowser('/move?code=' + move.code); return { ok: true, page: '/move?code=' + move.code }; },
+  '/move/put': b => { if (!move || b.code !== move.code || Date.now() > move.until) throw new Error('This page is too old. Press the button in Maistro again.'); move.data = Object.fromEntries(Object.entries(b.data || {}).filter(([k, v]) => k.startsWith('maistro.') && typeof v === 'string')); return { ok: true }; },
+  '/move/take': () => { const data = move && move.data; if (data) move = null; return { data: data || null }; },
+  '/move/done': () => { fs.rmSync(BEFORE, { force: true }); return { ok: true }; },
   '/status': () => status(),
   '/scan': () => scan(),
   '/probe': b => Promise.all((b.items || []).map(async i => ({ id: i.id, ...(await probe(i)) }))),
@@ -650,7 +668,12 @@ http.createServer(async (rq, s) => {
     if (u.pathname === '/') {
       let t; try { t = fs.readFileSync(path.join(D, 'maistro.html'), 'utf8'); } catch { s.writeHead(200); return s.end('Maistro bridge is running. Put maistro.html next to this file and reload to open the app here.'); }
       s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY' });
-      return s.end(t.replace('<head>', () => '<head><script>window.MAISTRO=' + JSON.stringify({ url: 'http://' + rq.headers.host, token: C.token }) + '<\/script>'));
+      return s.end(t.replace('<head>', () => '<head><script>window.MAISTRO=' + JSON.stringify({ url: 'http://' + rq.headers.host, token: C.token, before: fs.existsSync(BEFORE) }) + '<\/script>'));
+    }
+    if (u.pathname === '/move') {
+      const ok = move && u.searchParams.get('code') === move.code && Date.now() < move.until;
+      s.writeHead(ok ? 200 : 403, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' });
+      return s.end(ok ? movePage() : 'This page is too old. Press the button in Maistro again.');
     }
     if (FILES[u.pathname]) { let t; try { t = fs.readFileSync(path.join(D, u.pathname)); } catch { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': FILES[u.pathname] }); return s.end(t); }
     if (u.pathname === '/oauth/callback') {
@@ -663,7 +686,7 @@ http.createServer(async (rq, s) => {
     if (!page && !door) return send({ error: 'bad token' }, 401);
     if (!page && C.api.on === false) return send({ error: 'Maistro\'s API is switched off. The person can switch it on under Connect, API.' }, 403);
     if (!page && rq.headers.authorization !== 'Bearer ' + C.api.key) { s.setHeader('WWW-Authenticate', 'Bearer'); return send({ error: 'The key is missing or wrong. It is under Connect, API in Maistro.' }, 401); }
-    if (u.pathname === '/voice/hear') { const l = []; let n = 0; for await (const c of rq) { l.push(c); if ((n += c.length) > 4e7) return send({ error: 'too big' }, 413); } const pcm = Buffer.concat(l), lang = u.searchParams.get('lang'), k = LIB && LIB.hash('sound', lang, pcm), had = k && LIB.recall(k); if (had) return send(JSON.parse(had.text));
+    if (u.pathname === '/voice/hear') { const l = []; let n = 0; for await (const c of rq) { l.push(c); if ((n += c.length) > 4e7) return send({ error: 'too big' }, 413); } const pcm = Buffer.concat(l), lang = u.searchParams.get('lang'), k = LIB && !u.searchParams.has('live') && LIB.hash('sound', lang, pcm), had = k && LIB.recall(k); if (had) return send(JSON.parse(had.text));
       const r = await voice.hear({ pcm, lang }); if (k) LIB.keep(k, { kind: 'sound', who: 'Whisper', text: JSON.stringify(r) }); return send(r); }
     rq.setEncoding('utf8'); let body = ''; for await (const c of rq) { body += c; if (body.length > 4e7) return send({ error: 'too big' }, 413); }
     if (door) return await (u.pathname.startsWith('/mcp') ? api.mcp(rq, s, h, body) : api.http(rq, s, u, h, body));

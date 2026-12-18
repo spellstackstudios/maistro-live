@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#08130f">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maistro 1.73.00</title>
+<title>Maistro 1.74.00</title>
 <style>
 :root{--bg:#dfe9e4;--glass:rgba(255,255,255,.62);--win:rgba(255,255,255,.16);--ink:#14231f;--mute:#5a6e68;--line:rgba(20,35,31,.16);--acc:#d9731a;--acc-ink:#fff;--ok:#12805c;--bad:#b3261e;--chip:rgba(20,35,31,.08);--user:#cfe5db;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -426,7 +426,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
 <div class="aurora" id="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <canvas id="trail" aria-hidden="true"></canvas>
-<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.73.00</span></div><p class="lede">Say what you want to build. Maistro plans it and builds it in your open Unreal project.</p><p class="why" id="gmsg">Tap your name, or sign in.</p>
+<div class="gate" id="gate"><div class="card box"><div class="brand"><img src="icon.png" alt="" width="42" height="42" style="border-radius:10px">Maistro<span class="rev" id="grev">1.74.00</span></div><p class="lede">Say what you want to build. Maistro plans it and builds it in your open Unreal project.</p><p class="why" id="gmsg">Tap your name, or sign in.</p>
 <div id="gform"><label class="f">Username<input type="text" id="gh" autocomplete="username"></label><label class="f">Passphrase<input type="password" id="gp" autocomplete="current-password"></label><div class="row"><button class="btn pri" id="gin" type="button">Sign in</button><button class="btn" id="gnew" type="button">Create account</button></div><div id="grecent" class="row" style="margin-top:8px;flex-wrap:wrap"></div><label class="f" id="gconfirm" hidden>Confirm passphrase<input type="password" id="gp2" autocomplete="new-password"></label><div id="gstat" style="display:block;margin-top:10px;padding:10px 12px;border-radius:8px;font-weight:700;color:#fff;background:#12805c">Ready.</div></div>
 <label class="pill" style="display:inline-block;margin-top:8px"><input type="checkbox" id="rem" checked> Remember this browser</label>
 <button class="btn pri" id="install" type="button" style="margin-top:10px;width:100%">Install app</button>
@@ -468,7 +468,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
 <div class="app">
 
 <aside class="card side" id="sidec" aria-label="Projects and jobs">
-  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.73.00</span><button class="live" id="live" type="button" title="Updates and restart" aria-label="Updates and restart"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span></div>
+  <div class="brand"><canvas id="mini" width="28" height="28" aria-hidden="true"></canvas>Maistro<span class="rev" id="rev">1.74.00</span><button class="live" id="live" type="button" title="Updates and restart" aria-label="Updates and restart"><span class="lt g" id="livedot"></span></button><div class="menu" id="livemenu" role="menu" hidden><button type="button" role="menuitem" data-a="refresh">Refresh</button><button type="button" role="menuitem" data-a="check">Check for updates</button><button type="button" role="menuitem" data-a="wizard">Setup wizard</button><button type="button" role="menuitem" data-a="restart">Restart application</button><button type="button" role="menuitem" data-a="hard">Hard refresh</button></div><span class="sp"></span></div>
   <div class="sideacts"><button class="btn sm" id="newt" type="button" aria-haspopup="menu" aria-expanded="false" title="New, open, import or export">+ New or open</button><button class="btn sm" id="gear" type="button" title="Settings">⚙︎ Settings</button></div>
   <div class="menu" id="menu" role="menu" hidden><button type="button" role="menuitem" data-a="new_task">New Task</button><button type="button" role="menuitem" data-a="new_project">New Project</button><button type="button" role="menuitem" data-a="new_unreal">New Unreal Project</button><button type="button" role="menuitem" data-a="connect">Connect a project or AI</button><button type="button" role="menuitem" data-a="open_project">Open Project</button><button type="button" role="menuitem" data-a="import_project">Import Project</button><button type="button" role="menuitem" data-a="export_project">Export Project</button><div class="sgrp" style="padding:6px 10px 2px">Recent projects</div><div id="mrec"></div></div>
   <h2 class="sideh">Jobs</h2>
@@ -746,7 +746,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
     <label class="f">Team passphrase<input type="password" id="vtp" autocomplete="off"></label>
     <div class="row"><button class="btn sm" id="vsave" type="button">Save my keys</button><button class="btn sm" id="vload" type="button">Load team keys</button></div>
     <p class="why" id="vmsg">Keys are encrypted in your browser with the team passphrase before they are stored. Teammates who know it can load them. Share the passphrase outside this page.</p>
-    <p class="why">Keys are saved on this device in plain text so free use sticks. Anyone with this browser can read them. The team vault still encrypts a copy if you want to share. Paid models are never used for Enhance. Without a free model, Enhance uses the built-in rewrite.</p>
+    <p class="why">Keys are saved on this device in plain text so free use sticks. Anyone who can use this computer account can read them. The team vault still encrypts a copy if you want to share. Paid models are never used for Enhance. Without a free model, Enhance uses the built-in rewrite.</p>
   </div>
   <div class="pane" id="app" data-adv>
     <p class="why">Connect other tools. Address, command, model and keys are remembered on this device in plain text. Command line tools (Video2X, Upscayl) run on your runner, so this page copies or queues the command for it.</p>
@@ -850,7 +850,7 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
     <div class="d-brand">
       <div class="d-fairy" aria-hidden="true"><i class="spark" style="left:6px;top:8px"></i><i class="spark" style="right:4px;top:18px"></i><div class="orb"></div></div>
       <div>
-        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.73.00</span></p>
+        <p class="d-title">The Great Duke Tree <span class="mashBadge">Maistro</span> <span class="rev" id="dRev">1.74.00</span></p>
         <p class="d-sub">Unreal orchestrator · <span id="dState">Ready</span></p>
       </div>
       <span class="viewSwitch" role="group" aria-label="Layout view"><button type="button" id="viewMaistro2" data-view="maistro">Maistro</button><button type="button" id="viewDuke2" class="on" data-view="duke">Duke</button></span>
@@ -931,7 +931,28 @@ body.nomotion .dot.running,body.nomotion .rsteps li.th::before{animation:none}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var REV="1.73.00"; /* bump REV on every build */
+// In the Maistro window (window/MaistroWindow.cs) there is no browser around the page.
+var WINDOWED=!!(window.MAISTRO&&window.chrome&&chrome.webview);
+// The window has no speech service of its own, so this does the same job with Whisper on this computer: it cuts the sound where it is quiet and writes down each piece.
+function WinSpeech(){this.lang='en-US';this._run=null}
+WinSpeech.prototype.start=function(){var me=this;if(me._run)throw new DOMException('already started','InvalidStateError');
+ var run=me._run={res:[],buf:[],pre:[],loud:0,quiet:0,jobs:Promise.resolve(),floor:.004},H={Authorization:'Bearer '+MAISTRO.token},fail=function(c,m){if(me.onerror)me.onerror({error:c,message:m||''})};
+ var post=function(p,b){return fetch(MAISTRO.url+p,{method:'POST',headers:H,body:b}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);return j})};
+ var cut=function(){var l=run.buf,loud=run.loud;run.buf=[];run.loud=run.quiet=0;if(loud<.25)return;var n=0,o,i=0;l.forEach(function(x){n+=x.length});o=new Int16Array(n);l.forEach(function(x){for(var k=0;k<x.length;k++)o[i++]=Math.max(-32768,Math.min(32767,x[k]*32767))});
+  run.jobs=run.jobs.then(function(){return post('/voice/hear?live=1&lang='+encodeURIComponent(me.lang||'en'),o)}).then(function(r){var t=String(r.text||'').replace(/\[[^\]]*\]|\([^)]*\)/g,'').trim();if(!t||run.dead)return;var x=[{transcript:(run.res.length?' ':'')+t}];x.isFinal=true;run.res.push(x);if(me.onresult)me.onresult({resultIndex:run.res.length-1,results:run.res})}).catch(function(e){fail('network',e.message)})};
+ run.end=function(){if(run.ended)return;run.ended=1;cut();if(run.node)run.node.disconnect();if(run.ctx)run.ctx.close();if(run.st)run.st.getTracks().forEach(function(t){t.stop()});if(me._run===run)me._run=null;run.jobs.then(function(){if(!run.dead&&!me._run&&me.onend)me.onend()})};
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){run.st=st;if(run.ended){st.getTracks().forEach(function(t){t.stop()});return}
+  var c=run.ctx=new AudioContext({sampleRate:16000}),s=c.createMediaStreamSource(st),p=run.node=c.createScriptProcessor(2048,1,1);
+  p.onaudioprocess=function(e){var d=new Float32Array(e.inputBuffer.getChannelData(0)),q=0,dt=d.length/16000;for(var i=0;i<d.length;i++)q+=d[i]*d[i];q=Math.sqrt(q/d.length);var on=q>Math.max(.008,run.floor*3);if(!on)run.floor=run.floor*.95+q*.05;
+   if(on){if(!run.buf.length)run.buf=run.pre.slice();run.loud+=dt;run.quiet=0}else run.quiet+=dt;
+   if(run.buf.length){run.buf.push(d);if(run.quiet>.8||run.buf.length*dt>25)cut()}run.pre.push(d);if(run.pre.length>3)run.pre.shift()};
+  s.connect(p);p.connect(c.destination);
+  return post('/voice/status','{}').then(function(v){if(!v.hear.ready)say('The first time, Maistro downloads what it needs to understand speech ('+Math.round(v.hear.total/1e6)+' MB). Keep talking. Your words appear when it is done.','sys')})
+ }).catch(function(e){fail(e.name==='NotAllowedError'?'not-allowed':'audio-capture',e.message);run.end()})};
+WinSpeech.prototype.stop=function(){if(this._run)this._run.end()};
+WinSpeech.prototype.abort=function(){if(this._run){this._run.dead=1;this._run.end()}};
+if(WINDOWED)window.SpeechRecognition=window.webkitSpeechRecognition=WinSpeech;
+var REV="1.74.00"; /* bump REV on every build */
 var S={voice:false,vwho:"",vgen:0,jobs:[],jid:0,sess:null,hits:[],busy:false,last:""};
 var STAGES=["Planning","Building","Checking the result"],PRACTICE=["Brief","Image","3D mesh","Cleanup","Import","Demo link"];
 function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?"now":m+"m"}
@@ -1134,7 +1155,7 @@ function openSettings(){openM('Settings',function(b0){var b=document.createEleme
  [['Sign out',function(){closeM();$('out').click()},!ME],['Export settings',function(){saveFile('maistro-settings.json',JSON.stringify(cfgOut(),null,1))}],['Import settings',function(){$('sfile').click()}],
   ['Reset settings',function(){SCH.forEach(function(r){if(typeof r!=='string'&&r.k!=='pname'&&r.k!=='root')setv(r,r.d)});try{localStorage.removeItem('maistro.cfg');localStorage.removeItem('maistro.keys');KEYS={};if($('aior'))$('aior').value='';if($('gk'))$('gk').value='';if($('ok'))$('ok').value=''}catch(e){}closeM();say('Settings reset to defaults. Keys were cleared.','sys')}],
   ['Reset wizard',function(){try{localStorage.removeItem('maistro.wizard');localStorage.removeItem('maistro.wizardStep');localStorage.removeItem('maistro.wiz.done');localStorage.removeItem('maistro.wiz.v1');localStorage.removeItem('maistro.wizardWho');localStorage.setItem('maistro.wizardShowWho','1')}catch(e){}if(typeof WIZ!=='undefined'){WIZ.data={};WIZ.step=0;WIZ.mode='setup';WIZ.awaitLogin=false}closeM();say('Wizard reset. It will open on the next launch.','sys')}]].forEach(function(x){if(x[2])return;var g=document.createElement('button');g.type='button';g.className='btn sm';g.textContent=x[0];g.onclick=x[1];row.appendChild(g)});
- b.appendChild(row);var n=document.createElement('p');n.className='why';n.textContent='Settings and API keys are saved on this device in plain text. Export includes them. Anyone with this browser can read them.';b.appendChild(n);layoutSettings(b0,b)})}
+ b.appendChild(row);var n=document.createElement('p');n.className='why';n.textContent='Settings and API keys are saved on this device in plain text. Export includes them. Anyone who can use this computer account can read them.';b.appendChild(n);layoutSettings(b0,b)})}
 function layoutSettings(b0,b){var P={},order=[],cur=null,wrap=document.createElement('div'),nav=document.createElement('nav'),pan=document.createElement('div'),btns={},used={},
  G=[['Workspace',['General','Voice','Ask Maistro','Project']],['AI and cost',['Routing','Budget and memory','Enhance','Session']],['Tools',['Local setup','Pipeline']],['Account',['Account and data']]];
  [].slice.call(b.childNodes).forEach(function(n){if(n.tagName==='H3'&&n.className==='sec'){cur=document.createElement('div');cur.hidden=true;P[n.textContent]=cur;order.push(n.textContent);var t=document.createElement('h3');t.textContent=n.textContent;t.style.marginTop='0';cur.appendChild(t);return}if(cur)cur.appendChild(n)});
@@ -1212,11 +1233,11 @@ function paint(){paintTasks();paintSess();try{psave()}catch(e){}try{paintAsk()}c
 function armVoice(who,target){if(!rec){try{rec=new SR()}catch(x){S.voice=false;say("Could not start the microphone.","sys");paint();return}}
  rec.continuous=true;rec.interimResults=true;rec.lang=CFG.vlang||"en-US";
  var seed=target.value,last=seed,gen=++S.vgen;
- rec.onresult=function(e){if(gen!==S.vgen)return;var cur=target.value;if(cur!==last){seed=cur;last=cur;return}
+ rec.onresult=function(e){if(gen!==S.vgen)return;var cur=target.value;if(cur!==last){seed=cur;last=cur;if(!WINDOWED)return;e.results.splice(0,e.resultIndex)}
   var fin="",inter="";for(var i=0;i<e.results.length;i++){var tr=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=tr;else inter+=tr}
   var parts=[];if(seed)parts.push(seed.replace(/\s+$/,""));if(fin.trim())parts.push(fin.trim());if(inter.trim())parts.push(inter.trim());
   var next=parts.join(" ");target.value=next;last=next;if(target.id==="in")paintRoute();if(who==="askmic")armAskSend()};
- rec.onerror=function(e){if(e.error==="aborted"||e.error==="no-speech")return;if(e.error==="not-allowed"){S.voice=false;say("Microphone blocked. Allow it for this site and try again.","sys");paint()}};
+ rec.onerror=function(e){if(e.error==="aborted"||e.error==="no-speech")return;if(WINDOWED&&e.error==="network"){say("Could not write down speech: "+e.message,"sys");return}if(WINDOWED&&e.error==="audio-capture"){S.voice=false;say("No microphone was found.","sys");paint();return}if(e.error==="not-allowed"){S.voice=false;say(WINDOWED?"The microphone is blocked. Open Windows Settings, Privacy and security, Microphone, and let desktop apps use it.":"Microphone blocked. Allow it for this site and try again.","sys");paint()}};
  rec.onend=function(){if(!S.voice||S.vwho!==who||gen!==S.vgen)return;setTimeout(function(){if(!S.voice||S.vwho!==who||gen!==S.vgen)return;try{rec.start()}catch(x){if(x&&x.name!=="InvalidStateError"){S.voice=false;paint()}}},250)};
  try{rec.start()}catch(x){if(!(x&&x.name==="InvalidStateError")){S.voice=false;say("Could not start the microphone.","sys")}}paint()}
 var ASKNEXT=["What's the next thing on the list?","What else should I add?","Anything else for the list?","What's next?","What do you want to add next?"];
@@ -1227,7 +1248,7 @@ function ptWho(){var h=ME&&ME.handle;if(!h||h==="local")h="drew";return h}functi
 function ptSave(){var cur=PT.sessions.filter(function(x){return x.id===PT.id})[0];if(cur){cur.notes=PT.notes;cur.t=Date.now()}try{localStorage.setItem("maistro.playtest",JSON.stringify({id:PT.id,sessions:PT.sessions.slice(-20)}))}catch(e){}if(PT.on&&PT.id&&ghTok())ghGet("lists/playtests/active.json").catch(function(){return null}).then(function(d){var list=((d&&d.sessions)||[]).filter(function(x){return x.id!==PT.id&&Date.now()-(x.updated||0)<120000});list.push({id:PT.id,host:ptWho(),notes:PT.notes.slice(-200),started:PT.started||Date.now(),updated:Date.now(),stopped:PT.on?0:Date.now()});return ghPut("lists/playtests/active.json",{sessions:list,updated:Date.now()},"active playtests")}).catch(function(){})}
 function ptMark(t){var out=esc(t);PTKW.forEach(function(k){out=out.replace(new RegExp("("+k+"\\w*)","ig"),"<span class='ptkw'>$1</span>")});return out}
 function ptAdd(who,text){if(!text||!text.trim())return;PT.notes.push({who:who||ptWho(),text:text.trim().slice(0,500),t:Date.now()});PT.notes=PT.notes.slice(-200);ptSave();ptPaint()}
-function ptFlush(){clearTimeout(PT.wait);PT.wait=null;var t=(PT.buf||"").trim();PT.buf="";if(t)ptAdd(ptWho(),t)}
+function ptFlush(){clearTimeout(PT.wait);PT.wait=null;var t=(PT.buf||"").trim();PT.buf="";if(WINDOWED&&PT.rec&&PT.rec._run)PT.rec._run.res.length=0;if(t)ptAdd(ptWho(),t)}
 function ptHear(text){PT.buf=text;clearTimeout(PT.wait);PT.wait=setTimeout(ptFlush,2500);var st=$("ptstat");if(st)st.textContent="Heard you. Waiting 2.5 seconds…"}
 function ptWindow(){var box=$("ptbox");if(!box||box.classList.contains("float")){if(box)box.style.zIndex=++Z;return}box.classList.add("float");box.style.cssText="position:fixed;right:16px;bottom:16px;width:min(440px,94vw);height:min(620px,86vh);z-index:"+(++Z)+";display:flex;flex-direction:column;padding:10px;background:#0e1a16";var n=$("ptnotes");if(n){n.style.flex="1";n.style.maxHeight="none"}if(!box.tbar)box.tbar=tb(box,"Playtest",function(){ptDock()},"Dock");var d=$("ptdock");if(d)d.hidden=false}
 function ptDock(){var box=$("ptbox");if(!box)return;box.classList.remove("float");box.style.cssText="";if(box.tbar){box.tbar.remove();box.tbar=null}var n=$("ptnotes");if(n){n.style.flex="";n.style.maxHeight="200px"}var d=$("ptdock");if(d)d.hidden=true}
@@ -1257,7 +1278,7 @@ function armJoin(){if(!PT.rec){var SR=window.SpeechRecognition||window.webkitSpe
 function startVoice(who,target){clearTimeout(S.askTimer);if(location.protocol==="file:"){say("Microphone is blocked on a file opened from disk (file://). Chrome and Edge only allow the mic on http://localhost or https. In the folder with this file, run: python -m http.server 8080  then open http://localhost:8080/maistro.html","sys");return}
  if(!window.isSecureContext){say("Microphone needs a secure page. Open this from http://localhost or https, not a plain file.","sys");return}
  if(!SR){say("Speech input is not supported here. Try Chrome or Edge.","sys");return}
- if(S.voice&&S.vwho===who){S.voice=false;S.vgen++;try{rec&&rec.stop()}catch(x){}paint();return}
+ if(S.voice&&S.vwho===who){S.voice=false;if(!WINDOWED)S.vgen++;try{rec&&rec.stop()}catch(x){}paint();return}
  if(rec){S.vgen++;try{rec.onend=null;rec.stop()}catch(x){}}
  S.voice=true;S.vwho=who;armVoice(who,target)}
 $("mute").onclick=function(){startVoice("mute",$("in"))};
@@ -1917,7 +1938,7 @@ function doInstall(){var b=$("install");if(INST){INST.prompt();INST.userChoice.t
  var ios=/iPhone|iPad/i.test(navigator.userAgent);
  if(b)b.textContent=ios?"On iPhone: Share, then Add to Home Screen":"Menu, then Install app or Add to Home screen";
  say(ios?"On iPhone, tap Share, then Add to Home Screen.":"Open the browser menu and choose Install app or Add to Home screen.","sys")}
-if($("install"))$("install").onclick=doInstall;
+if($("install")){$("install").onclick=doInstall;if(WINDOWED)$("install").style.display="none"}
 setInterval(function(){fetch("https://raw.githubusercontent.com/spellstackstudios/maistro-live/main/version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){if(v&&v.rev&&v.rev!==REV){if(exeUpdate(v.rev))return;askStat("Updating to "+v.rev+"…");var d=$("livedot");if(d)d.className="lt a";setTimeout(function(){location.reload()},600)}}).catch(function(){})},20000);
  $("askwait").value=+CFG.askwait||3;
  $("askwait").oninput=function(){CFG.askwait=Math.max(1,+this.value||3);save()};
@@ -2928,7 +2949,7 @@ function linkScan(){if(!STB)return Promise.resolve();return bapi('/link/list').t
 function getPart(part){VO.get=VO.get||{};VO.get[part]='Starting\u2026';var show=function(t){VO.get[part]=t;linkScan()};show('Starting\u2026');return waitVoice(part,show).then(function(){delete VO.get[part];linkScan()},function(e){delete VO.get[part];say(e.message,'sys');linkScan()})}
 function drawLink(box){if(!STB)return void box.appendChild(E('p','why','Needs Maistro on this computer.'));var v=VO.st||{},g=VO.get||{},row=function(part,name,what,more){var s=v[part]||{};box.appendChild(crow(g[part]||s.loading?'a':s.ready?'g':'x',name,g[part]||(s.ready?'Ready. '+what:what+' Downloads '+mb(s.total||0)+' once'),g[part]?[]:s.ready?more:[['Download',function(){getPart(part)},'']]))};
  row('say','Natural voice (Kokoro)','Reads out loud, made on this computer.',[['Try it',function(){readOut('Hello. This is how I sound. Tell me what to build.')}],['Change voice',function(){layoutSettings.last='Voice';openSettings()}]]);row('hear','Understands speech (Whisper)','Writes down recordings and videos on this computer.',[]);
- var A={otter:'Brings your meetings and voice notes into Prompt gen',deepl:'Translates and polishes prompts'};PG.links.forEach(function(l){var key=l.id==='deepl'&&KEYS.deepl;box.appendChild(crow(l.ok||key?'g':l.signed?'r':'x',l.name,l.ok?'Signed in \u2022 '+l.detail:key?'Key saved on this device':l.signed?l.detail:A[l.id]+'. Sign in with your own account, or leave it',[l.signed||l.ok?['Sign out',function(){bapi('/link/stop',{id:l.id}).then(linkScan)}]:['Sign in',function(){var w=window.open('about:blank','_blank');bapi('/link/start',{id:l.id},60000).then(function(r){if(w)w.location=r.url;else say('Open this page to sign in to '+l.name+': '+r.url,'sys');var n=0,iv=setInterval(function(){linkScan().then(function(){var x=PG.links.filter(function(y){return y.id===l.id})[0];if(x&&x.ok){clearInterval(iv);say(l.name+' is connected.','sys')}else if(++n>100)clearInterval(iv)})},3000)},function(e){if(w)w.close();say(e.message,'sys')})},'pri'],key&&['Remove key',function(){KEYS.deepl='';ksave();linkScan()}]]))})}
+ var A={otter:'Brings your meetings and voice notes into Prompt gen',deepl:'Translates and polishes prompts'};PG.links.forEach(function(l){var key=l.id==='deepl'&&KEYS.deepl;box.appendChild(crow(l.ok||key?'g':l.signed?'r':'x',l.name,l.ok?'Signed in \u2022 '+l.detail:key?'Key saved on this device':l.signed?l.detail:A[l.id]+'. Sign in with your own account, or leave it',[l.signed||l.ok?['Sign out',function(){bapi('/link/stop',{id:l.id}).then(linkScan)}]:['Sign in',function(){var w=WINDOWED?null:window.open('about:blank','_blank');bapi('/link/start',{id:l.id},60000).then(function(r){if(WINDOWED)chrome.webview.postMessage('open '+r.url);else if(w)w.location=r.url;else say('Open this page to sign in to '+l.name+': '+r.url,'sys');var n=0,iv=setInterval(function(){linkScan().then(function(){var x=PG.links.filter(function(y){return y.id===l.id})[0];if(x&&x.ok){clearInterval(iv);say(l.name+' is connected.','sys')}else if(++n>100)clearInterval(iv)})},3000)},function(e){if(w)w.close();say(e.message,'sys')})},'pri'],key&&['Remove key',function(){KEYS.deepl='';ksave();linkScan()}]]))})}
 /* ========== Library: everything done here is kept by Maistro on this computer, see bridge/maistro-library.mjs ========== */
 // Jobs, notes, prompts, playtests, the list and the roadmap are compared with what was sent last, so nothing has to be reported by hand.
 // Chats, recordings, pages and pictures are handed over with lbPut() when they happen.
@@ -2985,6 +3006,14 @@ apiTake();
 restoreProj();
 try{var mp=localStorage.getItem('maistro.project');if(mp&&$('root')){localStorage.removeItem('maistro.project');if(PR[PI].root.charAt(0)==='~'){$('root').value=mp;PR[PI].root=mp;$('root').dispatchEvent(new Event('input'))}}}catch(e){}
 paintMem();paint();
+// Once, after the move from the browser to the window: bring over what the browser kept.
+if(WINDOWED&&MAISTRO.before)(function(){
+ var d=E('div'),c=E('div','card'),h=E('h2',0,'Maistro has its own window now'),p=E('p',0,'Your keys, projects and settings are still in your browser. Bring them here? Your browser opens for a moment, and nothing is removed from it.'),r=E('div','row'),iv=0;
+ d.id='moveold';d.style.cssText='position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:20px;background:var(--bg)';c.style.cssText='max-width:30em;padding:26px;background:var(--glass)';h.style.margin='0 0 8px';r.style.marginTop='14px';
+ var bad=function(e){p.textContent=e.message},go=btn('Bring them here',function(){p.textContent='Waiting for your browser\u2026';go.textContent='Open the browser again';bapi('/move/start').then(function(){clearInterval(iv);iv=setInterval(function(){bapi('/move/take').then(function(x){if(!x.data)return;clearInterval(iv);
+   return bapi('/move/done').then(function(){Object.keys(x.data).forEach(function(k){localStorage.setItem(k,x.data[k])});location.reload()})}).catch(bad)},1000)},bad)},'pri'),
+  no=btn('Start without them',function(){if(!no.sure){no.sure=1;no.textContent='Press again to start without them';return}clearInterval(iv);bapi('/move/done').then(function(){d.remove()},bad)});
+ go.dataset.own=1;no.dataset.own=1;r.appendChild(go);r.appendChild(no);[h,p,r].forEach(function(x){c.appendChild(x)});d.appendChild(c);document.body.appendChild(d);go.focus()})();
 })();
 </script>
 </body>

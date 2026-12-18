@@ -3,14 +3,14 @@
 ## [⬇ Download Maistro for Windows](https://github.com/spellstackstudios/maistro-live/releases/latest/download/Maistro.exe)
 
 1. Click the link above to get **Maistro.exe**. Put it anywhere you like.
-2. Double-click it. Your browser opens with Maistro ready to use.
-3. Keep the small black window open while you work. Close it to stop.
+2. Double-click it. Maistro opens in its own window.
+3. Close the window to stop Maistro.
 
 There is nothing else to install, and it updates itself when you open it.
 
 **If Windows says "Windows protected your PC":** click **More info**, then **Run anyway**. It shows because the file is not signed with a paid certificate.
 
-**What gets saved:** your keys, projects and settings stay in your browser, so use the same browser each time. Clearing that browser's site data erases them, but not your library. Bridge settings are in `%LOCALAPPDATA%\Maistro`.
+**What gets saved:** everything stays on your computer, in `%LOCALAPPDATA%\Maistro`. Your keys, projects and settings are in the folder `window-data` there. If you used Maistro in your browser before version 1.74, it offers once to bring your keys and projects over.
 
 **On a phone or without the download:** open https://spellstackstudios.github.io/maistro-live/
 

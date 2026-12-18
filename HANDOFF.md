@@ -13,7 +13,15 @@ Maistro.exe
 - Merging a new version number to main publishes Maistro.exe as the latest GitHub release (.github/workflows/windows-exe.yml). Every installed copy updates from there the next time it opens. Do not build or upload it by hand.
 - The app files are packed inside the exe. A new file that the page loads must be added to ASSETS in scripts/build-exe.mjs, PAGE_FILES in launcher.js and the file list in the bridge.
 - maistro-setup.mjs is generated. Edit bridge/, unity/ or unreal-plugin/, then run `npm run pack`. `npm run check` fails if you forget.
-- Keep the address http://127.0.0.1:8787. The browser saves keys and projects for that exact address, so a new port looks like lost data.
+- Keep the address http://127.0.0.1:8787. Keys and projects are saved for that exact address, so a new port looks like lost data.
+
+The window (1.74)
+- window/MaistroWindow.cs is a small C# program that shows the page with WebView2. scripts/build-window.mjs compiles it with the csc.exe that is part of Windows (C# 5 only), and it is packed inside Maistro.exe. launcher.js starts it with --pipe and sends it lines (say, go, fail). Closing the window ends Maistro.exe, and the other way round.
+- Maistro.exe has no console. Start every program with windowsHide, or a black window flashes. Anything the person must know goes to the window with tell().
+- There is no speech service in WebView2. WinSpeech in index.html has the same shape as the browser's SpeechRecognition and uses Whisper. Use WINDOWED in the page for what differs from a browser.
+- Links to other websites open in the person's browser. For a link that is only known later, use chrome.webview.postMessage('open ' + url).
+- The page's storage is in %LOCALAPPDATA%\Maistro\window-data. Never delete or rename that folder: the keys and projects are in it. The file from-browser next to it means the page still offers to copy them from the browser (/move).
+- MAISTRO_WINDOW_ARGS adds browser arguments, for example --remote-debugging-port, as scripts/test-window.mjs does.
 
 How it connects
 - The bridge (bridge/maistro-bridge.mjs) writes its port, token and exe path to %LOCALAPPDATA%\Maistro\link.json. The Unreal plugin reads that file and calls the bridge (long poll on /editor/poll), so nobody types a port or a token and no port is opened in Unreal.

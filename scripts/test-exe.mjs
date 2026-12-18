@@ -31,7 +31,7 @@ async function run(exe, feedUrl, check) {
     let page = '';
     for (let i = 0; i < 240 && !page; i++) { await sleep(250); page = await fetch(URL_ + '/').then(r => r.text()).catch(() => ''); }
     assert.ok(page, 'the app never answered. Output:\n' + out);
-    for (let i = 0; i < 40 && !out.includes('Keep this window open'); i++) await sleep(250);
+    for (let i = 0; i < 40 && !out.includes('Maistro is ready'); i++) await sleep(250);
     await check(page, out);
   } finally {
     try { execFileSync('taskkill', ['/pid', String(p.pid), '/t', '/f'], { stdio: 'ignore' }); } catch {}

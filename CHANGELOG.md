@@ -1,5 +1,21 @@
 # Maistro Changelog
 
+## 2026-12-18 05:00 EST - Claude (Claude Code, Opus 5.5) - 1.74.00
+
+### Notes
+- Maistro runs in its own window now, not in your browser. There is no black window any more. Close the window to stop Maistro.
+- Your keys, projects and settings come over from your browser with one press, the first time you open it. Nothing is removed from the browser.
+- The microphone writes down what you say with Whisper on this computer. Words appear after each short pause.
+- The Maistro button in Unreal brings the window to the front. Links to websites and sign-in pages still open in your browser.
+
+### Changes
+- window/MaistroWindow.cs, scripts/build-window.mjs: new. The window uses WebView2, which is part of Windows 11. If it is missing, Maistro opens in the browser as before.
+- launcher.js: starts the window, shows updates and errors in it. Maistro.exe no longer has a console.
+- Bridge: /move copies the saved data from the browser, with a code that works once.
+- index.html: 1.74.00. WinSpeech, and the question about the browser data.
+- scripts/test-window.mjs: new, part of npm test.
+
+
 ## 2026-12-18 03:44 EST - Claude (Claude Code, Opus 5.5) - 1.73.00
 
 ### Notes
