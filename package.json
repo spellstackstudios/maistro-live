@@ -9,7 +9,7 @@
     "pack": "node scripts/pack-setup.mjs",
     "check": "node scripts/check.mjs && node scripts/pack-setup.mjs --check",
     "build": "node scripts/build-exe.mjs",
-    "test": "node scripts/test-exe.mjs"
+    "test": "node scripts/test-api.mjs && node scripts/test-exe.mjs"
   },
   "devDependencies": {
     "postject": "1.0.0-alpha.6",

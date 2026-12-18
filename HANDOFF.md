@@ -23,3 +23,11 @@ How it connects
 - AI apps run in an empty folder with their own tools switched off. They only answer with JSON steps, and the bridge carries them out. Deleting things and running code ask the person first.
 - If an AI takes over 100 seconds the next one starts next to it. A paid key is never started for that reason.
 - After a plugin change, test in a real editor and look at the picture. Build, undo, then build again in a new project.
+
+API, voice and services (1.73)
+- bridge/maistro-api.mjs is /api and /mcp. Actions live in two places: `own` in maistro-bridge.mjs (work without the page) and `can(...)` in index.html (run in the open page, which asks the bridge for work on /page/poll). A new feature should get a `can(...)` line. New buttons and fields are already reachable through controls, press and fill.
+- Two keys: the page token opens everything, the API key (mk_...) opens only /api and /mcp. Anything only the person may do needs `data-own` on the element, or its name in `OWN` for a setting. Put it on every question that asks for permission and every address that keys are sent to.
+- bridge/maistro-voice.cjs downloads Kokoro and Whisper from fixed versions and checks each SHA-256. It runs in a second process (Maistro.exe --voice). Use the q4 voice model: fp16 and q4f16 give silence for some sentences, q8 is about four times slower.
+- phonemizer.js contains eSpeak NG (GPL 3). It is downloaded to the person's computer. Do not add it to this repo or to the exe.
+- bridge/maistro-services.mjs is the sign-in for Otter and DeepL. Their tools are found by name, because nobody has tested it with a real account yet.
+- The prompt recipes (PGM in index.html) are in our own words. Do not paste text from those projects, and do not use their logos.

@@ -82,6 +82,7 @@ function fail(e) {
 
 async function main() {
   if (args.includes('--version')) return console.log(REV);
+  if (args.includes('--voice')) return createRequire(path.join(DIR, 'x.js'))('./maistro-voice.cjs'); // the bridge starts this one for speech
   console.log('Maistro ' + REV);
 
   let port = 8787;
@@ -104,6 +105,7 @@ async function main() {
   try { load('./maistro-setup.mjs'); } finally { console.log = log; }
   if (linking && await alive(url)) return console.log('Project linked. Maistro is already running.');
 
+  if (args.includes('--no-browser')) process.env.MAISTRO_NO_BROWSER = '1';
   if (sea.isSea()) process.env.MAISTRO_EXE = process.execPath; // so the Maistro button in Unreal can start this app
   load('./maistro-bridge.mjs');
   for (let i = 0; i < 40 && !await alive(url); i++) await wait(250);

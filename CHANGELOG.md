@@ -1,5 +1,20 @@
 # Maistro Changelog
 
+## 2026-12-18 03:44 EST - Claude (Claude Code, Opus 5.5) - 1.73.00
+
+### Notes
+- New Prompt gen tab: a rough idea, a recording, a video or a text file becomes a clear prompt. Choose Dodaios, Spec Kit, BMad Method, Task Master, Otter, DeepL, or a blend of all. Choose one AI or a blend of all your AIs.
+- Maistro has a natural voice (Kokoro) and understands speech (Whisper). Both run on this computer and are downloaded the first time.
+- Everything in Maistro can be used by other programs, through a web API and as an MCP server for Claude Code, Codex and Cursor. New API tab under Connect.
+- Optional sign-in for Otter and DeepL, or a DeepL key.
+
+### Changes
+- bridge/maistro-api.mjs, maistro-voice.cjs, maistro-services.mjs: new. npm run pack now packs every script in bridge/.
+- Bridge: Claude and Codex can see attached pictures. The API has its own key, which cannot answer permission questions or read keys.
+- index.html: 1.73.00. A long request that contains "from scratch" no longer opens the new project wizard.
+- scripts/test-api.mjs: new, part of npm test.
+
+
 ## 2026-12-18 02:33 EST - Claude (Claude Code, Opus 5.5) - 1.72.00
 
 ### Notes
