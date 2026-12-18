@@ -61,3 +61,13 @@
 
 ### Changes
 - Added FIX-AND-BUILD.bat for one-click update + build.
+
+## 2026-12-18 00:39 EST - Grok
+
+### Notes
+- User ran FIX-AND-BUILD.bat but the folder is not a git clone, so it refused to continue.
+- Their X:\Maistro is a plain folder, not a proper clone of the repo.
+- Cleanest fix is to delete the folder and re-clone it.
+
+### Changes
+- No code change. Guidance updated for clean re-clone.
