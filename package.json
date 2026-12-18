@@ -1,0 +1,15 @@
+{
+  "name": "maistro-portable",
+  "version": "1.71.00",
+  "description": "Maistro desktop launcher",
+  "main": "launcher.js",
+  "bin": "launcher.js",
+  "scripts": {
+    "start": "node launcher.js",
+    "build": "pkg . --targets node18-win-x64 --output Maistro.exe"
+  },
+  "pkg": {
+    "assets": ["index.html", "maistro-setup.mjs", "icon.png"],
+    "targets": ["node18-win-x64"]
+  }
+}
