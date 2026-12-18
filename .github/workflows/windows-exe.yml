@@ -23,7 +23,15 @@ jobs:
       - run: npm run check
       - run: python -m compileall -q unreal-plugin
       - run: npm run build
-      - run: npm test
+      - name: npm test
+        shell: bash
+        run: |
+          set -o pipefail
+          bad=0
+          for t in library api exe window; do
+            node scripts/test-$t.mjs 2>&1 | tee out.txt || { bad=1; echo "::error title=test-$t::$(grep -v '^PASS' out.txt | head -c 3000 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"; }
+          done
+          exit $bad
       - name: Publish release
         if: github.ref == 'refs/heads/main'
         shell: bash
