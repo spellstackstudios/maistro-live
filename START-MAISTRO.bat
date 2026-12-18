@@ -2,35 +2,37 @@
 title Maistro
 color 0A
 echo ========================================
-echo          MAISTRO PORTABLE
+echo          MAISTRO (Auto-Update)
 echo ========================================
-echo.
-echo Leave this window open while using Maistro.
-echo Close it to stop.
 echo.
 
 cd /d "%~dp0"
 
+:: Check Node
 where node >nul 2>&1
 if errorlevel 1 (
-  echo ERROR: Node.js not found.
-  echo.
-  echo 1. Go to https://nodejs.org
-  echo 2. Download and install the LTS version
-  echo 3. Restart this window and run again
-  echo.
+  echo Node.js is required.
+  echo Download LTS from https://nodejs.org and install, then run this again.
   pause
   exit /b 1
 )
 
-if not exist maistro-bridge (
-  echo Setting up bridge (first time only)...
-  node maistro-setup.mjs --out maistro-bridge
+:: Auto-update if this is a git repo
+if exist .git (
+  echo Checking for updates...
+  git pull --quiet
   if errorlevel 1 (
-    echo Setup failed.
-    pause
-    exit /b 1
+    echo Update check failed (offline or no internet). Continuing with current version...
+  ) else (
+    echo Up to date.
   )
+  echo.
+)
+
+:: Setup bridge if needed
+if not exist maistro-bridge (
+  echo First-time setup...
+  node maistro-setup.mjs --out maistro-bridge
 )
 
 if exist index.html (
@@ -39,11 +41,11 @@ if exist index.html (
   )
 )
 
-echo Starting bridge...
-echo Opening browser to http://127.0.0.1:8787
+echo Starting Maistro...
+echo Opening browser. Leave this window open.
 start "" "http://127.0.0.1:8787"
 echo.
 node maistro-bridge\maistro-bridge.mjs
 echo.
-echo Bridge stopped.
+echo Stopped.
 pause

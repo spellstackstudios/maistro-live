@@ -26,3 +26,15 @@
 
 ### Changes
 - Updated START-MAISTRO.bat with better messages and error handling.
+
+## 2026-12-18 00:34 EST - Grok
+
+### Notes
+- User requested auto-update and easier way to run everything.
+- Created improved START-MAISTRO.bat that auto-pulls latest from GitHub on every launch (if cloned with git).
+- Added UPDATE.bat for manual updates.
+- These files make the whole process one double-click after the initial clone + Node.js install.
+
+### Changes
+- START-MAISTRO.bat: now checks for updates with git pull before starting.
+- Added UPDATE.bat.
