@@ -31,3 +31,11 @@ API, voice and services (1.73)
 - phonemizer.js contains eSpeak NG (GPL 3). It is downloaded to the person's computer. Do not add it to this repo or to the exe.
 - bridge/maistro-services.mjs is the sign-in for Otter and DeepL. Their tools are found by name, because nobody has tested it with a real account yet.
 - The prompt recipes (PGM in index.html) are in our own words. Do not paste text from those projects, and do not use their logos.
+
+Library (1.73)
+- No `await` at the top level of any file in bridge/: the exe loads them with require() and would not start. `npm start` does not show this, `npm test` does.
+- bridge/maistro-library.mjs is one SQLite file (node:sqlite) in the folder `library` next to the bridge. The page sends jobs, notes, prompts, playtests, the list and the roadmap by comparing them with what it sent last (lbState in index.html). Things that happen once, such as a chat or a recording, need an lbPut(). Give every entry a `ref` that never changes, or it is stored twice.
+- context() picks what the AI is told. It goes after the system prompt, in the last message, so the start of every prompt stays the same and the AI services can cache it. Failed, rejected and undone jobs are left out.
+- Saved answers: the key is the AI, the messages and the earlier work that went along, so any change there means a new question. Questions about "now", "last" or "today" are never answered from the library, and neither are jobs that build.
+- The AI gets the level as lines (levelText) and step results without the names it chose itself (resultText). When you add a field to `look` in the plugin, it shows up by itself.
+- Deleting is for the person only (`data-own`). What was deleted is remembered in the table `gone`, so it does not come back at the next start.

@@ -105,7 +105,8 @@ const tests = {
     assert.ok(!JSON.stringify(await api('services', { do: 'list' })).includes([...svc.tokens][0]), 'no token in an answer');
     svc.tokens.clear(); svc.refresh = 'r2'; const gone = await (await post('/otter/text', { id: '7' })).json(); assert.match(gone.error, /sign-in has ended/); assert.equal((await (await post('/link/list')).json()).find(x => x.id === 'otter').signed, false);
     const d = await (await post('/link/start', { id: 'deepl' })).json(); await fetch(allow(d.url)); assert.equal((await (await post('/deepl', { do: 'translate', text: 'hello', lang: 'DE' })).json()).text, 'DE:hello');
-    await post('/link/stop', { id: 'deepl' }); assert.match((await (await post('/deepl', { do: 'translate', text: 'hello', lang: 'DE' })).json()).error, /not connected/);
+    await post('/link/stop', { id: 'deepl' }); assert.equal((await (await post('/deepl', { do: 'translate', text: 'hello', lang: 'DE' })).json()).text, 'DE:hello', 'the same text comes from the library');
+    assert.match((await (await post('/deepl', { do: 'translate', text: 'good morning', lang: 'DE' })).json()).error, /not connected/);
   },
   async 'a sign-in cannot be faked or sent elsewhere'() {
     assert.equal((await fetch(B + '/oauth/callback?code=x&state=made-up')).status, 400);

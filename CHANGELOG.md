@@ -7,12 +7,15 @@
 - Maistro has a natural voice (Kokoro) and understands speech (Whisper). Both run on this computer and are downloaded the first time.
 - Everything in Maistro can be used by other programs, through a web API and as an MCP server for Claude Code, Codex and Cursor. New API tab under Connect.
 - Optional sign-in for Otter and DeepL, or a DeepL key.
+- New Library tab: everything you do in Maistro is kept on this computer and can be searched. The AI is told only the few earlier lines that matter, and the same question is not paid for twice.
 
 ### Changes
 - bridge/maistro-api.mjs, maistro-voice.cjs, maistro-services.mjs: new. npm run pack now packs every script in bridge/.
 - Bridge: Claude and Codex can see attached pictures. The API has its own key, which cannot answer permission questions or read keys.
 - index.html: 1.73.00. A long request that contains "from scratch" no longer opens the new project wizard.
-- scripts/test-api.mjs: new, part of npm test.
+- bridge/maistro-library.mjs: new. Token counts for every AI call. Level listings and step results are sent to the AI in a shorter form.
+- Undo through the API now marks the job as undone too.
+- scripts/test-api.mjs and scripts/test-library.mjs: new, part of npm test.
 
 
 ## 2026-12-18 02:33 EST - Claude (Claude Code, Opus 5.5) - 1.72.00

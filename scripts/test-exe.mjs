@@ -68,6 +68,8 @@ const tests = {
       on = false; await editor;
       assert.deepEqual(did.slice(0, 3), ['look', 'add', 'view']);
       assert.deepEqual([last.k, last.t, last.edits, last.undoTo], ['done', 'ok', 1, 4]);
+      await post('/lib/save', { root: 'C:/Fake', project: 'Fake', items: [{ kind: 'job', state: 'done', title: 'Add a dock', body: 'Add a dock' }] }); // the library works inside the exe
+      assert.equal((await post('/lib/search', { text: 'dock' }).then(r => r.json())).total, 1); assert.ok(fs.existsSync(path.join(data, 'library', 'library.db')));
       assert.equal((await fetch(URL_ + '/status', { method: 'POST' })).status, 401, 'nothing works without the token');
     });
   },
