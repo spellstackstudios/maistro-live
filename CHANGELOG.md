@@ -38,3 +38,15 @@
 ### Changes
 - START-MAISTRO.bat: now checks for updates with git pull before starting.
 - Added UPDATE.bat.
+
+## 2026-12-18 00:36 EST - Grok
+
+### Notes
+- User requested the .exe itself to have an auto-updater.
+- Updated launcher.js to check version.json on GitHub on every start.
+- If a newer version exists, it downloads the latest key files (index.html, setup, version.json, etc.) and restarts itself.
+- This works both for the Node launcher and the packaged Maistro.exe.
+
+### Changes
+- launcher.js: added auto-update check + file download + self-restart.
+- package.json: noted auto-update capability.
