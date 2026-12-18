@@ -32,7 +32,7 @@ async function close(a) { a.ws.close(); for (const id of windows()) execFileSync
 let bad = 0;
 try {
   let a = await open();
-  assert.ok(await a.js('!!document.getElementById("moveold")'), 'offers to bring over what the browser kept');
+  await until(() => a.js('!!document.getElementById("moveold")'), 'the offer to bring over what the browser kept');
   assert.ok(await a.js('SpeechRecognition.name==="WinSpeech"'));
   assert.equal(windows().length, 1);
 
