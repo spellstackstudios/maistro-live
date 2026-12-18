@@ -1,4 +1,4 @@
-# Builds and tests Maistro.exe. On main, a new number in version.json also publishes it as the latest release,
+# Builds and tests Maistro.exe and the Unreal plugin zip. On main, a new number in version.json also publishes it as the latest release,
 # which is where the download link points and where every installed Maistro.exe looks for updates.
 name: Windows exe
 on:
@@ -21,6 +21,7 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run check
+      - run: python -m compileall -q unreal-plugin
       - run: npm run build
       - run: npm test
       - name: Publish release
@@ -34,5 +35,5 @@ jobs:
             echo "v$rev is already published. Raise the number in version.json to publish again."
             exit 0
           fi
-          gh release create "v$rev" dist/Maistro.exe dist/latest.json --target "$GITHUB_SHA" --latest --title "Maistro $rev" \
-            --notes "Download **Maistro.exe** below and double-click it. Already have it? It updates itself the next time you open it."
+          gh release create "v$rev" dist/Maistro.exe dist/latest.json dist/MaistroUnrealPlugin.zip --target "$GITHUB_SHA" --latest --title "Maistro $rev" \
+            --notes "Download **Maistro.exe** below and double-click it. Already have it? It updates itself the next time you open it. You do not need the plugin zip: Maistro adds the Unreal plugin to your project for you."

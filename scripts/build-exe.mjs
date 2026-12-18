@@ -1,4 +1,4 @@
-// Builds dist/Maistro.exe and dist/latest.json:  npm ci && npm run build
+// Builds dist/Maistro.exe, dist/latest.json and dist/MaistroUnrealPlugin.zip:  npm ci && npm run build
 // The exe is the Node you run this with, plus launcher.js and the app files inside it (Node "single executable application").
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,4 +61,11 @@ export async function build(out, rev = rootRev()) {
   return exe;
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) await build(path.join(ROOT, 'dist'));
+// Only for people who want to add the Unreal plugin by hand. Maistro.exe already contains it and adds it for you.
+export function zipPlugin(out) {
+  const zip = path.join(out, 'MaistroUnrealPlugin.zip');
+  execFileSync(path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe'), ['-a', '-c', '-f', zip, '--exclude', '__pycache__', '-C', path.join(ROOT, 'unreal-plugin'), 'Maistro']);
+  console.log('Built ' + zip);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) { const out = path.join(ROOT, 'dist'); await build(out); zipPlugin(out); }

@@ -52,6 +52,25 @@ const tests = {
     const c = JSON.parse(fs.readFileSync(conf, 'utf8'));
     assert.equal(c.token, 'keep-me'); assert.equal(c.mcp.unity.url, 'http://127.0.0.1:1/mcp');
   },
+  async 'finds the plugin, connects an editor and builds the sample'() {
+    await run(path.resolve('dist/Maistro.exe'), FEED, async () => {
+      const link = JSON.parse(fs.readFileSync(path.join(data, 'link.json'), 'utf8'));
+      assert.deepEqual([link.port, link.token, link.exe], [PORT, 'keep-me', path.resolve('dist/Maistro.exe')], 'what the Unreal plugin reads');
+      assert.equal(JSON.parse(fs.readFileSync(path.join(data, 'unreal-plugin', 'Maistro', 'Maistro.uplugin'), 'utf8')).VersionName, REV);
+      const post = (p, b) => fetch(URL_ + p, { method: 'POST', headers: { Authorization: 'Bearer keep-me' }, body: JSON.stringify(b || {}) });
+      const me = { id: 'fake', project: 'Fake', path: 'C:/Fake/Fake.uproject', engine: '5.9.0', level: 'Main', idle: 0 }, did = [];
+      let on = true; // a pretend Unreal editor that says yes to everything
+      const answers = { look: { count: 1, things: [] }, add: { added: ['Dock'], undo: 4 }, view: {}, picture: {} };
+      const editor = (async () => { while (on) for (const j of await post('/editor/poll', me).then(r => r.json()).then(r => Array.isArray(r) ? r : r.jobs || [], () => [])) { did.push(j.tool); await post('/editor/result', { job: j.id, ok: true, result: answers[j.tool] }); } })();
+      let s; for (let i = 0; i < 40 && !(s && s.editors.length); i++) { await sleep(100); s = await post('/status').then(r => r.json()); }
+      assert.equal(s.editors[0].project, 'Fake');
+      const last = JSON.parse((await post('/sample').then(r => r.text())).trim().split('\n').pop());
+      on = false; await editor;
+      assert.deepEqual(did.slice(0, 3), ['look', 'add', 'view']);
+      assert.deepEqual([last.k, last.t, last.edits, last.undoTo], ['done', 'ok', 1, 4]);
+      assert.equal((await fetch(URL_ + '/status', { method: 'POST' })).status, 401, 'nothing works without the token');
+    });
+  },
   async 'an old exe replaces itself with the new one'() {
     const exe = await build(path.join(tmp, 'old'), '0.0.1');
     await run(exe, FEED, (page, out) => { assert.match(out, /Updating to/); assert.ok(out.includes('Maistro ' + REV), out); });

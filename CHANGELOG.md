@@ -1,5 +1,22 @@
 # Maistro Changelog
 
+## 2026-12-18 02:33 EST - Claude (Claude Code, Opus 5.5) - 1.72.00
+
+### Notes
+- Connecting is now one click. Maistro finds your Unreal projects and the AI apps you are signed in to, adds its plugin, opens the project and connects by itself. No port, token or key to type.
+- New Unreal plugin for 5.8 and 5.9. It adds a Maistro menu and toolbar button, and reconnects by itself after a restart.
+- Jobs are real. Send builds in your open level, shows each step and a picture, and Undo takes back exactly that job. A request sent before anything is connected is kept and starts by itself.
+- Every feature from 1.71 is still here, grouped into Build, Connect, Test, Team and Cost. New people start in Simple view; View switches to Advanced.
+
+### Changes
+- unreal-plugin/: new. Releases also carry MaistroUnrealPlugin.zip for adding it by hand.
+- bridge/ and unity/: the bridge and the Unity script now have their own source files. maistro-setup.mjs is generated from them with npm run pack.
+- Bridge: finds engines, projects and AI apps; makes and opens Unreal projects; runs jobs; falls back to the next AI when one fails or is slow. It refuses calls from other websites.
+- index.html: 1.72.00. New Connect page, first-time setup, New Unreal Project, run cards with Undo, Show me and Save level, live sessions that build for real, one key box that works out which service a key is for, phone layout.
+- Maistro.exe: one failed request no longer closes the app.
+- scripts/test-exe.mjs: also connects a pretend Unreal editor and builds the sample.
+
+
 ## 2026-12-18 00:47 EST - Claude (Claude Code, Opus 5.5) - 1.71.01
 
 ### Notes

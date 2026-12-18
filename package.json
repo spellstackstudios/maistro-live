@@ -6,7 +6,8 @@
   "main": "launcher.js",
   "scripts": {
     "start": "node launcher.js",
-    "check": "node scripts/check.mjs",
+    "pack": "node scripts/pack-setup.mjs",
+    "check": "node scripts/check.mjs && node scripts/pack-setup.mjs --check",
     "build": "node scripts/build-exe.mjs",
     "test": "node scripts/test-exe.mjs"
   },
