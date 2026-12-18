@@ -1,5 +1,21 @@
 # Maistro Changelog
 
+## 2026-12-18 00:47 EST - Claude (Claude Code, Opus 5.5) - 1.71.01
+
+### Notes
+- Maistro.exe is now one file with everything inside. It needs no Node.js, git or npm.
+- It updates itself from the latest GitHub release when opened. The download is checked before it replaces the old file, and any problem starts the version you already have.
+- GitHub builds, tests and publishes the exe when a new version number reaches main.
+
+### Changes
+- launcher.js: rewritten. The old one used Node's install folder as the app folder, still needed Node.js, never updated the exe itself, and kept serving the first page it copied.
+- scripts/build-exe.mjs, scripts/test-exe.mjs, .github/workflows/windows-exe.yml: added. package.json no longer uses pkg, which is discontinued.
+- index.html: 1.71.01. Download for Windows button on the sign-in page and in Local setup. Opened from the exe, the page says when an update is out instead of reloading every 20 seconds.
+- Bridge (maistro-setup.mjs and index.html): serves the app icons, which were broken when running locally.
+- README.md: download link at the top. HANDOFF.md: how releases work.
+- Removed START-MAISTRO.bat, UPDATE.bat, FIX-AND-BUILD.bat and README-PORTABLE.txt. The exe replaces them.
+
+
 ## 2026-12-18 00:30 EST - Grok
 
 ### Notes

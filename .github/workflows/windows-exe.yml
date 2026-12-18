@@ -1,0 +1,38 @@
+# Builds and tests Maistro.exe. On main, a new number in version.json also publishes it as the latest release,
+# which is where the download link points and where every installed Maistro.exe looks for updates.
+name: Windows exe
+on:
+  push:
+    branches: [main, "claude/**", "grok/**"]
+    paths-ignore: ["lists/**", "**.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: windows-exe-${{ github.ref }}
+jobs:
+  exe:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npm test
+      - name: Publish release
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rev=$(node -p "require('./version.json').rev")
+          if gh release view "v$rev" >/dev/null 2>&1; then
+            echo "v$rev is already published. Raise the number in version.json to publish again."
+            exit 0
+          fi
+          gh release create "v$rev" dist/Maistro.exe dist/latest.json --target "$GITHUB_SHA" --latest --title "Maistro $rev" \
+            --notes "Download **Maistro.exe** below and double-click it. Already have it? It updates itself the next time you open it."

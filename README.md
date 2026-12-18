@@ -1,15 +1,29 @@
-# maistro-live
-Maistro, served over HTTPS so the phone mic works.
+# Maistro
 
-## Super Simple Portable Use (recommended)
+## [⬇ Download Maistro for Windows](https://github.com/spellstackstudios/maistro-live/releases/latest/download/Maistro.exe)
 
-1. Install Node.js once from https://nodejs.org (LTS).
-2. Clone or download this repo into a folder.
-3. Double-click **START-MAISTRO.bat** (Windows).
-4. It sets up the bridge, starts it, and opens your browser to http://127.0.0.1:8787.
-5. Leave the black window open while you work. Close it to stop.
-6. All your keys, projects, usage, and settings save automatically in the browser for that address. No need to re-enter every time.
+1. Click the link above to get **Maistro.exe**. Put it anywhere you like.
+2. Double-click it. Your browser opens with Maistro ready to use.
+3. Keep the small black window open while you work. Close it to stop.
 
-Optional: build a single Maistro.exe with `npm install -g pkg && npm run build` (after npm install).
+There is nothing else to install, and it updates itself when you open it.
 
-See README-PORTABLE.txt for details.
+**If Windows says "Windows protected your PC":** click **More info**, then **Run anyway**. It shows because the file is not signed with a paid certificate.
+
+**What gets saved:** your keys, projects and settings stay in your browser, so use the same browser each time. Clearing that browser's site data erases them. Bridge settings are in `%LOCALAPPDATA%\Maistro`.
+
+**On a phone or without the download:** open https://spellstackstudios.github.io/maistro-live/
+
+## Link a Unity or Unreal project
+
+Run this once from a terminal in the folder that has Maistro.exe. Use either option or both.
+
+```
+.\Maistro.exe --unity "C:\path\to\UnityProject" --unreal "C:\path\to\UnrealProject"
+```
+
+## For developers
+
+- `npm start` runs it from source (Node.js 24).
+- `npm ci`, then `npm run build` makes `dist/Maistro.exe`, and `npm test` runs it and its updater.
+- To ship an update, raise the version and merge to `main`. GitHub builds, tests and publishes the exe in a few minutes. See [HANDOFF.md](HANDOFF.md).

@@ -1,89 +1,114 @@
-#!/usr/bin/env node
-const { spawn, exec } = require('child_process');
-const fs = require('fs');
-const path = require('path');
-const https = require('https');
-const http = require('http');
+// Maistro.exe runs this file (scripts/build-exe.mjs packs it). It also works as: node launcher.js
+// 1) update the exe from the latest GitHub release  2) write the app to %LOCALAPPDATA%\Maistro  3) start the bridge and open the browser
+// Flags: --version  --no-update  --no-browser  --unity <project>  --unreal <project>
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const os = require('node:os');
+const crypto = require('node:crypto');
+const sea = require('node:sea');
+const { spawn, spawnSync, exec } = require('node:child_process');
+const { createRequire } = require('node:module');
 
-const dir = path.dirname(process.execPath || __dirname);
-process.chdir(dir);
+const FEED = process.env.MAISTRO_UPDATE_URL || 'https://github.com/spellstackstudios/maistro-live/releases/latest/download/';
+const DIR = path.join(process.env.LOCALAPPDATA || path.join(os.homedir(), '.local', 'share'), 'Maistro');
+const PAGE_FILES = ['icon.png', 'icon-192.png', 'icon-512.png', 'manifest.json'];
+const args = process.argv.slice(2);
+const bundled = n => sea.isSea() ? Buffer.from(sea.getRawAsset(n)) : fs.readFileSync(path.join(__dirname, n));
+const REV = JSON.parse(bundled('version.json')).rev;
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
-console.log('Maistro Portable');
-console.log('Folder:', process.cwd());
+function newer(a, b) {
+  const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+  return false;
+}
+
+// Antivirus often holds a new exe for a moment, so a rename gets a few tries.
+async function rename(from, to) {
+  for (let i = 0; ; i++) {
+    try { return fs.renameSync(from, to); } catch (e) { if (i >= 20) throw e; await wait(250); }
+  }
+}
+
+// Returns true when a newer exe is in place. Any problem leaves the current exe as it was.
+async function update() {
+  const exe = process.execPath, base = exe.replace(/\.exe$/i, ''), fresh = base + '.new.exe', old = base + '.old.exe';
+  for (const f of [fresh, old]) try { fs.rmSync(f, { force: true }); } catch {}
+  if (args.includes('--no-update')) return false;
+  try {
+    const r = await fetch(FEED + 'latest.json', { signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const latest = await r.json();
+    if (!newer(latest.rev, REV)) return false;
+
+    const d = await fetch(FEED + 'Maistro.exe', { signal: AbortSignal.timeout(900000) });
+    if (!d.ok) throw new Error('HTTP ' + d.status);
+    const hash = crypto.createHash('sha256'), out = fs.openSync(fresh, 'w');
+    let got = 0, shown = -1;
+    try {
+      for await (const c of d.body) {
+        fs.writeSync(out, c); hash.update(c); got += c.length;
+        const pct = Math.min(100, Math.floor(got / latest.size * 100));
+        if (pct !== shown) { shown = pct; process.stdout.write(`\rUpdating to ${latest.rev}... ${pct}%`); }
+      }
+    } finally { fs.closeSync(out); process.stdout.write('\n'); }
+    if (hash.digest('hex') !== latest.sha256) throw new Error('the download was damaged');
+    const t = spawnSync(fresh, ['--version'], { encoding: 'utf8', timeout: 60000, windowsHide: true });
+    if (String(t.stdout).trim() !== latest.rev) throw new Error('the new version did not start');
+
+    await rename(exe, old);
+    try { await rename(fresh, exe); } catch (e) { await rename(old, exe); throw e; }
+    return true;
+  } catch (e) {
+    console.log(`Could not update (${e.message}). Starting version ${REV}.`);
+    try { fs.rmSync(fresh, { force: true }); } catch {}
+    return false;
+  }
+}
 
 function openBrowser(url) {
-  const cmd = process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`;
-  exec(cmd);
+  if (args.includes('--no-browser')) return;
+  exec(process.platform === 'win32' ? `start "" "${url}"` : process.platform === 'darwin' ? `open "${url}"` : `xdg-open "${url}"`);
 }
 
-function fetchText(url) {
-  return new Promise((resolve, reject) => {
-    const lib = url.startsWith('https') ? https : http;
-    lib.get(url, res => {
-      let data = '';
-      res.on('data', c => data += c);
-      res.on('end', () => resolve(data));
-    }).on('error', reject);
-  });
+const alive = url => fetch(url + '/ping', { signal: AbortSignal.timeout(1500) }).then(r => r.json()).then(j => j.maistro === 1, () => false).catch(() => false);
+
+function fail(e) {
+  console.error('\nMaistro could not start: ' + (e && e.code === 'EADDRINUSE' ? `another program is using port ${e.port}. Close it and try again.` : (e && e.message) || e));
+  console.log('Press Enter to close this window.');
+  process.stdin.on('data', () => process.exit(1)).on('end', () => process.exit(1));
 }
 
-async function checkUpdate() {
-  try {
-    console.log('Checking for updates...');
-    const remote = await fetchText('https://raw.githubusercontent.com/spellstackstudios/maistro-live/main/version.json');
-    const remoteRev = JSON.parse(remote).rev;
-    let localRev = 'unknown';
-    try { localRev = JSON.parse(fs.readFileSync('version.json', 'utf8')).rev; } catch {}
-    if (remoteRev !== localRev) {
-      console.log(`Update available: ${localRev} -> ${remoteRev}`);
-      // Simple update: re-download key files
-      const files = ['index.html', 'maistro-setup.mjs', 'version.json', 'START-MAISTRO.bat'];
-      for (const f of files) {
-        try {
-          const content = await fetchText(`https://raw.githubusercontent.com/spellstackstudios/maistro-live/main/${f}`);
-          fs.writeFileSync(f, content);
-          console.log('Updated', f);
-        } catch (e) { console.log('Could not update', f); }
-      }
-      console.log('Update complete. Restarting launcher...');
-      // Relaunch self
-      spawn(process.execPath, process.argv.slice(1), { detached: true, stdio: 'ignore' }).unref();
-      process.exit(0);
-    } else {
-      console.log('Up to date:', remoteRev);
-    }
-  } catch (e) {
-    console.log('Update check failed (offline?). Continuing...');
+async function main() {
+  if (args.includes('--version')) return console.log(REV);
+  console.log('Maistro ' + REV);
+
+  let port = 8787;
+  try { port = JSON.parse(fs.readFileSync(path.join(DIR, 'maistro.config.json'), 'utf8')).port || port; } catch {}
+  const url = 'http://127.0.0.1:' + port, linking = args.includes('--unity') || args.includes('--unreal');
+  if (!linking && await alive(url)) { console.log('Maistro is already running.'); return openBrowser(url); }
+
+  if (sea.isSea() && await update()) {
+    // This process waits so the new one keeps the same window.
+    return spawn(process.execPath, [...args, '--no-update'], { stdio: 'inherit' }).on('exit', c => process.exit(c || 0)).on('error', fail);
   }
+
+  // The app files are rewritten on every start, so they always match this version. maistro.config.json is never touched here.
+  fs.mkdirSync(DIR, { recursive: true });
+  fs.writeFileSync(path.join(DIR, 'maistro.html'), bundled('index.html'));
+  for (const f of [...PAGE_FILES, 'maistro-setup.mjs']) fs.writeFileSync(path.join(DIR, f), bundled(f));
+  const load = createRequire(path.join(DIR, 'x.js')), log = console.log;
+  process.argv = [process.execPath, 'maistro-setup.mjs', '--out', DIR, ...args];
+  if (!linking) console.log = () => {};
+  try { load('./maistro-setup.mjs'); } finally { console.log = log; }
+  if (linking && await alive(url)) return console.log('Project linked. Maistro is already running.');
+
+  load('./maistro-bridge.mjs');
+  for (let i = 0; i < 40 && !await alive(url); i++) await wait(250);
+  console.log('\nKeep this window open while you use Maistro. Close it to stop.');
+  openBrowser(url);
 }
 
-function startBridge() {
-  const bridgeDir = path.join(dir, 'maistro-bridge');
-  if (!fs.existsSync(bridgeDir)) {
-    console.log('First run: setting up...');
-    const setup = spawn('node', ['maistro-setup.mjs', '--out', 'maistro-bridge'], { stdio: 'inherit' });
-    setup.on('close', () => {
-      if (fs.existsSync('index.html')) {
-        fs.copyFileSync('index.html', path.join(bridgeDir, 'maistro.html'));
-      }
-      run();
-    });
-  } else {
-    if (fs.existsSync('index.html') && !fs.existsSync(path.join(bridgeDir, 'maistro.html'))) {
-      fs.copyFileSync('index.html', path.join(bridgeDir, 'maistro.html'));
-    }
-    run();
-  }
-}
-
-function run() {
-  console.log('Starting bridge...');
-  setTimeout(() => openBrowser('http://127.0.0.1:8787'), 1200);
-  const br = spawn('node', ['maistro-bridge/maistro-bridge.mjs'], { stdio: 'inherit' });
-  br.on('close', () => process.exit(0));
-}
-
-(async () => {
-  await checkUpdate();
-  startBridge();
-})();
+process.on('uncaughtException', fail);
+main().catch(fail);

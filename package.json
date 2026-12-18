@@ -1,15 +1,17 @@
 {
-  "name": "maistro-portable",
-  "version": "1.71.00",
-  "description": "Maistro desktop launcher with auto-update",
+  "name": "maistro",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Builds Maistro.exe. The app version lives in version.json.",
   "main": "launcher.js",
-  "bin": "launcher.js",
   "scripts": {
     "start": "node launcher.js",
-    "build": "pkg . --targets node18-win-x64 --output Maistro.exe"
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build-exe.mjs",
+    "test": "node scripts/test-exe.mjs"
   },
-  "pkg": {
-    "assets": ["index.html", "maistro-setup.mjs", "icon.png", "version.json"],
-    "targets": ["node18-win-x64"]
+  "devDependencies": {
+    "postject": "1.0.0-alpha.6",
+    "rcedit": "5.0.2"
   }
 }
