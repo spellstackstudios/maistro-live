@@ -71,3 +71,13 @@
 
 ### Changes
 - No code change. Guidance updated for clean re-clone.
+
+## 2026-12-18 00:41 EST - Grok
+
+### Notes
+- Remove-Item did not fully delete the old Maistro folder (still exists and is not empty).
+- git clone therefore failed.
+- FIX-AND-BUILD.bat is missing because the clone never succeeded.
+
+### Changes
+- No code change. User needs a forced clean delete + re-clone.
