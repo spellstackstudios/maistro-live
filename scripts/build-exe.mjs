@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { rcedit } from 'rcedit';
 import postject from 'postject';
+import { buildWindow } from './build-window.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS = ['index.html', 'maistro-setup.mjs', 'manifest.json', 'icon.png', 'icon-192.png', 'icon-512.png'];
@@ -20,6 +21,13 @@ function stripSignature(file) {
   if (at + size !== b.length) throw new Error('unexpected signature position');
   b.writeBigUInt64LE(0n, dir);
   fs.writeFileSync(file, b.subarray(0, at));
+}
+
+// Windows opens a black console for a console program. This number says it is a window program instead.
+function noConsole(file) {
+  const b = fs.readFileSync(file);
+  b.writeUInt16LE(2, b.readUInt32LE(0x3c) + 24 + 68);
+  fs.writeFileSync(file, b);
 }
 
 function pngToIco(png) {
@@ -36,15 +44,17 @@ export async function build(out, rev = rootRev()) {
 
   const version = path.join(tmp, 'version.json'), blob = path.join(tmp, 'app.blob'), config = path.join(tmp, 'sea.json'), ico = path.join(tmp, 'icon.ico');
   fs.writeFileSync(version, JSON.stringify({ rev }));
+  fs.writeFileSync(ico, pngToIco(fs.readFileSync(path.join(ROOT, 'icon-192.png'))));
+  const win = await buildWindow(path.join(tmp, 'window'), ico);
   fs.writeFileSync(config, JSON.stringify({
     main: path.join(ROOT, 'launcher.js'), output: blob, disableExperimentalSEAWarning: true,
-    assets: { 'version.json': version, ...Object.fromEntries(ASSETS.map(f => [f, path.join(ROOT, f)])) }
+    assets: { 'version.json': version, ...Object.fromEntries(ASSETS.map(f => [f, path.join(ROOT, f)])), ...win }
   }));
   execFileSync(process.execPath, ['--experimental-sea-config', config], { stdio: 'inherit' });
 
   fs.copyFileSync(process.execPath, exe);
   stripSignature(exe);
-  fs.writeFileSync(ico, pngToIco(fs.readFileSync(path.join(ROOT, 'icon-192.png'))));
+  noConsole(exe);
   const n = rev.split('.').map(Number).join('.');
   await rcedit(exe, {
     icon: ico, 'file-version': n, 'product-version': n,

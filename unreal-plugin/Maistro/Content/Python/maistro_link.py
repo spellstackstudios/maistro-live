@@ -125,10 +125,10 @@ def open_app():
     """The Maistro button: open the app, starting it first if it is closed."""
     try:
         c = link()
+        if c.get("exe") and os.path.isfile(c["exe"]):  # brings its window to the front if it already runs
+            return subprocess.Popen([c["exe"]])
         if _state["on"]:
             return os.startfile("http://127.0.0.1:%d" % int(c.get("port") or 8787))
-        if c.get("exe") and os.path.isfile(c["exe"]):
-            return subprocess.Popen([c["exe"]], creationflags=subprocess.CREATE_NEW_CONSOLE)
     except Exception as e:
         unreal.log_warning("Maistro: " + str(e))
     unreal.EditorDialog.show_message("Maistro", "Maistro is not open. Start Maistro.exe and this project connects by itself.", unreal.AppMsgType.OK)

@@ -31,7 +31,7 @@ async function run(exe, feedUrl, check) {
     let page = '';
     for (let i = 0; i < 240 && !page; i++) { await sleep(250); page = await fetch(URL_ + '/').then(r => r.text()).catch(() => ''); }
     assert.ok(page, 'the app never answered. Output:\n' + out);
-    for (let i = 0; i < 40 && !out.includes('Keep this window open'); i++) await sleep(250);
+    for (let i = 0; i < 40 && !out.includes('Maistro is ready'); i++) await sleep(250);
     await check(page, out);
   } finally {
     try { execFileSync('taskkill', ['/pid', String(p.pid), '/t', '/f'], { stdio: 'ignore' }); } catch {}
@@ -68,6 +68,8 @@ const tests = {
       on = false; await editor;
       assert.deepEqual(did.slice(0, 3), ['look', 'add', 'view']);
       assert.deepEqual([last.k, last.t, last.edits, last.undoTo], ['done', 'ok', 1, 4]);
+      await post('/lib/save', { root: 'C:/Fake', project: 'Fake', items: [{ kind: 'job', state: 'done', title: 'Add a dock', body: 'Add a dock' }] }); // the library works inside the exe
+      assert.equal((await post('/lib/search', { text: 'dock' }).then(r => r.json())).total, 1); assert.ok(fs.existsSync(path.join(data, 'library', 'library.db')));
       assert.equal((await fetch(URL_ + '/status', { method: 'POST' })).status, 401, 'nothing works without the token');
     });
   },

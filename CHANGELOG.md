@@ -1,5 +1,50 @@
 # Maistro Changelog
 
+## 2026-12-18 - Claude (Claude Code, Opus 5.5) - 1.75.00
+
+### Notes
+- Models: every AI has a Set up button. It installs the AI's app if it is missing, opens its sign-in and checks that it answers.
+- Open a card for the other ways: another app, one OpenRouter sign-in for many AIs, or an API key that connects as soon as you paste it.
+
+### Changes
+- Bridge: /ai/setup installs and signs in to an AI app, /ai/openrouter is the OpenRouter sign-in (PKCE).
+- index.html: 1.75.00. The setup part of each card in Models (names start with su).
+- scripts/test-api.mjs: tests both with pretend apps and a pretend OpenRouter.
+
+## 2026-12-18 05:00 EST - Claude (Claude Code, Opus 5.5) - 1.74.00
+
+### Notes
+- Maistro runs in its own window now, not in your browser. There is no black window any more. Close the window to stop Maistro.
+- Your keys, projects and settings come over from your browser with one press, the first time you open it. Nothing is removed from the browser.
+- The microphone writes down what you say with Whisper on this computer. Words appear after each short pause.
+- The Maistro button in Unreal brings the window to the front. Links to websites and sign-in pages still open in your browser.
+
+### Changes
+- window/MaistroWindow.cs, scripts/build-window.mjs: new. The window uses WebView2, which is part of Windows 11. If it is missing, Maistro opens in the browser as before.
+- launcher.js: starts the window, shows updates and errors in it. Maistro.exe no longer has a console.
+- Bridge: /move copies the saved data from the browser, with a code that works once.
+- index.html: 1.74.00. WinSpeech, and the question about the browser data.
+- scripts/test-window.mjs: new, part of npm test.
+
+
+## 2026-12-18 03:44 EST - Claude (Claude Code, Opus 5.5) - 1.73.00
+
+### Notes
+- New Prompt gen tab: a rough idea, a recording, a video or a text file becomes a clear prompt. Choose Dodaios, Spec Kit, BMad Method, Task Master, Otter, DeepL, or a blend of all. Choose one AI or a blend of all your AIs.
+- Maistro has a natural voice (Kokoro) and understands speech (Whisper). Both run on this computer and are downloaded the first time.
+- Everything in Maistro can be used by other programs, through a web API and as an MCP server for Claude Code, Codex and Cursor. New API tab under Connect.
+- Optional sign-in for Otter and DeepL, or a DeepL key.
+- New Library tab: everything you do in Maistro is kept on this computer and can be searched. The AI is told only the few earlier lines that matter, and the same question is not paid for twice.
+
+### Changes
+- bridge/maistro-api.mjs, maistro-voice.cjs, maistro-services.mjs: new. npm run pack now packs every script in bridge/.
+- Bridge: Claude and Codex can see attached pictures. The API has its own key, which cannot answer permission questions or read keys.
+- index.html: 1.73.00. A long request that contains "from scratch" no longer opens the new project wizard.
+- bridge/maistro-library.mjs: new. Token counts for every AI call. Level listings and step results are sent to the AI in a shorter form.
+- Undo through the API now marks the job as undone too.
+- scripts/test-api.mjs and scripts/test-library.mjs: new, part of npm test.
+
+
 ## 2026-12-18 02:33 EST - Claude (Claude Code, Opus 5.5) - 1.72.00
 
 ### Notes
