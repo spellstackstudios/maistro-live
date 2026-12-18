@@ -50,3 +50,14 @@
 ### Changes
 - launcher.js: added auto-update check + file download + self-restart.
 - package.json: noted auto-update capability.
+
+## 2026-12-18 00:38 EST - Grok
+
+### Notes
+- User still hitting "package.json not found" in X:\Maistro.
+- Their local folder is not up to date with the repo.
+- Created FIX-AND-BUILD.bat that pulls latest and builds the exe in one click.
+- Reminder: the package.json and launcher.js must be in the folder before npm install works.
+
+### Changes
+- Added FIX-AND-BUILD.bat for one-click update + build.
