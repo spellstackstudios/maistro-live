@@ -12,5 +12,14 @@ Rules for everyone
 Maistro.exe
 - Merging a new version number to main publishes Maistro.exe as the latest GitHub release (.github/workflows/windows-exe.yml). Every installed copy updates from there the next time it opens. Do not build or upload it by hand.
 - The app files are packed inside the exe. A new file that the page loads must be added to ASSETS in scripts/build-exe.mjs, PAGE_FILES in launcher.js and the file list in the bridge.
-- The bridge code is in two places, maistro-setup.mjs and index.html (f-bridge). Change both.
+- maistro-setup.mjs is generated. Edit bridge/, unity/ or unreal-plugin/, then run `npm run pack`. `npm run check` fails if you forget.
 - Keep the address http://127.0.0.1:8787. The browser saves keys and projects for that exact address, so a new port looks like lost data.
+
+How it connects
+- The bridge (bridge/maistro-bridge.mjs) writes its port, token and exe path to %LOCALAPPDATA%\Maistro\link.json. The Unreal plugin reads that file and calls the bridge (long poll on /editor/poll), so nobody types a port or a token and no port is opened in Unreal.
+- The plugin is Python only, so it needs no compiling and works on every Unreal 5 version with Python. Tools are in maistro_tools.py, the connection is in maistro_link.py.
+- Every tool that changes the level is one undo step with a number. Undo goes back to the number from before the job, never "the last N steps". Anything that creates an asset must run before the undo step starts (see `_colors`), or Undo breaks that asset for later jobs.
+- A tool that only partly works must return `problems`. The bridge then reports it and the AI fixes the rest. Never report success for something that did not happen.
+- AI apps run in an empty folder with their own tools switched off. They only answer with JSON steps, and the bridge carries them out. Deleting things and running code ask the person first.
+- If an AI takes over 100 seconds the next one starts next to it. A paid key is never started for that reason.
+- After a plugin change, test in a real editor and look at the picture. Build, undo, then build again in a new project.
